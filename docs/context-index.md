@@ -3,7 +3,7 @@ type: context-index
 status: current
 area: project
 canonical: true
-last-reviewed: 2026-08-03
+last-reviewed: 2026-08-17
 ---
 
 # Ties Break context index
@@ -16,6 +16,10 @@ last-reviewed: 2026-08-03
   evidence but do not replace it.
 - [The August roadmap](plans/roadmap-2026-08.md) is the current delivery ordering. The older
   [strategy plan](plan.md) remains useful for positioning but its phase ordering is superseded.
+- Investor-facing product, monetization and architecture answers use the dated
+  [17 August commercial brief](pitch-commercial-answers-2026-08-17.md), then the canonical
+  [funding and cost model](funding-and-roadmap.md). Comparable evidence lives separately in
+  [competitor paths and monetization](research/competitor-paths-and-monetization-2026-08-17.md).
 - The two review trees are dated audits. A finding is not current merely because it appears in a
   review; verify whether later work landed.
 - Documents without governance metadata are unclassified. Treat them as candidate context until a
@@ -44,7 +48,7 @@ A lower source can justify changing a higher one, but it does not silently overr
 | Screens, components, accessibility, PWA | [UI and design](context/ui-and-design.md) | `src/App.vue`, `src/components`, `src/composables`, `src/style.css`, `vite.config.ts` | screen, design-token, UI-control and PWA tests |
 | Pitch, daughter agency, story, endings | [Product and narrative](context/product-and-narrative.md) | protocol/world state, diary, milestones, player-facing components | diary, event, week-story and future ending/psyche tests |
 | Delivery sequence | [Roadmap](plans/roadmap-2026-08.md) then [launch plan](plans/launch-plan-2026-08.md) | The wave named by the plan | The wave's specified gate plus `npm run check` |
-| Funding and commercial scenarios | [Funding routes and cost model](funding-and-roadmap.md) | Not runtime code | Recheck assumptions and source dates before external use |
+| Funding and commercial scenarios | [17 August commercial brief](pitch-commercial-answers-2026-08-17.md), then [funding routes and cost model](funding-and-roadmap.md) | Current runtime/product evidence plus the [separate comparable study](research/competitor-paths-and-monetization-2026-08-17.md) | Recheck assumptions, store facts and source dates before external use |
 | Architecture or quality audit | Relevant context packs, then dated reviews | Verify every claim against current code | Reproduce findings; do not inherit old severity blindly |
 
 ## Document classes
@@ -89,4 +93,3 @@ For a normal implementation task:
 
 There is no hard file-count limit: correctness wins. The rule is that every additional context read
 must answer a live question rather than provide general background.
-

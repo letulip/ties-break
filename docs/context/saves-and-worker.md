@@ -3,7 +3,7 @@ type: context-pack
 status: current
 area: saves
 canonical: true
-last-reviewed: 2026-08-03
+last-reviewed: 2026-08-17
 ---
 
 # Saves and worker context
@@ -12,10 +12,10 @@ last-reviewed: 2026-08-03
 
 - The simulation worker owns the mutable `WorldState`; UI code communicates through the typed
   protocol and consumes snapshots.
-- `SAVE_SCHEMA_VERSION` is v45. The persisted main RNG position was introduced at v35, so current
-  loads resume `{s, n}` rather than replaying the whole career to recover the stream. ⚠ This bullet
-  had said v36 since 03.08 while nine versions shipped past it – read `src/engine/world.ts` for the
-  number, and correct this line in the same commit that moves it.
+- `SAVE_SCHEMA_VERSION` is v48 on `origin/main` at `6c7507b`. The persisted main RNG position was
+  introduced at v35, so current loads resume `{s, n}` rather than replaying the whole career to
+  recover the stream. Read `src/engine/world.ts` before repeating the version externally; wave
+  branches may already be ahead of `main`.
 - Every schema version from v0 through the current version has a golden fixture, and the golden-save
   test requires a new fixture whenever the version increases.
 - Exported saves use a versioned binary envelope, gzip payload, and SHA-256 integrity check. Import
@@ -54,4 +54,3 @@ Run the smallest relevant group during development and `npm run check` before de
 - A command changes both worker state and IndexedDB state.
 - A protocol field is persisted or exposed in a snapshot.
 - A save change interacts with multiple tabs, PWA lifecycle events, import limits, or recovery UI.
-

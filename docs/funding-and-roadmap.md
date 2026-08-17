@@ -3,7 +3,7 @@ type: commercial-plan
 status: current
 area: funding
 canonical: true
-last-reviewed: 2026-08-03
+last-reviewed: 2026-08-17
 ---
 
 <!-- Funding landscape, roadmap and cost model for Ties Break: Ace Parent. Researched 2026-08-01 (4 research agents, web + repo evidence; ~209 sources consulted, key ones linked inline with data years stated). Companion to docs/review/. -->
@@ -19,14 +19,37 @@ last-reviewed: 2026-08-03
   platform, and program assumptions before using them externally.
 - Investment readiness depends on current product evidence; verify roadmap claims against the build
   and current player/market metrics.
+- The repository baseline for this review is `origin/main` at `6c7507b`: schema v48, complete
+  endable career and album epilogue. The childhood prologue and general psyche/bond/burnout layer
+  remain future work. Older sections that treated endings or the legal wave as unshipped are
+  superseded by this current-truth block and the dated commercial brief.
+- The pitch-ready answers and unit-economics assumptions are in
+  [`pitch-commercial-answers-2026-08-17.md`](pitch-commercial-answers-2026-08-17.md); the separately
+  sourced comparable study is
+  [`research/competitor-paths-and-monetization-2026-08-17.md`](research/competitor-paths-and-monetization-2026-08-17.md).
 
 How products like this attract money globally, what each route costs and requires, what the market evidence says a tennis-parent sim can earn, and a phased roadmap with investment estimates from "scrappy solo" to "funded studio". Figures are ranges with sources and data years; anything unsourced is marked as an estimate.
 
 ## Verdict
 
-**This is a fundable project but not a venture-scale one, and the cheapest mistake to avoid is raising money before manufacturing evidence.** The realistic capital need to a credible commercial 1.0 is small – **~$13–15k scrappy floor, ~$40–45k cash base case (~$60–70k with a modest founder draw for 7–9 months), ~$105k high** – because the solo+AI pipeline has already demonstrated 10–30× conventional build velocity (544 commits in 10 days) and the remaining brake is design decisions, not hands. At that size, the routes that fit are: **self-funding, web-portal soft launch as a free evidence engine, a non-dilutive NZ grant if relocation happens, and a small milestone-framed publisher or project-fund deal ($30–120k ask) once the loop is closed and portal data exists.** Games VC is off-thesis for a single premium title and should not be prepared for. The market evidence brackets outcomes honestly: P50 across channels ≈ **$30–95k gross over 18 months**; P90 ≈ **$300–700k** (the Football Coach: College Dynasty scenario); the tail above that exists (Volcano Princess: two people, 1.5M+ copies) but nobody can underwrite it. Two things must happen before ANY route is approached: the P7 legal wave (the repo is legally floating today) and P1+P2 (a career that can end and a child who is a person – without them the pitch's payoff moment doesn't exist in the build).
+**This is a credible small premium-project investment, not yet a venture-scale company.** Technical
+risk is lower than the 1 August memo stated: the complete career, endings, legal/license baseline,
+privacy page, font notices and art provenance are now in `main`. The remaining uncertainty is
+commercial: whether the first hour communicates the parent premise, whether external cohorts finish
+the first season, and whether enough of them will pay.
 
-**Do first, in order: (1) P7 legal wave + name-clearance search, (2) P1+P2, (3) CrazyGames soft launch for 4–8 weeks of dashboard data, (4) then choose between staying independent, the NZ grant track, and a small publisher/project-fund conversation with data in hand.**
+The recommended primary model is **a permanent premium unlock**: a free prologue plus first season,
+then $12.99–14.99 on web/mobile; a separate Steam demo and $17.99–19.99 full build. No energy,
+timers, consumable strength or paid match advantage. A $30–60k milestone ask is proportionate for
+demo-ready through market-ready 1.0; $60–120k is defensible only when founder runway, multi-platform
+delivery, localization and launch marketing are included. Self-funding, non-dilutive grants and
+project/publisher finance fit. Traditional games VC remains off-thesis until this becomes a
+repeatable multi-title sports-sim platform.
+
+**Do first, in order: (1) freeze the commercial contract and run trademark clearance, (2) build the
+prologue/psyche-backed free chapter, (3) measure 20–50 external playtests plus a public demo, (4)
+open the Steam page and validate wishlist/purchase intent, (5) size localization, platform and
+marketing spend from that evidence.**
 
 ---
 
@@ -80,7 +103,9 @@ Kickstarter 2024: 441 successful video-game campaigns, $26M total – **average 
 - **Elsewhere, all requiring local entity/residency:** UK Games Fund Prototype £30k (rising to £100k from July 2026); EU Creative Europe up to €200k at ≤60% of costs (needs an EU entity with a commercially released game – DesktopDrift arguably satisfies the track-record clause in substance); Canada Media Fund up to C$1.5M at 75%; Germany's federal program reopened Aug 2025 with €125M/yr earmarked from 2026. Epic MegaGrants: ineligible (not Unreal).
 - **RU-origin practicalities (documented only):** the gates are residency and entity, not nationality; sanctions-era KYC makes clean structure matter; startups with Russian-diaspora founders still raised $3B+ in 2025 ([Oninvest, 2026](https://en.oninvest.com/article/startups-with-russian-roots-have-survived-one-crisis-but-there-is-a-new-one-ahead)) – a hurdle, not a wall, once relocated.
 
-**If the NZ move happens, CODE KickStart is the best money-for-effort in this entire document** – non-dilutive, sized exactly for finishing T1, and it converts the relocation from a funding obstacle into the unlock.
+**If the NZ move happens, CODE KickStart is the best money-for-effort in this entire document** –
+non-dilutive, sized for C1/C2 work, and it converts the relocation from a funding obstacle into the
+unlock.
 
 ### Route 7: Self-funding (the default), plus revenue-based financing later
 
@@ -93,7 +118,7 @@ The sober anchor: the median Steam indie earns $5–15k lifetime while the top 5
 | Publisher w/ advance | $20k–$300k+ (2025 median $300k; low-six-fig realistic for this profile) | 30–50% rev share, recoup, multi-year term | 2–6 mo sign + 12–24 mo | Later – needs Steam page, demo, data |
 | Project funds (Outersloth / Griffin SOF) | $50k–$2M | 50/50 to 1× recoup, then ~15%; no equity, IP kept | 1–6 mo | **Best institutional fit**, after evidence |
 | Games VC / accelerators | $250k–$3M | 10–25% equity + venture obligations | 2–6 mo | Off-thesis – skip |
-| Web portals | $0 upfront; $500–3k/mo band | Rev share on ads/IAP; no exclusivity (CG) | Weeks | **Do now** – evidence factory |
+| Web portals | $0 upfront; $500–3k/mo band | Rev share on ads/IAP; no exclusivity (CG) | Weeks | After the free chapter converts – evidence factory |
 | Crowdfunding | avg ≈$59k successful (2024) | Fulfillment duty, ~15–20% costs | 3–6 mo prep + campaign | Post-NZ, as marketing |
 | NZ CODE grant | NZ$10k–60k (KickStart) / NZ$60k–250k (StartUp) | Non-dilutive, milestone reporting | ~6 mo from EOI | **Highest leverage if NZ happens** |
 | Other public funds (UK/EU/CA/DE) | £30k–C$1.5M | Non-dilutive, local entity + spend | 6–12 mo | Not accessible without those entities |
@@ -103,25 +128,32 @@ The sober anchor: the median Steam indie earns $5–15k lifetime while the top 5
 
 ## Part II – What the market evidence says (comparables)
 
-**The direct market is tiny.** The entire visible PC tennis-management spend is ~$100–300k/yr across all titles (Boxleiter estimates from same-day Steam API pulls, 2026-08-01): Tennis Manager 2024 – 119 lifetime reviews (≈$60–130k gross) despite a ~16-person studio and Mouratoglou branding; TM25 went Mixed (69%); Tennis Elbow Manager 2 – ≈$116k in 8 years. Even licensed AAA (TopSpin 2K25) sits at Mixed. Tennis media underperforms too (Netflix cancelled Break Point on weak viewership).
+**The direct tennis-management market is small and should be underwritten cautiously.** Current
+store signals are Tennis Manager 25 at 76 reviews/Mixed and Tennis Elbow Manager 2 at 202
+reviews/91% positive. Those counts are evidence of reach and sentiment, not revenue. Tennis Elbow's
+free demo + $29.95 unlock is the closest direct proof for the proposed model.
 
-**The adjacent paths are proven at exactly this team size.**
-- **Football Coach: College Dynasty** – reported solo dev, license-free fictional teams, $19.99, Early Access 2024: **1,489 reviews, 96% positive, ≈$564k gross est.** ([estimator](https://steam-revenue-calculator.com/app/2151290/football-coach:-college-dynasty)). The realistic best-plausible-path comp.
-- **Parent-raising premise:** Chinese Parents – 2.3M+ copies; **Volcano Princess – a 2-person team, 1.5M+ copies by 2026, ≈$9–13M gross est.** ([Steam news](https://store.steampowered.com/news/app/1669980/view/3686807969124122626); [ixbt, 2026](https://ixbt.games/en/news/2026/07/18/volcano-princess-s-97-polozitelnyx-otzyvov-v-steam-vyidet-na-playstation-5-nintendo-switch-i-smartfonax-30-iiulia.html)). Both rode a China-market parenting nerve; no Western sports-parenting equivalent has been tried – open whitespace, genuinely unproven.
-- **Accessible-sports-sim ceiling:** Retro Bowl – 40M+ downloads, $1 unlock, free web version on portals, trajectory ended in an NFL license and Apple Arcade exclusivity.
+**The stronger adjacent evidence comes from two other lanes.** Football Coach: College Dynasty is a
+fictional, license-free premium sports sim at $19.99 with 1,462 reviews/95% positive. Chinese Parents
+and Volcano Princess show that raising a child toward multiple endings is itself a premium fantasy.
+Retro Bowl proves accessible sports management can reach far wider audiences, but its arcade loop,
+optional currency and US-football market make it an upside reference rather than a forecast. All
+paths and sources are worked through in the separate comparable study linked above.
 
 **Steam physics for planning (2024–25 data):** median self-published indie made $3,285 (filtered set); #1,000 of the year ≈ $118k; wishlist→week-1 sales converts at 0.10–0.15×; Next Fest median demo gains <500 wishlists (top 5% ≈ 7,000); the $20–29.99 price band outperforms lower bands among games that sell ([GameDiscoverCo](https://newsletter.gamediscover.co/p/the-shape-of-the-pc-new-game-market); [wishlist study](https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions)). Audience macro is at all-time highs (US participation 27.3M record 2025; 106M global; WTA audience 1.1B record 2024) – but participation demonstrably does not convert to tennis-game purchases; the hook has to carry discovery, and fictional names forfeit the search traffic that carries FM/OOTP.
 
-**Honest revenue brackets for THIS game** (estimates, gross, first ~18 months per channel, assuming P1+P2 land first – without endings/morale, halve the P50s):
+**Use transparent unit economics instead of an unsupported P50 forecast.** At a $17.99 list price,
+model a $14 blended consumer price after discounts/regions and approximately $8.40 developer
+receipts after platform share, indirect taxes, refunds and payment leakage. That produces about
+$25k at 3,000 paid units, $84k at 10,000, and $210k at 25,000, before income tax or
+investor/publisher recoup. These are scenarios, not sales predictions. They make the investment
+shape clear: low operating cost lets a niche result matter, while venture returns still require a
+much larger portfolio outcome.
 
-| Channel | P25 | P50 | P90 |
-|---|---|---|---|
-| Steam premium ($17.99–19.99, demo + Next Fest) | $3–15k | $25–80k | $250–600k (the FCCD scenario) |
-| Web portals (free/cut-down build) | ~$0–1k | $2–10k/yr | $25–60k/yr (needs an arcade-ized spin-off + featuring) |
-| Mobile (TWA $4.99–6.99 unlock; iOS later) | <$500/yr | $2–10k/yr | $30–80k/yr (Pocket-GM-class compounding, 2–3 yrs) |
-| **Portfolio** | | **$30–95k / 18 mo** | **$300–700k** (~5–10% likelihood, conditional) |
-
-**For investability:** only title combining two proven lanes (license-free solo sports-management × parent-raising premise) with the market's sole parent-POV angle; audience macro at records while the niche is supply-starved (competitive set = two small games, one dormant since 2018); the remaining bet is small and multi-channel (one codebase → portal, Steam, mobile). **Against:** direct-comp revenue is tiny; discovery math is stacked against license-free niche premium; monetization is structurally unresolved (owner decision: none at launch; portals pay groceries; premium needs Steam). Net: a strong small bet, a poor venture story – which is exactly what Part I's route ranking reflects.
+**For investability:** Ties Break combines license-free solo sports management and parent-raising
+with the market's only parent-POV tennis career found in this research. **Against:** direct-comparable
+reach is small, discovery is difficult, and willingness to pay is unmeasured. Net: a strong small
+project-finance bet after demo evidence, a poor venture story before platform evidence.
 
 ---
 
@@ -129,23 +161,29 @@ The sober anchor: the median Steam indie earns $5–15k lifetime while the top 5
 
 ### Ground truth driving the model
 
-Velocity: 544 commits in ~10 calendar days produced the near-MVP (repo git log); the review found the remaining work is design-heavy, so plan the residual at 2–5× slower than raw build speed. Remaining specced work: P1–P9 ≈ 15–39 focused dev-days (repo's own effort scale) + adult-tour/fork/endings increment + content-to-complete-career ≈ **25–60 days to T0**. Localization volume measured from the actual source: ~21.6–28.2k words today → plan 30–40k at 1.0 (diary templates are interpolation-heavy – grammar-hard for RU/PL/DE).
+The 1 August estimate treated the adult career and endings as future work. Both are now shipped on
+`main`, as are the P7 license/privacy/provenance basics. Remaining work is no longer “finish the
+simulation”; it is “make the distinctive premise convert and operate as a commercial product”. The
+large cost variables are still localization breadth, external QA/accessibility, trailer/store art,
+platform packaging, marketing and founder runway. Re-measure source word count before commissioning
+translation; the old 21.6–28.2k count predates substantial narrative growth.
 
 ### Scope tiers
 
 | Tier | What it is | Added effort | Added calendar |
 |---|---|---|---|
-| **T0 – honest v1.0 web** | P1–P9 + complete endable career, shipped on Pages | 25–60 dev-days | 1.5–3 months |
-| **T1 – market-ready premium** | + childhood prologue, adult-tour depth, commissioned license-clean music, i18n + 5–10 languages, Steam port (achievements/cloud saves/Deck), store assets, trailer, a11y, legal | +50–120 dev-days | +3–6 months |
-| **T2 – funded studio version** | + TWA/Play + iOS wrapper, ATP second tour (data-parameterized), live content cadence, marketing-grade art pass | team-shaped | +4–8 months |
+| **C0 – pre-commercial alpha (current)** | Complete endable offline career, web deployment, safe local saves | Shipped on `main` | Current |
+| **C1 – demo-ready** | Childhood prologue, psyche/bond kernel, first-session pacing, season-one free chapter, external playtests | 6–10 focused weeks (planning range) | +1.5–3 months |
+| **C2 – market-ready premium** | Steam/web entitlements, wrapper, achievements/cloud adapter, music, scoped i18n/LQA, a11y, store assets, trailer, QA, release ops | 3–6 months after evidence | +3–6 months |
+| **C3 – expansion** | Mobile wrappers, ATP tour, substantial DLC, live cadence only if earned | Team/evidence-shaped | +4–8 months |
 
 ### Cash requirements (USD, out-of-pocket; founder time shown separately)
 
 | | LOW | BASE | HIGH |
 |---|---|---|---|
-| **T0** (AI pipeline, ops, self-serve legal, playtests) | ~$0.2k | ~$1.1k | ~$3.4k |
-| **T1 incremental** (music $0.5–4.5k · translation $8.8–49k · LQA $1.3–12.8k · trailer $0.75–15k · capsule/store art $0.25–2k · QA $0.6–4.8k · a11y $0–5.5k · entity+legal $0.1–3k · Steam fee $100 · Deck hardware · AI) | ~$12.7k | ~$36.5k | ~$100k |
-| **Cumulative to market-ready 1.0** | **~$13k** | **~$38k** | **~$104k** |
+| **C1 remaining** (playtests, focused content/audio/art help, tools) | ~$2k | ~$8k | ~$20k |
+| **C2 incremental** (music · translation/LQA · trailer · capsule/store art · QA/a11y · entity/trademark · Steam fee/hardware · AI) | ~$13k | ~$37k | ~$100k |
+| **Cumulative remaining to market-ready 1.0** | **~$15k** | **~$45k** | **~$120k** |
 | Founder living (7–9 mo draw at $2.5–3k/mo, or opportunity cost at $6k+/mo) | $0 (sweat) | +$21–27k | +$36k+ |
 | **T2 incremental** (2–3 FTE salaries dominate: $84–150k · art pass $4–42k · mobile $0.2–6k · marketing $5–100k) | ~$9k (solo continues) | ~$167k | ~$372k |
 
@@ -166,13 +204,15 @@ The three levers that move the base case by >±$10k: language count/method (±$1
 
 | Phase | Ships | Cash | Evidence produced |
 |---|---|---|---|
-| **A. The game becomes a game** (T0) | P6→P7→P3→P1→P2→P4→P5→P8→P9 + adult rungs/fork | ~$1k | Career-outcome distributions from the bench harness; honest README; a game that can be finished |
-| **B. Measurable demand** | Steam page + capsule + demo (wrapper-only) + Next Fest; CrazyGames soft launch (non-exclusive) | ~$0.5–1.5k | Wishlists + velocity; portal D1/playtime/conversion from the dashboard – the currency every route reads |
-| **C. Premium completeness** (bulk of T1) | Prologue, adult depth, music, EFIGS, pro trailer, Deck push, a11y | ~$25–35k | Store-readiness: trailer, localized page, Deck badge, press-ready build |
-| **D. 1.0 launch** | Web + Steam (+ itch) coordinated; $5k marketing tier default, $25k if B justified it | $5–25k | Revenue, review score, conversion vs 0.15× median – the numbers that price any later deal |
-| **E. Funded expansion** (T2) | TWA/iOS, ATP tour, live cadence, art pass, dynasty meta | ~$167k BASE | Cross-platform retention – metrics that justify a publisher/seed deal rather than precede it |
+| **A. Commercial contract** | Free chapter, price, 1.0 exclusions, funnel, trademark search | ~$0.5–2k | A scope and claim set that cannot drift silently |
+| **B. Demo-ready product** | Prologue + psyche kernel + first-season climax, current full career behind it | ~$2–8k | Completion and comprehension from structured playtests |
+| **C. Measurable demand** | Public web demo + Steam page; portal cut only if onboarding fits | ~$0.5–2k | Wishlists, first-match/season completion and purchase intent |
+| **D. Premium completeness** | Entitlements, wrapper, music, scoped localization, trailer, Deck/a11y/QA/release ops | ~$13–45k+ | Store-ready release candidate and named builds |
+| **E. 1.0 launch** | Web + Steam (+ itch) coordinated; marketing sized by C | $5–25k | Revenue, review score, conversion and support load |
+| **F. Earned expansion** | Mobile, ATP/content DLC, art/live cadence only if metrics support it | evidence-shaped | Cross-platform receipts and repeatable-IP evidence |
 
-Gate rule: B's wishlist velocity decides C's localization breadth and D's marketing tier – worst-case burn stays on the LOW column.
+Gate rule: C's wishlist and completion evidence decides D's localization breadth and E's marketing
+tier – worst-case burn stays on the LOW column.
 
 ### Delivery & ops for end users (steady state)
 
@@ -195,22 +235,30 @@ Hosting stays ~$0 (Pages) + domain; stores act as merchant of record for VAT/GST
 
 | Blocker | Blocks | Fix |
 |---|---|---|
-| No LICENSE file; contradictory README terms; literal `[Igor Vladimirskiy / T Software]` placeholder | Everyone – GitHub shows "unlicensed"; DD reads it as unclear chain of title | P7 (0.5–2 days) |
+| ~~No LICENSE / contradictory README terms~~ | Closed on `main`: PolyForm Shield file and consistent source-available summary exist | Keep copyright/chain-of-title records current |
 | No legal entity | Publisher contracts, all grants, any investor | Form it in the country you'll actually live in – sequence with the NZ decision; check AEWV conditions on operating a business |
-| No art provenance for 5.8 MB of shipped images | Publisher DD, portal takedown response | Provenance manifest (P7 format exists for audio) |
-| Missing OFL texts for shipped fonts | Technically a live license breach per deploy | Ship the three notices (P7) |
-| No privacy policy | CrazyGames/Yandex require a policy URL | One honest page: "nothing leaves the device" – a differentiator |
+| ~~No art provenance~~ | Closed: six shipped sets are attested in the manifest | Re-verify policy at portal submission |
+| ~~Missing OFL texts~~ | Closed: Caveat, Manrope and Sora notices ship under `public/fonts/` | Keep notices with redistributed fonts |
+| ~~No privacy policy~~ | Closed for the current zero-data build: `PRIVACY.md` and in-app link ship | Update before adding payments/telemetry |
 | v0.1.0, no tags, no build id across 540+ commits | Anyone referencing builds; traction charts | P9 release discipline |
-| Monetization undesigned (dormant ad hooks promised, absent in src) | The "how does this make money" question | Mark the 3–4 SDK hook sites (match/season end) before pitching |
+| Entitlement/platform layer not implemented | Paid web/mobile unlock, purchase restoration, Steam services | Add adapters outside the engine after pricing validation |
+| First-season conversion unmeasured | Any revenue forecast or marketing budget | Fixed-build external cohorts + demo funnel |
+| Name collision/clearance unresolved | Store spend, publishing and trademark confidence | Professional clearance; make “Ace Parent” independently distinctive |
 | Music absent | Nobody – zero encumbrance is a plus; say so in the deck | – |
 
-**The license conflict, precisely:** PolyForm Shield constrains the public, not the owner – the owner retains full copyright and can grant a publisher exclusive commercial rights on top. Precedent: Barotrauma's source was public since 2017 and it still signed Daedalic in 2019. Resolution ladder: keep repo public as marketing → dual-license with a private commercial branch → private at signing (worst for the transparent-math brand). Chain-of-title hygiene: no CLA/DCO exists for accepted bug-fix PRs – adopt one or accept no third-party code; disclose AI-assisted authorship matter-of-factly.
+**The license position, precisely:** PolyForm Shield constrains the public, not the owner – the owner
+retains full copyright and can grant a publisher exclusive commercial rights on top. Precedent:
+Barotrauma's source was public since 2017 and it still signed Daedalic in 2019. Options remain: keep
+the repository public as marketing → dual-license with a private commercial branch → private at
+signing (worst for the transparent-math brand). Chain-of-title hygiene still matters: no CLA/DCO
+exists for accepted bug-fix PRs – adopt one or accept no third-party code; disclose AI-assisted
+authorship matter-of-factly.
 
 **Name risk is real and specific:** "**TIEBREAK: Official Game of the ATP and WTA**" (Big Ant/Nacon, Aug 2024, PS/Xbox/PC) and "Tie Break Tens" (ITF-recognized event series) both exist. Search results for "ties break game" surface Nacon's title first; confusion/opposition risk if registered marks exist in games classes. **Commission a professional trademark clearance before spending marketing money on the name; "Ace Parent" is the distinctive element and the fallback primary mark.** Also: `cohort.ts` claims "no surname of a real professional" but the pool contains Pavic, Bondar, Yuan, Haas and others – legal exposure low (surname-only, fictional context; assessment, not legal advice), but a diligence grep finds the falsifiable claim in a minute; reword it and stop appending distinctive active-player surnames.
 
 ### Materials & process
 
-The 2026 pitch package: 10–15 slide deck (Raw Fury publishes a [template](https://rawfury.com/developer-resources/); Chucklefish a [guide](https://chucklefish.org/blog/guide-for-pitching-to-publishers/)) – hook, the parent fantasy, core loop, **match-viz video**, comparables (FCCD/Volcano Princess as the lanes; TM25's 94-review year as the failure mode), traction, roadmap (P1–P9 map directly), team (solo + AI pipeline with 91 test files as process proof), milestone-framed ask, business model. One-pager. Press kit. Demo: a tight 5–10 minute slice – **a PWA's killer version is a live URL in the pitch email, plus a preconfigured save landing 10 minutes before a season climax.**
+The 2026 pitch package: 10–15 slide deck (Raw Fury publishes a [template](https://rawfury.com/developer-resources/); Chucklefish a [guide](https://chucklefish.org/blog/guide-for-pitching-to-publishers/)) – hook, parent fantasy, core loop, **match-viz video**, comparables (Football Coach/Volcano Princess as the two lanes; TM25's 76-review/Mixed signal as the caution), traction, C0→C2 roadmap, team and process evidence, milestone-framed ask, and the permanent-unlock model. One-pager. Press kit. Demo: the PWA's killer version is a live URL plus a preconfigured save landing shortly before a season climax.
 
 **Ask framing:** $30–120k milestone-framed against playable evidence sits deliberately below the 2025 survey's $300k median – small asks against strong evidence are the highest-probability first deals (estimate; consistent with the survey's $20k floor).
 
@@ -220,11 +268,20 @@ The 2026 pitch package: 10–15 slide deck (Raw Fury publishes a [template](http
 
 ## The five ways, end to end
 
-**Path 1 – Independent bootstrap (default, recommended baseline).** Phases A→D on the LOW/BASE columns: **$13–45k cash** over 7–12 months, 100% ownership, all upside, all risk. Choose it if: the NZ move stays uncertain and the P50 outcome ($30–95k/18 mo) is acceptable as a portfolio bet. First actions: P7, P1+P2, CrazyGames soft launch.
+**Path 1 – Independent bootstrap (default, recommended baseline).** C1→C2 on the LOW/BASE columns:
+**~$15–45k remaining cash**, 100% ownership, all upside, all risk. Choose it if the NZ move stays
+uncertain and several-thousand-unit outcomes are acceptable. First actions: commercial contract,
+prologue/psyche free chapter, structured playtests and Steam page.
 
-**Path 2 – Grant-assisted (NZ CODE track).** Same roadmap, but after relocation + NZ entity: CODE KickStart (NZ$10–60k) funds T1's cash lines non-dilutively; StartUp (NZ$60–250k) becomes reachable with portal/Steam evidence; Kickstarter also unlocks. Adds ~6 months of grant cadence; costs nothing but paperwork. Choose it if: relocation happens. First actions: entity + residency, then EOI at the next round.
+**Path 2 – Grant-assisted (NZ CODE track).** Same roadmap, but after relocation + NZ entity: CODE
+KickStart (NZ$10–60k) funds C1/C2 cash lines non-dilutively; StartUp (NZ$60–250k) becomes reachable
+with portal/Steam evidence; Kickstarter also unlocks. Adds the grant cadence. Choose it if relocation
+happens. First actions: entity + residency, then EOI at the next round.
 
-**Path 3 – Small publisher / project fund.** After phase B evidence: pitch Outersloth (open, solo-friendly, 50/50→15%, IP kept), Griffin SOF, Hooded Horse, Yogscast Games with a $30–120k milestone ask covering T1 + a $25k marketing tier. Cost: 15–50% of revenue for the term; 2–6 months of process; entity + clean license required. Choose it if: phase B shows real wishlist velocity and you want marketing muscle + validation more than maximum ownership.
+**Path 3 – Small publisher / project fund.** After C evidence: pitch Outersloth, Griffin SOF,
+Hooded Horse or Yogscast Games with a $30–120k milestone ask covering C2 and an evidence-sized
+marketing tier. Cost: 15–50% of revenue for the term; entity + clean chain of title required. Choose
+it if the demo shows real completion/wishlist velocity and marketing leverage is worth the share.
 
 **Path 4 – Crowdfunding layer.** Post-NZ, timed to the Steam page: a $20–60k campaign as audience proof + wishlist engine, not as the budget. Choose it if: Paths 1–2 are working and you want a discovery event before 1.0.
 

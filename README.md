@@ -21,11 +21,19 @@ The intersection nobody occupies:
 
 1. **The match is a show.** Markov point engine (two numbers per matchup: serve-point win probability for each player), rally rendering decoupled from outcomes, three viewing modes: skip / key points (30–60s) / full match (2–3 min). Stats must be *visible* on court.
 2. **Honest brutal economics.** Real currency, real orders of magnitude. Family background = difficulty. Funding sources (federation grants, product sponsors, income-share investors) as mechanics with tradeoffs.
-3. **The child is a person, not an asset.** Morale, parent-child relationship, burnout, school-vs-tennis, growth spurts.
+3. **The child is a person, not an asset.** The shipped career already gives her injuries,
+   birthdays, choices at nineteen, college and retirement; the commercial 1.0 target adds the
+   systematic morale, parent-child relationship and burnout layer.
 
 ## Status
 
-Concept / planning phase (July 2026). See [docs/decisions.md](docs/decisions.md) and [docs/research/](docs/research/).
+Playable pre-commercial web build. On `main`, one deterministic career runs from age fourteen
+through the complete junior and professional ladder into six supported endings and an album
+epilogue. The build is installable offline and carries versioned local saves; it is not commercial
+1.0 yet. The childhood prologue, psyche/bond layer, store packaging, localization and release
+operations remain on the road to the paid product. See [docs/decisions.md](docs/decisions.md),
+[the product context](docs/context/product-and-narrative.md), and
+[the commercial pitch answers](docs/pitch-commercial-answers-2026-08-17.md).
 
 ## Tests: what is covered, and how to see it
 
