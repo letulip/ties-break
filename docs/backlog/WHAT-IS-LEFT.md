@@ -3,7 +3,7 @@ type: index
 status: current
 area: backlog
 canonical: false
-last-reviewed: 2026-08-26
+last-reviewed: 2026-08-29
 ---
 
 # What is left – the whole answer, on one page
@@ -146,13 +146,14 @@ and are gone from this list. Rounds 4, 6, 9, 12, 13, 18, 19, 20, 21 and 23 have 
 
 ## 3. Everything else open
 
-### The five plans he commissioned in detail – all five are written, none is built
+### The six plans he commissioned in detail – all six are written, none is built
 
 - [the-private-life-build.md](../plans/the-private-life-build.md) – steps 1–4 with numbers, seams, schema moves and benches; steps 5–8 sized as sketches. Nothing built; `spirit` does not exist. **Next, L** · five owner questions still open in its §8 (two of the seven were ruled on 23.08) · [the-private-life-layer.md](the-private-life-layer.md)
 - [the-living-world-build.md](../plans/the-living-world-build.md) – the professional contour: results that move, aging, retirement, arrivals, in five steps. **Next, L** · five owner questions open in its §9 · [the-living-world.md](the-living-world.md) #1
 - [the-prologue-and-the-tour.md](../plans/the-prologue-and-the-tour.md) – the childhood 6→14 with the onboarding tour woven in. **Next, L** · six owner questions open in its §9 (one ruled 23.08) · [modes-and-the-prologue.md](modes-and-the-prologue.md) #1
 - [the-wedding-and-the-children.md](../plans/the-wedding-and-the-children.md) – the branch behind private-life step 6, sized in dependency order. **Parked behind steps 1–5** · four owner questions open in its §6
 - [the-injury-landscape-2026-08.md](../specs/the-injury-landscape-2026-08.md) – «MEASUREMENT ONLY. Not one engine line ships from this spec»; the dose-response curve behind the §6 lever is complete. **his word on the dose** · [injuries-gear-and-open-bugs.md](injuries-gear-and-open-bugs.md) #2
+- [narrative-language-and-drama-2026-08.md](../plans/narrative-language-and-drama-2026-08.md) – the whole-career language programme: film-informed scene grammar, separate speakers, moral choices, burnout, relationships, match text and the current-fact editorial wave. **Next, M–L for the independent editorial/tooling slices; later stateful slices follow the private life** · [narrative-language-and-drama.md](narrative-language-and-drama.md)
 
 ### The pure rulings – [awaiting-his-word.md](awaiting-his-word.md)
 
@@ -185,6 +186,8 @@ last row) · the git reviewer's API-key billing and advisory-vs-blocking
 
 Everything not named above is a theme file in this folder, and its states did not move this week:
 [advertising-and-fame.md](advertising-and-fame.md) (steps 3–6, gated on the private life) ·
+[narrative-language-and-drama.md](narrative-language-and-drama.md) (whole-career voice, drama and
+film-reference programme) ·
 [the-shop-and-the-broker.md](the-shop-and-the-broker.md) (five steps, all Later, independent) ·
 [the-quality-rig.md](the-quality-rig.md) (the a11y remainder, the e2e layers, P8's back gesture,
 P9's lint/coverage/release discipline) · [the-git-reviewer.md](the-git-reviewer.md) (the skill
@@ -199,4 +202,3 @@ The states themselves live in those files – this page routes, it does not dupl
   span digest and the existing inbox cue. A true stop needs a new `StopReason`, which is a
   `protocol.ts` change – blocked during the wave because that file was being split, and free now.
   State **Next**, size S. `docs/backlog/the-r2-programme.md` carries the row.
-

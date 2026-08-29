@@ -3,7 +3,7 @@ type: index
 status: current
 area: backlog
 canonical: false
-last-reviewed: 2026-08-26
+last-reviewed: 2026-08-29
 ---
 
 # The backlog – every recorded piece of unbuilt work, indexed
@@ -52,6 +52,7 @@ the code on main, 23.08), and the engine's own «its own wave» comments.
 | [the-r2-programme.md](the-r2-programme.md) | The accepted set from the full-project review – ⚠ **16 of 18 shipped as of 26.08**, waves A–D all landed; only R2-14 is unbuilt, and R2-16 is his own pause |
 | [college-the-remainder.md](college-the-remainder.md) | What round 24's college wave did not build: the re-entry screen, the freeze's refused controls, the between-year decisions, the portrait ART ORDER, the ranking price |
 | [the-private-life-layer.md](the-private-life-layer.md) | The largest unbuilt layer: steps 1–8 (spirit, the standing, the beats), the psychologist, form-and-slump, and everything paused against it |
+| [narrative-language-and-drama.md](narrative-language-and-drama.md) | The whole-career language programme: a corpus audit, phrase preview tool, film-informed dramatic grammar, moral choices, burnout, relationships and cinematic match text |
 | [advertising-and-fame.md](advertising-and-fame.md) | The face-and-court plan's steps 3–6: fame, refusal, her own account, obligations – gated on the private life |
 | [the-team-around-her.md](the-team-around-her.md) | The coach's unbuilt job (training-dials §7–§8), «why pay a coach», the coach-edge re-measures, the staff share and masseur tunes |
 | [the-living-world.md](the-living-world.md) | The field's phase 2: the pro contour (aging, results that move), field-pro fatigue, the J universes, name pools, the champion news, the thin top of the ladder, the 14U event, weather |

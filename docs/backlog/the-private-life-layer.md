@@ -13,6 +13,11 @@ twice (§4a: she decides, he responds, the response moves the number), and **not
 built**: the stat does not exist («сейчас этого показателя нет вообще»). This file indexes the
 steps and everything else in the repo that is parked against them.
 
+The mechanics and their order remain here. Their scene language, delayed knowledge, moral-choice
+grammar, burnout presentation and whole-career callbacks are routed separately through
+[narrative language and drama](narrative-language-and-drama.md), so neither document grows a second
+copy of the other's plan.
+
 | # | what | where it is specified | blocked by | size | state |
 | --- | --- | --- | --- | --- | --- |
 | 1 | **Steps 1–8 of the layer** – the two numbers (`spirit` + the parent's standing), one reaction surface, someone exists, it ends, the psychologist, marriage, pregnancy, a death in the family. Each its own wave, schema move and gate; steps 1–4 are a complete feature; stop after any step. | [the-private-life.md](../plans/the-private-life.md) §6 (the steps table), §2 (the spine), §3 (the beats) | step 1 blocks everything; step 8 needs an off switch by design | **L** (the largest unbuilt layer in the repo) | Next |
