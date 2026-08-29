@@ -8,12 +8,20 @@ last-reviewed: 2026-08-29
 
 # Narrative language and drama – the whole life around the match
 
-The full argument, film-reference boundary, voice architecture, moral-choice design, burnout
-trajectory, original examples and delivery slices are in
+The full argument, 29.08 transcript review, film-reference boundary, voice architecture,
+moral-choice design, burnout trajectory, original examples and delivery slices are in
 [the language around the match](../plans/narrative-language-and-drama-2026-08.md). This backlog file
 only routes the unbuilt work. Mechanics for `spirit`, `bond`, relationships and later life events
 remain owned by [the private-life backlog](the-private-life-layer.md); they are linked here rather
 than planned twice.
+
+The completed review of *Borg vs McEnroe*, *Strokes of Genius* and *The Royal Tenenbaums* found
+three complementary routes: pressure revealed by broken ritual and media framing; rivalry,
+solitude and delayed meaning; and family memory, prodigy burnout and partial repair. The resulting
+rules are concrete: establish objects before callbacks, keep private cause out of match narration,
+let recovery take several actions, and give the adult career a life after tennis. The detailed
+source notes, limitations, original applications and research stop rule are in
+[programme §2.1–§2.6](../plans/narrative-language-and-drama-2026-08.md).
 
 | # | what remains | where specified | blocked by | size | state |
 | --- | --- | --- | --- | --- | --- |
@@ -26,5 +34,7 @@ than planned twice.
 | 7 | **Later adult-life scenes** – marriage/spouse schedule voice, motherhood fork, bereavement and ending synthesis. Each waits on its existing private-life dependency and the owner rulings listed in the programme. | [programme §8, §13 N8–N11 and §16](../plans/narrative-language-and-drama-2026-08.md) | private-life steps 1–6; sensitivity and motherhood rulings | L | Parked |
 
 **Film rule:** references supply scene grammar – pressure, silence, public/private contrast, reversal
-and memory – never dialogue or a disguised version of a film character or plot. Tennis facts still
-come from the engine record and tennis evidence.
+and memory – never dialogue or a disguised version of a film character or plot. Subtitle-derived
+transcripts are not authoritative screenplays or factual sources. Tennis facts still come from the
+engine record and tennis evidence. More transcript collection waits for a named unanswered design
+question; the current set is sufficient for the planned slices.

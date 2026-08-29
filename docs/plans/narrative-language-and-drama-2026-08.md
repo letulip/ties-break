@@ -79,7 +79,9 @@ match record remain the authority for tennis facts.
 | [*Wimbledon*](https://www.universalpicturesathome.com/movies/wimbledon) ([unofficial transcript supplied by the owner](http://www.script-o-rama.com/movie_scripts/w/wimbledon-script-transcript-kirsten-dunst.html)) | a declining career, fear of the life after tennis, hotels and airports, friend/opponent tension, romance versus focus, family and media seeing different stories | retirement pressure, tour loneliness, public success beside private uncertainty, agents and press returning when results do | dialogue, character equivalents, the film's exact romance or tournament plot |
 | [*Challengers*](https://www.tennis.com/news/articles/new-movie-challengers-asks-where-does-tennis-take-us) | tennis as communication; present action carrying an old relationship; motifs returning with altered meaning | callbacks to an earlier decision, the same shot or object meaning something different years later, match text carrying personal history only where evidence permits | recreating its triangle, chronology or signature exchanges |
 | [*Untold: Breaking Point*](https://www.netflix.com/title/81026434) | pressure and anxiety cannot be reduced to a loss streak; a public performer may fail privately before the result explains it | progressive burnout signals, professional help, recovery that is not a button or instant stat refill | diagnosing a character from one behaviour or using a real player's crisis as flavour |
-| [*Borg vs McEnroe* and other tennis films](https://www.wtatennis.com/news/1666870/game-set-action-a-guide-to-tennis-in-the-movies) | contrasting public persona and private strain; expectation as an antagonist | coach/media/parent voices disagreeing honestly about the same observable week | turning temperament into a stereotype or inventing thoughts during matches |
+| [*Borg vs McEnroe*](https://subslikescript.com/movie/Borg_vs_McEnroe-5727282) | ritual under pressure, public persona versus private strain, expectation as an antagonist | recurring preparation details, coach/media/parent voices disagreeing honestly about the same observable week, fame framing the player too simply | copying the film's rituals or family incidents, turning temperament into a stereotype, or inventing thoughts during matches |
+| [*Strokes of Genius*](https://subslikescript.com/movie/Strokes_of_Genius-8638420) | rivalry as development rather than hatred; solitude during play; a result gaining meaning later | rival memory, delayed interpretation, home as an adult anchor, recovery and retirement notes that do not force an instant lesson | converting real-player testimony into fictional biography or equating playing style with personality |
+| [*The Royal Tenenbaums*](https://subslikescript.com/movie/The_Royal_Tenenbaums-265666) | precise objects carrying family memory, childhood roles persisting into adulthood, understated humour and incomplete repair | career-long motifs, prodigy aftermath, partial family repair and a life after tennis | its dialogue, eccentric authorial voice, family plot, or sensitive material used as dramatic decoration |
 | [*Battle of the Sexes*](https://www.cliohistory.org/about/cliodocumentaryfilms/battleofsexes) | a match carrying institutional, economic and identity stakes outside the court | later fame, sponsorship, press obligations and unequal expectations changing what a result means | importing the historical figures or conflict as fictional decoration |
 | [*King Richard*](https://www.tennis.com/news/articles/king-richard-movie-review-will-smith-serena-venus-williams) | parental love, ambition and control coexist; family members can want compatible ends for incompatible reasons | the parent can make a harmful choice for an intelligible reason; the daughter gradually claims the career | making the player a version of a real parent or treating control as proof of love |
 | [*Break Point*](https://media.netflix.com/en/only-on-netflix/81569920) | the tour as work: repetition, travel, team dependence, uncertainty and ordinary weeks between highlights | adult-career texture, team voices, ranking pressure and the cost of staying on tour | real-player anecdotes presented as fictional events |
@@ -87,6 +89,123 @@ match record remain the authority for tennis facts.
 Ideas, structures, factual tennis vocabulary and themes may inspire original work. Recognisable
 expression remains somebody else's. Every production line must be newly written, and no hidden
 reference should require the player to recognise its source for the scene to work.
+
+### 2.1 Source quality and limits
+
+The three owner-supplied pages reviewed on 29.08 are subtitle-derived transcripts, not verified
+production screenplays. They are strong enough to study finished-film rhythm, repeated motifs,
+scene order and the contrast between spoken voices. They are weak evidence for stage direction,
+speaker attribution and historical fact: subtitle lines can be merged, mistimed or assigned only
+by inference. Accordingly:
+
+- use them as evidence for dramatic patterns, never as a quotation bank;
+- do not treat a docudrama scene or documentary edit as proof of a real event or motive;
+- cross-check any tennis or biographical claim that would become game fact;
+- keep all examples and production copy original;
+- do not reproduce real players, branded tournaments or recognisable scene sequences.
+
+### 2.2 Transcript review – *Borg vs McEnroe*
+
+The useful subject is not an “ice versus fire” character pair. It is the machinery required to
+keep those public labels intact while both people are under pressure.
+
+| observed device | useful lesson for Ties Break | boundary |
+| --- | --- | --- |
+| Media repeatedly reduces two complicated players to a clean hero/villain contrast. | A future fame layer may carry a `publicFrame` that differs from the daughter's actual record and relationships. Media, parent and coach can therefore describe the same week differently. | Do not let a headline become a hidden personality fact or a moral score. |
+| The defending champion's calm is maintained through preparation rituals, familiar places and exact equipment routines. | Repeated objects and routines can establish normality cheaply. A missing towel, reordered bag or unfamiliar room can then carry pressure without an adjective announcing it. | Do not copy the film's specific catalogue of rituals or imply that every routine is pathology. |
+| Tiny disruptions expose more than a generic “nervous” line. | Author a baseline detail first and change it later. Narrative value comes from continuity across weeks, not from a bigger pool of one-off anxiety synonyms. | A changed routine is an observation, not a diagnosis. |
+| Public success sits beside a desire to be ordinary and inaccessible to the crowd. | Adult fame scenes should contrast public obligations with private spaces: a hotel door, a quiet meal, an unanswered phone or a familiar local place. | Do not claim a private wish unless she says it or the parent has a believable route to know. |
+| The press and commercial team package behaviour, photographs and rivalry for sale. | Sponsorship, publicity and moral choices can conflict without making either side cartoonish: income, privacy, reputation and calendar time are separate consequences. | Publicity must not reveal engine-private facts merely because they are dramatically convenient. |
+| A child seeks approval while the standard for approval keeps moving. | Parent choices can leave a durable memory even when the parent believes they are motivating her. A later callback can expose the difference between intent and effect. | Use an original family situation; do not recreate the film's grades or approval exchange. |
+| Friends are also opponents, and practical misunderstandings strain trust before repair. | Rival/friend state should permit help, envy, awkwardness and competition at once. Repair should require later behaviour, not one apology card. | Do not turn every rival into a betrayal plot. |
+| The final aftermath is bodily, brief and awkward rather than a closing speech. | Important matches may end with silence, a small action or one restrained line. The diary can interpret later rather than explaining the meaning courtside. | Do not withhold score, injury or decision facts that the player needs. |
+
+The match language supplies useful rhythm around serve direction, return pressure, break points,
+new balls, set recovery and tiebreaks. It also demonstrates two traps: excessive combat metaphor
+and commentators claiming to know a player's mind. Ties Break should take the score context and
+selectivity, not the unsupported psychology.
+
+### 2.3 Transcript review – *Strokes of Genius*
+
+This source makes rivalry valuable as a relationship across time. The opponent is not merely the
+next difficulty modifier; she can become a measuring stick, source of motivation and eventually a
+keeper of shared history.
+
+| observed device | useful lesson for Ties Break | boundary |
+| --- | --- | --- |
+| Contrasting styles invite simple “artist” and “worker” archetypes. | Media can assign a reductive frame while the engine retains nuanced skills, choices and match evidence. | Never infer temperament, morality or effort from play style. |
+| Rivals learn each other deeply and force adaptation without needing hatred. | A stable rival record can license preparation notes, tactical callbacks and recognition years later. | A rival needs repeated evidence before the game declares a defining rivalry. |
+| Tennis remains solitary at the moment of play; the player must solve the match herself. | Match and between-set copy should preserve the daughter's agency. The parent and coach can prepare or observe, but cannot narrate every correction as their intervention. | Do not use “alone” to erase the real team or family contribution. |
+| Defending a record creates a different pressure from chasing it. | Tournament previews and diary lines should distinguish expectation pressure from underdog opportunity even when the numeric stakes are similar. | Pressure is context, not a deterministic result penalty by itself. |
+| Home, family and familiar community remain an adult anchor. | Independent life after 22 should mean a different knowledge route, not automatic estrangement. Calls, visits and a chosen home base can sustain warmth without restoring parental omniscience. | Do not invent residence state merely to license prose; wait for a real mechanic or an established event route. |
+| The meaning of a severe loss arrives weeks later rather than in the handshake. | Important beats need an optional delayed echo. Store the fact and consequence, then make later interpretation eligible without forcing an immediate moral. | Do not persist rendered prose; preserve the structured event and choose fresh licensed wording. |
+| Loss of motivation is more alarming than an isolated loss. | Burnout escalation should include sustained indifference to entering, preparing for or caring about results. | One quiet reaction or skipped event is not sufficient evidence for burnout. |
+| After competition, compassion and later companionship can resume. | Rivalry can survive retirement and contribute to ending synthesis. A final callback may be warm without rewriting years of competition as friendship. | Do not guarantee reconciliation or make it a reward for winning. |
+
+The long match sequence also earns drama through interruptions, lost opportunities, changing light,
+score pressure and occasional refusal to explain. That supports selective silence in the text match.
+Silence must sit beside, not replace, the exact score and mechanically important facts.
+
+### 2.4 Transcript review – *The Royal Tenenbaums*
+
+This is not a tennis-realism source. Its value is structural: how a family remembers a prodigy,
+how repeated objects compress years, and how adults fail to escape roles assigned in childhood.
+
+| observed device | useful lesson for Ties Break | boundary |
+| --- | --- | --- |
+| Deadpan chapter-like narration compresses long periods into precise facts and objects. | Use this economy for milestones, time jumps and endings. One exact object can carry more history than a paragraph of generalized warmth. | The film's eccentric narrator voice would overwhelm ordinary weekly diary copy; do not imitate it. |
+| A childhood prodigy identity survives after the career has stalled. | Later-career scenes should ask who she is when performance no longer organizes every day, and whether the parent can update their view of her. | Do not treat early success as a destiny or adult difficulty as deserved collapse. |
+| A disastrous match is publicly attributed to a private family cause. | This is a counterexample for Ties Break: live match copy may describe errors and visible conduct, while relationship interpretation belongs in a separately licensed later scene. | The match writer must never expose or infer a breakup, bond state or family conflict. |
+| Family members retain different and incomplete versions of the same history. | Persistent decisions need `happenedWeek`, `knownWeek` and viewpoint-aware callbacks. Correction can itself become a dramatic beat. | The engine's omniscient record is not any speaker's knowledge. |
+| Small possessions recur with altered meaning. | Candidate motifs include a spare key, old accreditation, racket bag, ice pack, charger, birthday object or travel photograph. Establish first; echo later. | Do not add a generic symbol engine or persist a `motifId` until a second real callback proves the need. |
+| Humour comes from understatement, mismatch and flawed behaviour rather than a punchline. | Warm notes should let the situation be funny: practical details, affectionate friction and what goes unsaid. | A synonym spinner cannot create this; avoid joke endings attached to every note. |
+| Repair is partial and behavioural. People show up, notice details and accept responsibility over time. | `bond` recovery should be a trajectory supported by several actions. One apology can begin repair but cannot reset the relationship. | Do not collapse a complex parent into a good/bad meter. |
+| Life after the old role gives the ending its final movement. | Retirement should show a next identity or ordinary purpose, not stop at the final ranking and trophy count. | The specific post-career outcome must follow player history and shipped mechanics, not the film's ending. |
+
+The film also contains self-harm, addiction and severe family crisis. None of those should be mined
+for colour, surprise or “mature” atmosphere. Adding comparable material would require an explicit
+product decision, sensitivity controls, specialist review, content warnings and a safer design
+brief. It is outside this narrative-copy programme unless the owner deliberately opens that scope.
+
+### 2.5 Cross-source design decisions
+
+| combined finding | decision for the programme |
+| --- | --- |
+| Pressure is most convincing when it changes a familiar routine. | Establish stable preparation, travel or family details before authoring a disruption. Prefer an observable change to a mood adjective. |
+| Public stories are simpler than private truth. | Keep media framing separate from match facts, family knowledge and future psychological state. Contradiction between voices is allowed when each voice is honestly licensed. |
+| A rival is a long relationship, not a stat label. | Let repeated matches license memory, adaptation and later-life acknowledgement; do not require friendship or hostility. |
+| Meaning often arrives after the event. | Add delayed echoes to structured beats: `happenedWeek`, `knownWeek`, an eligibility delay and a stable consequence. Do not force a lesson into the result screen. |
+| Objects and rituals create continuity more efficiently than extra adjectives. | Audit existing facts for reusable objects first. A persisted motif earns its schema only when at least two later surfaces consume it. |
+| The match has the narrowest knowledge licence. | It reports score and observable play. Private cause, moral interpretation and family response remain outside the match surface. |
+| Repair and recovery are trajectories. | Several later actions must support repaired bond, recovered spirit or changed rivalry; no single popup restores them. |
+| Adult independence is distance, not disappearance. | Preserve calls, visits and chosen disclosure after 22 while removing automatic household observation. |
+| A career needs a life beyond its last match. | Ending synthesis should connect results to identity, relationships, remembered objects and the next ordinary role where mechanics license it. |
+
+Original applications of these patterns, deliberately unrelated to the source dialogue:
+
+> The bag was packed in the usual order. The spare grips were not.
+
+> Same city, same hotel. She asked reception for a different room.
+
+> She checked the draw for her own name, then for one other.
+
+> Three weeks later, the loss had stopped looking like the same loss.
+
+> The old accreditation still says PLAYER. The new one does not.
+
+> For years we knew how to ask about tennis. Tuesday needed another question.
+
+### 2.6 Research stop rule
+
+These three transcripts, together with the existing *Wimbledon* review and tennis-language
+research, are enough for the current backlog. They converge on the main unanswered design needs:
+ritual disruption, public/private voice, rivalry memory, delayed meaning, partial repair and life
+after tennis. More YouTube subtitles or outtakes are **not necessary now**.
+
+Seek another film transcript only when a delivery slice has a named question the current sources do
+not answer – for example, how a spouse with a separate career speaks during a schedule conflict.
+Record the question before collecting the source. This prevents research from becoming a phrase
+harvest or an open-ended substitute for testing generated careers.
 
 ## 3. One fact, several honest voices
 
@@ -261,7 +380,7 @@ signal or consequence; a loss streak must not be its definition.
 | 0 – ordinary fatigue | condition/load only | ordinary tiredness language | rest/training system already owns it |
 | 1 – avoidance | pressure has accumulated; spirit below its usual band | subject changes, unopened calendar, delayed reply, shortened practice | warning through diary/coach; no diagnosis |
 | 2 – disruption | sustained low spirit and affected routine | missed preparation, fewer entries considered, withdrawal from an optional obligation | reaction surface; break becomes a meaningful option |
-| 3 – disclosure | she chooses or is forced to say something directly | “I don’t want to see a court this week.” | parent response; psychologist or time away can help |
+| 3 – disclosure | she chooses or is forced to say something directly; sustained indifference may now accompany avoidance | “I don’t want to see a court this week.” or she no longer cares which events are entered | parent response; psychologist or time away can help |
 | 4 – burnout | threshold and duration are mechanically satisfied | professional language may finally name it | recovery plan, possible pause or quit pressure |
 | 5 – recovery | pressure removed; recovery curve in progress | uneven return, better weeks mixed with setbacks | psychologist shortens the curve; no instant refill |
 
@@ -288,7 +407,9 @@ printing confidential session notes or adding a permanent buff. The parent may k
 appointment happened and observe later behaviour; the content of the session remains hers.
 
 Burnout is not moral punishment for losing, choosing a partner or becoming a parent. It is a cost of
-pressure and insufficient recovery, with sensitivity settings and careful wording.
+pressure and insufficient recovery, with sensitivity settings and careful wording. A run of losses
+can still matter, but sustained detachment from winning, losing and preparing is a stronger late
+signal than the results themselves.
 
 ## 8. Relationships and other adult-life beats
 
@@ -436,7 +557,9 @@ surface vocabulary. Its next gain is structure rather than a synonym count:
 
 Match text may acknowledge established public context – return match, final, known injury – but it
 must not explain a missed forehand with a breakup, spirit or family conflict. Presentation consumes
-the result and never changes it.
+the result and never changes it. The public explanation of the collapsing prodigy in *The Royal
+Tenenbaums* is the explicit counterexample: visible errors belong to the match; their private cause
+does not, even when a later family scene can establish it honestly.
 
 ## 12. Architecture: KISS, DRY and YAGNI
 
@@ -453,7 +576,10 @@ the result and never changes it.
 - One general reaction surface after birthday and the first life beat prove the common contract.
 - One small narrative-beat record for persistent consequences.
 - One knowledge-route type when at least two surfaces need delayed or mediated knowledge.
+- One delayed-echo eligibility field when at least two shipped beats need later interpretation.
+- One public-frame record only when fame or media play creates consequences outside prose.
 - One motif analyser for match callbacks rather than more conditionals in the large commentary file.
+- One persisted object or ritual motif only after two later callbacks prove it has behaviour.
 - One development-only phrase preview/provenance tool shared by diary, birthdays and related pools.
 
 ### Avoid
@@ -473,7 +599,7 @@ effort, not calendar promises.
 
 | slice | deliverable | dependency | size | backlog state |
 | --- | --- | --- | --- | --- |
-| N0 | this blueprint, backlog route and source boundary | none | S | documented |
+| N0 | this blueprint, backlog route, three-transcript review, cross-source decisions and source boundary | none | S | documented |
 | N1 | current-fact corpus audit by surface, speaker, stage and knowledge route; repetition report from full careers | none | M | Next |
 | N2 | development-only phrase preview/provenance tool: eligible lines, licence, speaker, length, duplicate openings | N1 defines the questions | S–M | Next |
 | N3 | editorial wave over facts already shipped: diary, birthdays, school, college, adult life, injury, travel, sponsor and ending copy | N1; N2 strongly preferred | M–L | Next |
@@ -497,6 +623,7 @@ their facts become scenes and how those scenes join the rest of the game's langu
 2. Play or probe at least ten complete careers and record repeated lines by state and stage.
 3. Mark each surface with speaker, fact source, knowledge route, maximum length and silence policy.
 4. Identify the states that recur often enough to need twelve lines and rare states that need six.
+5. Find repeated objects and routines already licensed by the record before proposing new state.
 
 ### For every new phrase family
 
@@ -538,6 +665,9 @@ editorial judgement are.
 | Partner becomes buff, villain or reskinned coach | stable identity, wants, time and legitimate schedule conflicts |
 | Phrase count grows while voice worsens | build the preview tool; expand only measured repetitive pools |
 | Film homage becomes imitation | borrow structure and themes only; keep every line and character pattern original |
+| Subtitle transcript is mistaken for a screenplay or factual source | use it for rhythm and motifs only; verify facts elsewhere and avoid inferred attribution |
+| Sports mythology flattens personality into playing style | media may simplify; mechanics and trusted voices remain evidence-based |
+| Sensitive film material becomes dramatic decoration | keep self-harm, addiction and severe crisis outside scope without an explicit decision, controls and specialist review |
 | Narrative state bloats saves | persist only identity, decisions and consequences needed for later behaviour |
 
 ## 16. Owner rulings required before later slices
@@ -551,6 +681,8 @@ editorial judgement are.
    future residence state?
 7. How strongly may sustained low spirit affect results before the layer feels punitive?
 8. Which moral conflicts belong in a launchable game, and which are optional mature-content layers?
+9. Are self-harm, addiction and comparable severe crises explicitly excluded, or must a future
+   separate sensitivity brief define them before any implementation?
 
 ## 17. Definition of success
 
