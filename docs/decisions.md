@@ -21,7 +21,7 @@ Owner decisions, newest last. Working agreements – revisit explicitly, don't s
 
 ## Where the current answer lives
 
-**Generated** by `npm run decisions` from the headings below – 180 dated entries, newest 2026-12-18. Do not hand-edit this block; `npm run decisions:check` fails when it is stale.
+**Generated** by `npm run decisions` from the headings below – 181 dated entries, newest 2026-12-18. Do not hand-edit this block; `npm run decisions:check` fails when it is stale.
 
 This is a ROUTE, not a ruling. "Current" means the newest entry in that area – open it and read the
 entry itself, which is the record. An entry can revise part of an earlier one without replacing it,
@@ -40,7 +40,7 @@ the owner made. Nothing below the block has been edited: the archive is append-o
 | kid-life-and-school | 1 | [School ends, and "training doubles" did not survive the check](#2026-08-05--school-ends-and-training-doubles-did-not-survive-the-check-featschool-ends-at-18) | 2026-08-05 |
 | life-and-morale | 13 | [THE FORM WAVE IS RULED IN ONE PASS (O1–O8), AND THE PSYCHOLOGIST TURNS OUT TO WORK BY CALL](#16092026--the-form-wave-is-ruled-in-one-pass-o1o8-and-the-psychologist-turns-out-to-work-by-call) | 2026-09-16 |
 | narrative-and-endings | 2 | [The rose stops reading as a verdict](#2026-08-11--the-rose-stops-reading-as-a-verdict-waveflags-grant) | 2026-08-11 |
-| process-and-git | 34 | [ROUND 54: THE MOTHER'S ECHOES – HIS WORD ON A PLAYER'S IDEA (verbatim in the round ledger)](#18122026--round-54-the-mothers-echoes--his-word-on-a-players-idea-verbatim-in-the-round-ledger) | 2026-12-18 |
+| process-and-git | 35 | [NO VIDEO AND NO HEAVY FILE IN GIT](#18122026--no-video-and-no-heavy-file-in-git) | 2026-12-18 |
 | product-and-scope | 8 | [LOCALIZATION: THE NINE QUESTIONS RULED, PLUS THREE ORDERS – THE STACK LANDS WITH THE INTAKE](#07102026--localization-the-nine-questions-ruled-plus-three-orders--the-stack-lands-with-the-intake) | 2026-10-07 |
 | ranking-and-ladder | 10 | [ROUND 46 OPENS: THE LADDER TARGETS, HOUSE INFLATION, NO IN-BROWSER LLM, THE EVENT PICTURES, AND THE SUCCESSION SEED](#05102026--round-46-opens-the-ladder-targets-house-inflation-no-in-browser-llm-the-event-pictures-and-the-succession-seed) | 2026-10-05 |
 | saves-and-schema | 4 | [NO PLAYERS, SO THE SAVE DOORS ANSWER TO ONE RULE: THE PLAYER NEVER GETS STUCK](#26092026--no-players-so-the-save-doors-answer-to-one-rule-the-player-never-gets-stuck) | 2026-09-26 |
@@ -6309,3 +6309,16 @@ Three draft specs and the plan: [mother-echoes](specs/mother-echoes-2026-12.md),
 [specialists-before-pro](specs/specialists-before-pro-2026-12.md),
 [her-say-on-ads](specs/her-say-on-ads-2026-12.md), [round-54-plan](plans/round-54-plan-2026-12.md).
 Nothing is built until he answers each spec's questions (his 21.10 rule).
+
+## 18.12.2026 – NO VIDEO AND NO HEAVY FILE IN GIT
+
+«Проверь, чтобы никакие там видео, большие файлы не попадали на гит. Туда только документы идут,
+код и вот это всё. Картинки, может быть, некоторые.» – said while the two August codex branches
+were folded into `archive/codex-docs-2026-08` (24 documents, 287 KB, nothing else). The audit of
+everything on GitHub found the architect's own breach: `archive/film-2026-09`, pushed 27.10, carries
+four rendered clips (`tools/film/out/*.mp4`, five blobs, 16.5 MB) the September film branches had
+committed. The clips are saved in `../ties-break-media-archive/tb-film-out-2026-08/` and the
+archive's history is rewritten without them; replacing the branch on GitHub is his click. `main`
+holds no video – the game's own sounds are 25 `.mp3` under `public/`, 2.9 MB. Now a gate:
+`scripts/no-media.mjs` (in `npm run check` and CI) fails on a tracked video, raw-audio or archive
+type and on any file over 5 MB; `.gitignore` denies the same types by default.

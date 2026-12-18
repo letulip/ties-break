@@ -40,6 +40,26 @@ public/images/*-jpeg/
 *.jpg
 *.jpeg
 
+# VIDEO, RAW AUDIO AND ARCHIVES NEVER GO INTO GIT (the owner, 18.12.2026: «никакие видео, большие
+# файлы… Туда только документы идут, код»). Rendered clips, capture footage and voice takes live in
+# ../ties-break-video and ../ties-break-media-archive. The game's own sounds are .mp3 under public/
+# and are deliberately NOT on this list. `scripts/no-media.mjs` (part of `npm run check` and CI) is
+# the gate behind this default: an ignore stops an accident, the gate stops a `git add -f`.
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.m4v
+*.wav
+*.flac
+*.aif
+*.aiff
+*.psd
+*.zip
+*.7z
+*.dmg
+
 # The exceptions, and the whole list of them. PWA manifest icons and apple-touch-icon are not
 # reliably accepted as webp across platforms, so these five stay raster ON PURPOSE. Adding a sixth
 # line here should require an argument.

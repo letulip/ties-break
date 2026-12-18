@@ -71,6 +71,9 @@ jobs:
       # rotted repeatedly in hand-maintained context packs; seconds of file reading now owns them.
       - run: node scripts/doc-facts.mjs
       - run: node scripts/engine-purity.mjs
+      # No video, raw audio, archive or file over 5 MB is tracked (the owner, 18.12 – the film archive
+      # carried four rendered clips to GitHub before anything objected). The script carries the why.
+      - run: node scripts/no-media.mjs
       # ⭐⭐ THE SHELF-LIFE CHECK (round 30 item 25, 30.08). Fails when this branch's
       # SAVE_SCHEMA_VERSION equals main's AND the migration step for that version differs from
       # main's – the signature of a step amended after its version shipped, which makes migrateSave
