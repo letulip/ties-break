@@ -3,7 +3,7 @@ type: context-pack
 status: current
 area: economy
 canonical: true
-last-reviewed: 2026-08-03
+last-reviewed: 2026-08-17
 ---
 
 # Economy and progression context
@@ -21,6 +21,16 @@ last-reviewed: 2026-08-03
   spell rather than a floor: `ENDINGS.bankruptcyGraceWeeks` is 12 and one solvent week clears it,
   so a single medical bill cannot end a career. Endings landed at v39 – v37/v38 went to the kit
   ladder and the penalty ledger, so no version is "reserved". Psyche/morale is still unshipped.
+- Monetary state and events use signed integer cents. Shared formatting helpers are the UI boundary;
+  domain modules do not invent local dollar/cents conversions.
+- The economy includes starting-funds bands, parent income, recurring costs, travel and entries,
+  equipment, academy support, sponsors, prize money, savings interest, and medical costs.
+- Financial events feed a persisted category ledger used by the Money surfaces and season summaries.
+- Development, condition, coaching load, injuries, recovery, equipment, and calendar commitments
+  interact; changing one isolated knob can move several career distributions.
+- Bankruptcy is a complete terminal career state after a measured grace window and flows into the
+  same album epilogue as the other endings. The general psyche/morale/bond layer remains future
+  work; no save-version reservation in an older plan overrides the version that actually landed.
 
 ## Read order
 
@@ -49,3 +59,5 @@ last-reviewed: 2026-08-03
 - A number affects entry decisions, field quality, fatigue, injury risk or survival at once.
 - A change adds a ledger category, save field, sponsor obligation or terminal condition.
 
+- A number affects entry decisions, field quality, fatigue, injury risk, or survival simultaneously.
+- A change adds a new ledger category, save field, sponsor obligation, or terminal condition.

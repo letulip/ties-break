@@ -3,7 +3,7 @@ type: context-pack
 status: current
 area: saves
 canonical: true
-last-reviewed: 2026-08-03
+last-reviewed: 2026-08-17
 ---
 
 # Saves and worker context
@@ -28,6 +28,18 @@ last-reviewed: 2026-08-03
   and migrations are separate responsibilities.
 - IndexedDB slots and autosave recovery are user data: changes need failure-path tests, not only
   happy round trips.
+- The simulation worker owns the mutable `WorldState`; UI code communicates through the typed
+  protocol and consumes snapshots.
+- `SAVE_SCHEMA_VERSION` is v48 on `origin/main` at `6c7507b`. The persisted main RNG position was
+  introduced at v35, so current loads resume `{s, n}` rather than replaying the whole career to
+  recover the stream. Read `src/engine/world.ts` before repeating the version externally; wave
+  branches may already be ahead of `main`.
+- Every schema version from v0 through the current version has a golden fixture, and the golden-save
+  test requires a new fixture whenever the version increases.
+- Exported saves use a versioned binary envelope, gzip payload, and SHA-256 integrity check. Import
+  validation and migrations are separate responsibilities.
+- IndexedDB slots and autosave recovery are user data. Changes here require failure-path tests, not
+  only successful round trips.
 
 ## Read order
 
@@ -62,4 +74,3 @@ Then `npm run check` before delivery.
 - A command changes both worker state and IndexedDB state.
 - A protocol field is persisted or exposed in a snapshot.
 - A save change interacts with multiple tabs, PWA lifecycle events, import limits, or recovery UI.
-

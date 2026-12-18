@@ -3,7 +3,7 @@ type: context-index
 status: current
 area: project
 canonical: true
-last-reviewed: 2026-08-03
+last-reviewed: 2026-08-17
 ---
 
 # Ties Break context index
@@ -23,6 +23,20 @@ last-reviewed: 2026-08-03
   describes are `TIERS[*].minAgeYears` / `maxAgeYears` and `ECONOMY.entryCap.proPerYearByAge`. It was
   restated in a dozen specs and drifted until two documents disagreed in front of the owner, twice.
   Link to it; never copy it.
+- This is the canonical router for project knowledge; it intentionally contains links and short
+  authority rules rather than duplicating specifications.
+- Code and tests define shipped runtime behavior. Context packs summarize and route to that
+  evidence but do not replace it.
+- [The August roadmap](plans/roadmap-2026-08.md) is the current delivery ordering. The older
+  [strategy plan](plan.md) remains useful for positioning but its phase ordering is superseded.
+- Investor-facing product, monetization and architecture answers use the dated
+  [17 August commercial brief](pitch-commercial-answers-2026-08-17.md), then the canonical
+  [funding and cost model](funding-and-roadmap.md). Comparable evidence lives separately in
+  [competitor paths and monetization](research/competitor-paths-and-monetization-2026-08-17.md).
+- The two review trees are dated audits. A finding is not current merely because it appears in a
+  review; verify whether later work landed.
+- Documents without governance metadata are unclassified. Treat them as candidate context until a
+  current source or test confirms them.
 
 ## Authority order
 
@@ -52,6 +66,9 @@ A lower source can justify changing a higher one; it never silently overrides it
 | Which bench or probe answers a question | [Tools registry](../tools/README.md) – 24 live, 114 archival | `tools/`, its live half typechecked by the build | `npm run check:tools` sweeps the whole directory |
 | Delivery sequence | [Now / next / later](now-next-later.md) | The wave named there | That wave's gate plus `npm run check` |
 | Funding and commercial scenarios | [Funding routes and cost model](funding-and-roadmap.md) | Not runtime code | Recheck assumptions and source dates before external use |
+| Pitch, daughter agency, story, endings | [Product and narrative](context/product-and-narrative.md) | protocol/world state, diary, milestones, player-facing components | diary, event, week-story and future ending/psyche tests |
+| Delivery sequence | [Roadmap](plans/roadmap-2026-08.md) then [launch plan](plans/launch-plan-2026-08.md) | The wave named by the plan | The wave's specified gate plus `npm run check` |
+| Funding and commercial scenarios | [17 August commercial brief](pitch-commercial-answers-2026-08-17.md), then [funding routes and cost model](funding-and-roadmap.md) | Current runtime/product evidence plus the [separate comparable study](research/competitor-paths-and-monetization-2026-08-17.md) | Recheck assumptions, store facts and source dates before external use |
 | Architecture or quality audit | Relevant context packs, then dated reviews | Verify every claim against current code | Reproduce findings; do not inherit old severity blindly |
 
 ## Document classes
@@ -103,3 +120,5 @@ For a normal implementation task:
 No hard file-count limit: correctness wins. Every additional read must answer a live question
 rather than provide background.
 
+There is no hard file-count limit: correctness wins. The rule is that every additional context read
+must answer a live question rather than provide general background.

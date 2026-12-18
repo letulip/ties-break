@@ -1,9 +1,8 @@
 # AI-assisted art and the portal targets
 
 Companion to the art manifest in [`public/images/README.md`](../public/images/README.md).
-The shipped art is owner-supplied and at least partly AI-assisted (the trophy set is
-attested: ChatGPT image generation, owner post-processed; the other painted sets are
-presumed the same class until the owner attests them). The post-v1 plan targets two
+The shipped art is owner-supplied and AI-assisted. All six sets are attested as ChatGPT image
+generation with owner post-processing in Figma; the manifest records the provenance. The post-v1 plan targets two
 portals (`docs/plan.md`, post-v1 backlog): CrazyGames and Yandex Games. Researched
 2026-08-01 against their current developer documentation.
 
@@ -51,9 +50,8 @@ way.
   allows pre-generated AI materials (1.23); CrazyGames has no AI rule in its developer
   docs at all as of 2026-08-01.
 - What both effectively demand is what the manifest provides: a rights-ownership
-  attestation (Yandex 3.5) and consistent visual quality (CrazyGames). The open item is
-  the owner filling the `pending` method/attestation cells in the manifest – DONE 01.08.2026,
-  all six sets attested first-hand.
+  attestation (Yandex 3.5) and consistent visual quality (CrazyGames). All six sets were
+  attested first-hand on 01.08.2026; there is no remaining provenance-manifest gate.
 - "No rule found" is a snapshot, not a guarantee – portal policies are drifting
   industry-wide (Steam-style AI disclosure forms are spreading). **Re-verify both pages
   when the portal builds actually go in**, and keep the manifest current so any future

@@ -3,7 +3,7 @@ type: product-concept
 status: reference
 area: narrative
 canonical: false
-last-reviewed: 2026-08-03
+last-reviewed: 2026-08-17
 ---
 
 # Концепция игры: Ties Break — Ace Parent
@@ -11,6 +11,11 @@ last-reviewed: 2026-08-03
 > Product-pitch reference, not a shipped-feature inventory. Use
 > [the product and narrative context](context/product-and-narrative.md) before making implementation
 > claims from this document.
+>
+> The “free PWA + later ad hooks” wording below records the original July concept and is not the
+> current commercial recommendation. For an external pitch, use the permanent-unlock hypothesis in
+> [the 17 August commercial brief](pitch-commercial-answers-2026-08-17.md). It remains a recommendation
+> until the owner explicitly adopts a monetization decision.
 
 *Название утверждено владельцем 22.07.2026: полное **Ties Break: Ace Parent** (сторы/интернет), короткое **Ties Break** (иконка/экран). Двойной смысл: tie-break + «связи рвутся»; Ace Parent = ас-родитель + эйс. Родилось из пасхалок на бортах арт-портретов.*
 
