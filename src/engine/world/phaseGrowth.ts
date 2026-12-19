@@ -71,6 +71,7 @@ import { coachById, type Coach } from '../coach'
 // ⭐⭐ THE CHEMISTRY WAVE C1. `engine/chemistry.ts` is a LEAF – `ECONOMY`, two rng helpers and two
 // types – so both arrows below close nothing, and `spiritBandOf` is the world's ONE reading of her
 // spirit number, asked here rather than re-spelled (its own docblock refuses a second reader).
+import { workedWithHer } from './workedWithHer'
 import { accrueChemistry, accrueWarmChemistry, freshCoachPair, type ChemistryWeek } from '../chemistry'
 // ⭐ ROUND 52 F1: the affinity's four arguments are spelled ONCE, in the leaf her feel for the coach also reads (`world/coachFeel.ts`)
 import { coachPairAffinity } from './coachFeel'
@@ -497,10 +498,14 @@ function accrueCoachPair(world: WorldState, coach: Coach): number {
   const affinity = coachPairAffinity(world, coach)
   const events = herWeekForChemistry(world)
   const known = world.coachPairs[coach.id]
+  // ⭐ r54 STEP 5 – A COACH WHO WORKED WITH HER MOTHER starts a pair with no row one band warmer, by the SAME constant and
+  // WITHOUT the gain factor; with the chemistry trade as well, the pedigree branch already starts at that one band, so the
+  // two never stack.
+  const fresh = workedWithHer(world, coach.id) ? { ...freshCoachPair(), phase: COACH_PEDIGREE.chemistryStartPhase } : freshCoachPair()
   const after =
     coachPedigree(world.seed, coach.id, coach.tier)?.trade === 'chemistry'
       ? accrueWarmChemistry(known, affinity, world.seed, coach.id, world.week, events)
-      : accrueChemistry(known ?? freshCoachPair(), affinity, world.seed, coach.id, world.week, events)
+      : accrueChemistry(known ?? fresh, affinity, world.seed, coach.id, world.week, events)
   world.coachPairs[coach.id] = after
   return after.chem
 }

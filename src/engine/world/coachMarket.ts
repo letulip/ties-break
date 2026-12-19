@@ -18,6 +18,7 @@ import type { Coach, StyleFit } from '../coach'
 // `bandedRateCents`' own complement and `coachAskFraction` is the owner's corridor; both live in
 // `engine/coach.ts` with the rest of the price model, and this file is their world-reading half.
 import { coachAskFraction } from '../coach'
+import { MOTHER_COACH_LINE, workedWithHer } from './workedWithHer'
 import { COACH_PEDIGREE, coachPedigree, type PedigreeKind, type PedigreeTrade } from '../coachPedigree'
 // ⚠ THE ONE MONEY FORMATTER, across the same boundary `masseur.ts`, `shop.ts` and `sponsors.ts`
 // already cross: `shared/money` is a pure function of cents and reaches for nothing in the UI, so
@@ -1440,6 +1441,8 @@ export function coachMarket(world: WorldState): CoachMarketRow[] {
       // the seed (`coachPedigree`, its own sub-stream), so the card prints the same on every visit and a release or a
       // hire changes nothing here. Both lines are DRAFT copy, EN and RU together; neither names the coach's sex.
       ...pedigreeCardLines(world.seed, coach),
+      // ⭐ r54 STEP 5 – the one coach who worked with her mother says so, to her (spec mother-echoes §4.3); absent for everyone else.
+      ...(workedWithHer(world, coach.id) ? { motherLine: MOTHER_COACH_LINE } : {}),
       // ⭐⭐⭐ ROUND 44 – AND THE RELATIONSHIP CROSSES THE WIRE AT LAST (spec §8b). Read STRAIGHT off
       // the persisted pair with no second arithmetic: `chemistryReading` decides both what the number
       // is and whether there is one, so the gauge on the card and the factor in `growWeek` are the

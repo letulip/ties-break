@@ -2037,3 +2037,12 @@ Vocabulary is the tab's own: `серия W`, `массажист`, `психол
 | RU21-MON-126 | `Raises her composure` | `Поднимает самообладание` |
 
 ⚖ 19.12 владелец: «Поднимает самообладание – да, хорошая строка» – `RU21-MON-126` `APPROVED`
+
+## ⚙ 19.12 agent-authored, r54 шаг 5 – DRAFT: the seats whose person worked with her mother
+
+⚙ 19.12 agent-authored, every row `DRAFT`. One line under the masseur's or the psychologist's description when `dynasty.motherCareer.hadMasseur` / `hadPsychologist` – addressed to the parent (the mother herself, «вы»), the daughter in the third person (spec `mother-echoes-2026-12.md` §1). The psychologist's line sits ABOVE `RU21-MON-126`. The masseur is «he» in the game, so the masseur's verb is masculine; the psychologist's line has no gendered form.
+
+| id | English | Russian |
+| --- | --- | --- |
+| RU21-MON-127 | `I kept you on your feet through your seasons – your daughter will be in the same hands.` | `Я держал вас на ногах все ваши сезоны – ваша дочь будет в тех же руках.` |
+| RU21-MON-128 | `We talked through your hardest matches – I would be glad to do the same for your daughter.` | `Мы вместе разбирали ваши самые трудные матчи – с радостью сделаю то же для вашей дочери.` |

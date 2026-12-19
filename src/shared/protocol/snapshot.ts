@@ -439,6 +439,8 @@ export interface Snapshot {
    *  career in the corpus (a linux one that cannot be regenerated on a Mac included), and a key that is always present with no value breaks D-07's per-key size census
    *  (`JSON.stringify(undefined)` is `undefined`). So the wire carries the keys every career carries, and this one more on a dynasty career. */
   openingFundsCents?: number
+  /** ⭐ r54 STEP 5 (19.12) – WHICH SEATS HER MOTHER HAD (`dynasty.motherCareer.hadMasseur | hadPsychologist`): the masseur's and the psychologist's cards each carry one line addressed to the parent. ABSENT – the key – unless a dynasty career's mother had at least one (D-07's census, as `openingFundsCents`). Derived, no save key. */
+  motherSeats?: { masseur: boolean; psychologist: boolean }
   /** ⭐ ROUND 46 #22 – IS THE DEV LIFE-EVENT BOOST ON in the worker right now. Transient, never saved: the More
    *  screen's switch shows the worker's own state rather than a belief of its own. */
   devLifeBoost: boolean

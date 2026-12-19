@@ -162,6 +162,8 @@ interface StaffMember {
   line: string
   /** ⭐ r54 step 2 (19.12) – ONE QUIET NOTE UNDER THE LINE, optional: only the psychologist's card has one today. */
   note?: string
+  /** ⭐ r54 STEP 5 (19.12) – the seat's line from a specialist who worked with her mother, addressed to the parent; printed ABOVE `note`. */
+  motherNote?: string
   /** The headline weekly figure, already formatted – the SNAPSHOT's, never the catalogue's. */
   priceLabel: string
   hireMessage: string
@@ -334,6 +336,7 @@ const masseur = computed<StaffMember>(() => ({
   portrait: 'masseur',
   hired: masseurHired.value,
   line: masseurLine.value,
+  motherNote: game.snapshot?.motherSeats?.masseur ? t('I kept you on your feet through your seasons – your daughter will be in the same hands.') : undefined,
   priceLabel: masseurSalary.value,
   // Both directions ask, the screen's own doctrine (see the coach's `releasing` next door): a screen
   // that asks before it starts paying somebody and not before it stops is not neutral about the two.
@@ -479,6 +482,7 @@ const psychologist = computed<StaffMember>(() => ({
   portrait: 'psychologist',
   hired: psychologistHired.value,
   line: psychologistLine.value,
+  motherNote: game.snapshot?.motherSeats?.psychologist ? t('We talked through your hardest matches – I would be glad to do the same for your daughter.') : undefined,
   // ⭐ r54 STEP 2 (19.12) – THE ONE QUIET NOTE, his approved line («Поднимает самообладание – да, хорошая
   // строка вообще»), shown while she is NOT yet on the professional table (`activeLadder` is the engine's
   // own `activeLadderOf`, already on the wire – no new key). HONEST BY MEASUREMENT (specialists-before-pro
@@ -772,6 +776,7 @@ async function doSetFocus(): Promise<void> {
       <span class="staff-art portrait-strip"><img :src="supportPortraitUrl(m.portrait)" alt="" /></span>
       <span class="staff-body">
         <span class="cm-load staff-line">{{ m.line }}</span>
+        <span v-if="m.motherNote" class="cm-load staff-note" data-testid="staff-mother-note">{{ m.motherNote }}</span>
         <span v-if="m.note" class="cm-load staff-note" data-testid="staff-note">{{ m.note }}</span>
       </span>
       <span class="staff-right">

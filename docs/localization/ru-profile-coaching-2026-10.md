@@ -1589,3 +1589,11 @@ The Coach tile on the daughter's screen gains a third line, **only while a coach
 | RU23-PED-07 | `Rate +{0} % for the name` | `Ставка +{0} % за имя` | `APPROVED` |
 
 ⚖ 22.10 владелец: «строки карточки ок» – RU23-PED-07 `APPROVED`
+
+## ⚙ 19.12 agent-authored, r54 шаг 5 – the coach who worked with her mother
+
+⚙ 19.12 agent-authored; every row is `DRAFT` and his live edit follows. Source: `MOTHER_COACH_LINE` in `src/engine/world/workedWithHer.ts`, printed on the ONE coach's Coach Market row (`CoachMarketRow.motherLine`) of a daughter whose mother had a professional career. **Addressed to the parent – to the mother herself, on «вы» – and the daughter is in the third person** (spec `mother-echoes-2026-12.md` §1, owner 19.12). No sex for the coach, no pronoun (R15-7): `поработаю` is neutral.
+
+| id | English | Russian | status |
+| --- | --- | --- | --- |
+| RU23-MOM-01 | `We worked together for years – I would be glad to work with your daughter.` | `Мы много лет работали вместе – с радостью поработаю с вашей дочерью.` | `DRAFT` |

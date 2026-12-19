@@ -1580,6 +1580,8 @@ export interface CoachMarketRow {
    *  gives back, both engine sentences read through `engineText`. ABSENT for every coach without a past – a plain card
    *  is the card that shipped. A fact of the seed, derived at snapshot time: no save key, no schema move. */
   pedigree?: { past: string; trade: string; labourPct: number }
+  /** ⭐ r54 STEP 5 (19.12) – THE ONE COACH WHO WORKED WITH HER MOTHER: one engine sentence addressed to the parent (`workedWithHer`). ABSENT on every other row and on every career without a professional mother – a fact of the seed, no save key. */
+  motherLine?: string
 }
 
 /** Her academy scholarship as the UI needs it (schema v21). The engine keeps the level; the screens

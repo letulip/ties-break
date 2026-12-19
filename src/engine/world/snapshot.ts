@@ -147,6 +147,7 @@ import { coachLoadViewOf, pendingKnock, radarViewOf } from './knock'
 // ⭐⭐ B-03 (26.09): `adPortfolioView` is the Money shelf's rows, derived beside the letter writer
 // that decides what may be written – one gate, two surfaces (see the `adPortfolio` line below).
 import { houseKnowsHer } from './houseKnowsHer'
+import { motherSeats } from './workedWithHer'
 import { adPortfolioView, coachTravelFareFor, masseurTravelFareFor, sparringTravelFareFor, travelCostFor } from './sponsors'
 // Round 29 part four P7/P8 – the fame fold (zero draws, nothing persisted; see world/fame.ts).
 import { fameAt } from './fame'
@@ -2171,6 +2172,8 @@ export function toSnapshot(world: WorldState, stopReasons?: StopReason[]): Snaps
     // – not `null`, not `undefined` – on a career with no legacy): the Money screen quotes the number the career really got, not its tier's base. The test is the BLOCK's
     // presence and not the number's truthiness, so a legal grant of zero cents is still a grant.
     ...(world.legacy ? { openingFundsCents: world.legacy.savingsSliceCents } : {}),
+    // ⭐ r54 STEP 5 – the seats' two flags, key ABSENT unless her mother had one (`motherSeats`).
+    ...(motherSeats(world) ? { motherSeats: motherSeats(world)! } : {}),
     devLifeBoost: lifeEventBoostOn(),
     // ⭐⭐⭐ v85 T10 – WHICH PREGNANCY PAINTING THE WEEK WEARS, and the ONE fact of `world.pregnancy`
     // that crosses to the UI. The record itself stays engine-side (T1's own ruling); the window is

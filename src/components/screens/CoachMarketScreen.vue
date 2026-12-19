@@ -1377,6 +1377,8 @@ function scrollToTier(tier: CoachTier): void {
           <span v-if="r.pedigree" class="cm-pedigree-past">{{ engineText(r.pedigree.past) }}</span>
           <span v-if="r.pedigree" class="cm-pedigree-trade">{{ engineText(r.pedigree.trade) }}</span>
           <span v-if="r.pedigree" class="cm-pedigree-rate">{{ t('Rate +{0} % for the name', [r.pedigree.labourPct]) }}</span>
+          <!-- ⭐ r54 STEP 5 – THE ONE COACH WHO WORKED WITH HER MOTHER, a quiet line addressed to the parent (spec mother-echoes §4.3); absent on every other row. -->
+          <span v-if="r.motherLine" class="cm-mother-line" data-testid="cm-mother-line">{{ engineText(r.motherLine) }}</span>
           <!-- WHAT THE RUNG IS WORTH TO HER, computed from her own headroom. Its own line, because
                it is the number the owner asked for and it must never be the thing that truncates.
 
@@ -1576,7 +1578,8 @@ function scrollToTier(tier: CoachTier): void {
 .cm-blurb,
 .cm-pedigree-past,
 .cm-pedigree-trade,
-.cm-pedigree-rate {
+.cm-pedigree-rate,
+.cm-mother-line {
   font-size: 10.5px;
   line-height: 1.35;
   color: var(--muted);
