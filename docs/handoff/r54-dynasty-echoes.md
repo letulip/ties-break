@@ -74,7 +74,19 @@ speak to the public and say «her mother».
   superseded remote branches wait for his `git push origin --delete`.
 
 ## Gates
-(filled at the close – see the ledger's last section)
+FINAL CHAIN (clean worktree `tb-r54-gate`, `npm ci`, every verdict from its own file with a
+freshness check). At `61c95630` (`r54h-*.log`): check `R54H_CHECK_EXIT=0` (engine purity ok, the
+no-media gate ok, unit green in 422 s with one accepted late ack, component 336 files / 3949,
+build, install size ok), e2e on the Mac `R54H_E2E_EXIT=0` (151), lqa:ru `R54H_LQA_EXIT=0`, e2e in
+CI's Linux image `R54H_LINUX_E2E_EXIT=0` (151), build line `61c9563` in the gate's `dist`. At
+`d5cdf398` (`r54g-*.log`; above it only two re-recorded identity records, one CSS declaration for
+coach names on narrow screens and docs): sim `R54G_SIM_EXIT=0` (13 files, 380 s) and, in a
+linux/amd64 node:22 container, the l3-7 twin with the three coach-travel files
+`R54G_CONTAINER_EXIT=0` (4 files / 30). The first chain at `d5cdf398` was red in two places, both
+closed: the inbox and shop identity records (they are taken from the e2e fixtures, which N11
+regenerated – re-recorded, only the `pro*` and `parting*` arms moved) and one coach row 34 px over
+its browser-face height in the Linux image (a name 2 px wider than its column – N12).
+Frozen MAIN capture unmoved (41550 / `e6b0c709`). Schema v95 → v96, all four parts.
 
 ## Process notes
 - The architect's brief told step 2 to keep three snapshot keys whose only readers it removed;
