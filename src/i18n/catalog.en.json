@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "count": 6724,
+  "count": 6721,
   "keys": {
     " (+{0} banked – a ranking needs {1} events with points, or {2})": {"home":["src/engine/world/tournamentClose.ts"],"area":["engine"],"ph":[["points"],["RANKABLE_MIN.tournaments"],["RANKABLE_MIN.points"]],"wrapped":true},
     " (does not improve best {0})": {"home":["src/engine/world/tournamentClose.ts"],"area":["engine"],"ph":[["bestN"]],"wrapped":true},
@@ -2366,9 +2366,6 @@
     "Her face is already on our posters, and we would rather she wore our kit while it is there. Our kit paper with her has run out, so this is us renewing it – on the terms her ranking earns today.": {"home":["src/components/OfferLetter.vue"],"area":["letters"],"wrapped":true},
     "Her farewell match": {"home":["src/engine/world/albumBook.ts"],"area":["album"],"wrapped":true},
     "Her first border, and she watched the signs change the whole way.": {"home":["src/engine/diary/travelNotes.ts"],"area":["diary"],"wrapped":true,"seat":["diary.travel"]},
-    "Her first counting W-series result opens a place for a hitting partner.": {"home":["src/engine/world/sparring.ts"],"area":["engine"],"wrapped":true,"seat":["engine.text"]},
-    "Her first counting W-series result opens a place for a masseur.": {"home":["src/engine/world/masseur.ts"],"area":["engine"],"wrapped":true,"seat":["engine.text"]},
-    "Her first counting W-series result opens a place for a psychologist.": {"home":["src/engine/world/psychologist.ts"],"area":["engine"],"wrapped":true,"seat":["engine.text"]},
     "Her first days on a court": {"home":["src/engine/world/albumBook.ts"],"area":["album"],"wrapped":true},
     "Her first international entry – {0}.": {"home":["src/engine/diary.ts"],"area":["diary"],"ph":[["short(m.tier)"]],"wrapped":true},
     "Her first international entry.": {"home":["src/engine/diary.ts"],"area":["diary"],"wrapped":true},
@@ -2738,7 +2735,6 @@
     "Loading…": {"home":["src/App.vue"],"area":["screens"],"wrapped":true},
     "Local, Regional and National results. These are the points that open her next tier.": {"home":["src/components/screens/StatsScreen.vue"],"area":["scripts"],"wrapped":true},
     "Lock the door if you go out.": {"home":["src/composables/fridgeNote.ts"],"area":["scripts"],"wrapped":true,"seat":["fridge.note"]},
-    "Locked": {"home":["src/components/SupportStaffTab.vue"],"area":["screens"],"wrapped":true},
     "Long enough that we stopped asking.": {"home":["src/engine/world/albumCorpus.ts"],"area":["album"],"wrapped":true,"seat":["album.corpus"]},
     "Long lunch": {"home":["src/composables/weekGrid.ts"],"area":["scripts"],"wrapped":true},
     "Long matches suit her. The other girl tires first.": {"home":["src/engine/radar.ts"],"area":["ledger"],"wrapped":true,"seat":["engine.text"]},
@@ -3284,6 +3280,7 @@
     "Raise a Champion. Together.": {"home":["src/components/OnboardingWizard.vue"],"area":["scripts"],"wrapped":true},
     "Raise another": {"home":["src/components/EndingScreen.vue"],"area":["screens"],"wrapped":true},
     "Raise her daughter": {"home":["src/components/EndingScreen.vue"],"area":["scripts"],"wrapped":true},
+    "Raises her composure": {"home":["src/components/SupportStaffTab.vue"],"area":["scripts"],"wrapped":true},
     "Rally": {"home":["src/components/HerWeekTab.vue"],"area":["scripts"],"wrapped":true},
     "Rally sessions are not adding to that any more.": {"home":["src/engine/radar.ts"],"area":["ledger"],"wrapped":true,"seat":["engine.text"]},
     "Rally work": {"home":["src/composables/weekGrid.ts"],"area":["scripts"],"wrapped":true},

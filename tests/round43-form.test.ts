@@ -61,7 +61,6 @@ import {
   sparringWeeklyCents,
   sparringWorksThisWeek,
   SPARRING_CHANGE_KEY,
-  SPARRING_LOCKED_DETAIL,
   SPARRING_RECEIPT,
   toSnapshot,
 } from '../src/engine/world'
@@ -290,10 +289,13 @@ describe('§4 the sparring partner – one channel, and the fence around it', ()
     }
   })
 
-  it('the gate, the refusal and the dial are all the engine`s (R10-16)', () => {
+  it('the gate (open from day one, 19.12), the dial and the price are all the engine`s (R10-16)', () => {
+    // ⚖ 19.12.2026 (r54 step 2): this line claimed «a junior is locked, and the refusal is the card sentence».
+    // The gate is gone; the claim is REPLACED by its positive – a fresh junior hires him.
     const junior = createWorld('sparring-gate', DEFAULT_PROFILE)
-    expect(sparringUnlocked(junior)).toBe(false)
-    expect(() => hireSparring(junior, true)).toThrow(SPARRING_LOCKED_DETAIL)
+    expect(sparringUnlocked(junior)).toBe(true)
+    hireSparring(junior, true)
+    expect(junior.sparringHired).toBe(true)
     const pro = besideEliteCoach('sparring-gate-2')
     expect(sparringUnlocked(pro)).toBe(true)
     hireSparring(pro, true)
@@ -461,8 +463,8 @@ describe('§7 his 17.09 copy review – one vocabulary for the seat, and it is t
     hireSparring(world, false)
     resolveSparring(world, false)
     const said = world.events.map((e) => e.text)
-    said.push(SPARRING_LOCKED_DETAIL, SPARRING_RECEIPT)
-    // Not vacuous: six writes above, and the two constants.
+    said.push(SPARRING_RECEIPT)
+    // Not vacuous: six writes above, and the constant.
     expect(said.length, 'the gather really gathered something').toBeGreaterThan(6)
     return said
   }

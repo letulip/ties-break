@@ -64,7 +64,6 @@ import ConfirmDialog from './ConfirmDialog.vue'
 // computation to drift. Two tabs quoting one figure from two implementations is the defect class
 // this strip was written to fix one level down – see the component's own header.
 import HouseholdStrip from './HouseholdStrip.vue'
-import { MASSEUR_LOCKED_DETAIL } from '../engine/world/masseur'
 // v76 – the second seat's refusal, from the engine that throws it (the R10-16 doctrine, the masseur's
 // import one line up asked of the next seat over).
 // ⭐ v76 T3 – and the year-focus catalogue beside it. `PSY_FOCUSES` is the ORDER the row renders in,
@@ -73,7 +72,6 @@ import { MASSEUR_LOCKED_DETAIL } from '../engine/world/masseur'
 // reading it here leaks no derivation the snapshot should own. Everything that IS a derivation – the
 // chosen year, which options are live, and the sentence for whatever is closed – comes off the wire.
 import {
-  PSYCHOLOGIST_LOCKED_DETAIL,
   PSY_FOCUSES,
   PSY_FOCUS_LABEL,
   PSY_FOCUS_LINE,
@@ -83,7 +81,6 @@ import { weekLabel } from '../i18n/dates'
 // ⭐⭐⭐ v80, WAVE F2 – the third seat's refusal, from the engine that throws it (the R10-16 doctrine,
 // asked of one more seat). Nothing else of his is imported: his rung catalogue is `ECONOMY.sparring`
 // below, and every live fact is the snapshot's.
-import { SPARRING_LOCKED_DETAIL } from '../engine/world/sparring'
 import type { PsyFocus } from '../engine/world/state'
 // v59 step 2 - the dial's option table. A static market catalogue in the same register as
 // `COACH_TIER_LABEL` next door: labels and prices keyed on nothing the world decides, so reading it
@@ -160,10 +157,11 @@ interface StaffMember {
    *  the `data-staff` hook and the confirm dialogs' selector – a UI identity – and the stem is a
    *  FILENAME the owner chose. Tying them would make a rename of either silently 404 the other. */
   portrait: string
-  unlocked: boolean
   hired: boolean
   /** The one line under the name, in whatever state he is in. */
   line: string
+  /** ⭐ r54 step 2 (19.12) – ONE QUIET NOTE UNDER THE LINE, optional: only the psychologist's card has one today. */
+  note?: string
   /** The headline weekly figure, already formatted – the SNAPSHOT's, never the catalogue's. */
   priceLabel: string
   hireMessage: string
@@ -220,7 +218,6 @@ interface StaffMember {
 // gate, the flat salary, and his room note (the plan's §4 sentence) – so the card cannot invent a
 // number the engine did not derive.
 const masseurHired = computed(() => game.snapshot?.masseurHired ?? false)
-const masseurUnlocked = computed(() => game.snapshot?.masseurUnlocked ?? false)
 const masseurSalary = computed(() => formatCents(game.snapshot?.masseurSalaryCents ?? 0))
 // The one line under his name, by state. LOCKED prints the ENGINE's own refusal
 // (MASSEUR_LOCKED_DETAIL – the sentence `hireMasseur` throws), the R10-16 doctrine: a disabled
@@ -233,7 +230,6 @@ const masseurSalary = computed(() => formatCents(game.snapshot?.masseurSalaryCen
 // already a `t()` literal, and feeding a sentence that is already Russian back through the boundary would
 // count a miss for a string that was never meant to be a key. English returns the text as written.
 const masseurLine = computed(() => {
-  if (!masseurUnlocked.value) return engineText(MASSEUR_LOCKED_DETAIL)
   if (masseurHired.value) return engineText(game.snapshot?.masseurNote ?? '')
   return t('Table work at home every week, and a hand on every rehab – layoffs end sooner.')
 })
@@ -336,7 +332,6 @@ const masseur = computed<StaffMember>(() => ({
   id: 'masseur',
   name: t('Masseur'),
   portrait: 'masseur',
-  unlocked: masseurUnlocked.value,
   hired: masseurHired.value,
   line: masseurLine.value,
   priceLabel: masseurSalary.value,
@@ -383,7 +378,6 @@ const masseur = computed<StaffMember>(() => ({
 // A hired line claiming an effect today would be «вы заплатили и не можете этого заметить» written
 // the other way round: the card boasting before the engine can pay for it.
 const psychologistHired = computed(() => game.snapshot?.psychologistHired ?? false)
-const psychologistUnlocked = computed(() => game.snapshot?.psychologistUnlocked ?? false)
 const psychologistSalary = computed(() => formatCents(game.snapshot?.psychologistSalaryCents ?? 0))
 // The roster catalogue, read here for the same reason `MASSEUR_RUNGS` is: it is STATIC – labels and
 // prices keyed on nothing the world decides – so reading it on the screen leaks no derivation the
@@ -463,7 +457,6 @@ const psychologistNudge = computed(() => psychologistFocusNudge(game.snapshot))
 // R10-16 doctrine. HIRED and UNHIRED both print what the retainer IS, because that is all that is
 // true of him today; the focus row that will say what he WORKS ON is T3's.
 const psychologistLine = computed(() => {
-  if (!psychologistUnlocked.value) return engineText(PSYCHOLOGIST_LOCKED_DETAIL)
   // ⭐ THE RUNNING YEAR LIVES HERE (the owner, 14.09: «да, вписывай строку с годом» – wave-5
   // question 9). The four PSY_FOCUS_LINE sentences were on screen ~3 weeks a year, because the
   // note under the focus row correctly prints the engine's refusal whenever a change is closed
@@ -484,9 +477,14 @@ const psychologist = computed<StaffMember>(() => ({
   id: 'psychologist',
   name: t('Psychologist'),
   portrait: 'psychologist',
-  unlocked: psychologistUnlocked.value,
   hired: psychologistHired.value,
   line: psychologistLine.value,
+  // ⭐ r54 STEP 2 (19.12) – THE ONE QUIET NOTE, his approved line («Поднимает самообладание – да, хорошая
+  // строка вообще»), shown while she is NOT yet on the professional table (`activeLadder` is the engine's
+  // own `activeLadderOf`, already on the wire – no new key). HONEST BY MEASUREMENT (specialists-before-pro
+  // §5.2): about +7 composure by 18 and about one point of wins – a claim about her composure and NO
+  // promise about tight matches, which is why it says only what it raises.
+  note: game.snapshot?.activeLadder === 'wta' ? undefined : t('Raises her composure'),
   priceLabel: psychologistSalary.value,
   // Both directions ask, the screen's own doctrine – see the masseur's pair above.
   hireMessage: t('Hire a psychologist for {0} a week ({1})? You can end the arrangement any week, like the coach.', [psychologistSalary.value, psychologistRungLabel.value.toLowerCase()]),
@@ -547,7 +545,6 @@ const psychologist = computed<StaffMember>(() => ({
 // every week would be boasting about a counterfactual. The one week he has something to show is her
 // first match back from a gap he covered, and that is a feed receipt.
 const sparringHired = computed(() => game.snapshot?.sparringHired ?? false)
-const sparringUnlocked = computed(() => game.snapshot?.sparringUnlocked ?? false)
 const sparringSalary = computed(() => formatCents(game.snapshot?.sparringSalaryCents ?? 0))
 // The roster catalogue, read here for the same reason `MASSEUR_RUNGS` and `PSYCHOLOGIST_RUNGS` are:
 // it is STATIC – labels and prices keyed on nothing the world decides – so reading it on the screen
@@ -602,7 +599,6 @@ const sparringTravelSub = computed(() => {
 // the bill and the card, so the screen cannot claim a free week the ledger charged for.
 const sparringStoodDown = computed(() => game.snapshot?.sparringStoodDown ?? false)
 const sparringLine = computed(() => {
-  if (!sparringUnlocked.value) return engineText(SPARRING_LOCKED_DETAIL)
   if (sparringHired.value && sparringStoodDown.value) {
     return t('The hitting partner remains with the team, but is not working this week. No salary is charged.')
   }
@@ -613,7 +609,6 @@ const sparring = computed<StaffMember>(() => ({
   id: 'sparring',
   name: t('Hitting partner'),
   portrait: 'sparring',
-  unlocked: sparringUnlocked.value,
   hired: sparringHired.value,
   line: sparringLine.value,
   priceLabel: sparringSalary.value,
@@ -773,14 +768,14 @@ async function doSetFocus(): Promise<void> {
          ⚠ NO `loading="lazy"` UNLIKE THE MARKET ROW, and the difference is the list length: sixteen
          coach rows are a scroll, two seats are a screen, and a lazy image on a card the player is
          already looking at buys a blank strip rather than a saved request. -->
-    <div class="staff-card" :class="{ locked: !m.unlocked }">
+    <div class="staff-card">
       <span class="staff-art portrait-strip"><img :src="supportPortraitUrl(m.portrait)" alt="" /></span>
       <span class="staff-body">
         <span class="cm-load staff-line">{{ m.line }}</span>
+        <span v-if="m.note" class="cm-load staff-note" data-testid="staff-note">{{ m.note }}</span>
       </span>
       <span class="staff-right">
-        <span v-if="!m.unlocked" class="cm-action is-locked">{{ t('Locked') }}</span>
-        <button v-else-if="!m.hired" :disabled="game.busy" @click="hiring = m.id">{{ t('Hire') }}</button>
+        <button v-if="!m.hired" :disabled="game.busy" @click="hiring = m.id">{{ t('Hire') }}</button>
         <button v-else :disabled="game.busy" @click="releasing = m.id">{{ t('Let go') }}</button>
       </span>
     </div>
@@ -788,7 +783,7 @@ async function doSetFocus(): Promise<void> {
          Offered from the unlock (choosing the arrangement BEFORE hiring prices the card and the
          confirm honestly); the active rung is the snapshot's, and the headline price above
          follows it because the ENGINE prices the rung. A seat with no dial simply has none. -->
-    <div v-if="m.dial && m.unlocked" class="staff-dial" role="radiogroup" :aria-label="m.dial.label">
+    <div v-if="m.dial" class="staff-dial" role="radiogroup" :aria-label="m.dial.label">
       <button
         v-for="r in m.dial.rungs"
         :key="r.value"
@@ -964,11 +959,10 @@ async function doSetFocus(): Promise<void> {
   overflow: hidden;
   min-height: 136px;
 }
-.staff-card.locked {
-  /* ⚠ ON THE WHOLE CARD AND SO THE PORTRAIT DIMS WITH IT, which is `.cm-row.blocked .cm-art`'s
-     intent reached by the shorter road: a seat the career cannot open yet should read as one
-     picture and all. Nothing here needed a second rule. */
-  opacity: 0.75;
+/* ⚖ 19.12 (r54 step 2): the `.staff-card.locked` dimming rule went with the gate – no seat is locked now. */
+.staff-note {
+  margin-top: 4px;
+  opacity: 0.8;
 }
 /* ⭐⭐ ROUND 43 #2 – THE STRIP. 96px, the same window the coach roster uses one tab over, and that
    is a deliberate borrowing rather than a coincidence: this chapter already borrows `.cm-load` and

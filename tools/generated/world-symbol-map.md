@@ -8,7 +8,7 @@ Regenerate with `node scripts/world-map.mjs`; `node scripts/world-map.mjs --chec
 
 **Do not read this file to answer one question** – that is the habit it exists to replace. `node scripts/world-map.mjs <symbol>` prints the owner and the line, and a plain `grep <symbol> tools/generated/world-symbol-map.md` does the same for a partial name.
 
-539 exported names across 70 owning modules.
+536 exported names across 70 owning modules.
 
 ## Areas
 
@@ -17,16 +17,16 @@ Regenerate with `node scripts/world-map.mjs`; `node scripts/world-map.mjs --chec
 | `src/engine/world/lifeBeat.ts` | THE LIFE BEAT – the week the game stops because SHE said something (the private life, wave 2) | 55 |
 | `src/engine/world/assets.ts` | ⭐⭐ WHAT THE FAMILY OWNS – the shelf's PURE READS, and nothing that spends money | 23 |
 | `src/engine/world/coachMarket.ts` | THE COACH MARKET: who is available at her age and rung, what they cost, and what hiring one does | 23 |
-| `src/engine/world/psychologist.ts` | THE PSYCHOLOGIST: the second seat of the travelling team, and the one that does not travel (docs/plans/the-travelling-team-2026-08.md §2, the owner's ruling Б – «массажист ездит, психолог работает дистанционно и стоит только зарплату»; the whole seat is specced in docs/specs/the-psychologists-year-2026-09.md and briefed in docs/plans/life-wave-5-builder-2026-09.md §2 T2) | 23 |
 | `src/engine/world/ladder.ts` | THE LADDER: where she stands, and what that standing opens | 22 |
-| `src/engine/world/masseur.ts` | THE MASSEUR: the first seat of the travelling team (docs/plans/the-travelling-team-2026-08.md, step 1 – the owner's ruling Б, re-cut 22.08) | 22 |
+| `src/engine/world/psychologist.ts` | THE PSYCHOLOGIST: the second seat of the travelling team, and the one that does not travel (docs/plans/the-travelling-team-2026-08.md §2, the owner's ruling Б – «массажист ездит, психолог работает дистанционно и стоит только зарплату»; the whole seat is specced in docs/specs/the-psychologists-year-2026-09.md and briefed in docs/plans/life-wave-5-builder-2026-09.md §2 T2) | 22 |
+| `src/engine/world/masseur.ts` | THE MASSEUR: the first seat of the travelling team (docs/plans/the-travelling-team-2026-08.md, step 1 – the owner's ruling Б, re-cut 22.08) | 21 |
 | `src/engine/world/college.ts` | ⭐⭐ WHAT IS BEHIND THE DOOR – the college years, wired into the world (P5, 16.08.2026, docs/specs/college-as-a-second-act-2026-08.md) | 20 |
 | `src/engine/world/endings.ts` | THE ENDINGS, WIRED INTO THE WORLD: the latch, the two questions, the four-year freeze and the guard that stops a stale screen mutating a career that has stopped | 20 |
 | `src/engine/chemistry.ts` | CHEMISTRY – the coach relationship as a trajectory (docs/specs/the-chemistry-2026-09.md, wave C1) | 18 |
 | `src/engine/world/medical.ts` | THE GATES: condition, the doctor's veto, the layoff, and whether she may enter at all | 17 |
 | `src/engine/world/birthday.ts` | HER BIRTHDAY, AND WHAT YOU GIVE HER | 14 |
 | `src/engine/world/multiWeek.ts` | ⭐ R2-13 PHASE 1 – THE FOUR-WEEK ADVANCE, AND THE TWO FACTS A SECOND WEEK BUTTON NEEDS | 14 |
-| `src/engine/world/sparring.ts` | THE SPARRING PARTNER: the third seat of the travelling team, and the one with the narrowest job in the game | 13 |
+| `src/engine/world/sparring.ts` | THE SPARRING PARTNER: the third seat of the travelling team, and the one with the narrowest job in the game | 12 |
 | `src/engine/world/entryCaps.ts` | THE ANNUAL ENTRY CAPS: the ITF junior allowance, the WTA professional one (AER) – and since P1 the JUNIOR ACCESS rules, which are the same family of rule from the same two rulebooks | 11 |
 | `src/engine/world/lifeBeat/pregnancy.ts` | A-06 / T6.10 – `world/lifeBeat.ts` §14 MOVED HERE VERBATIM, span for span, comments and all | 11 |
 | `src/engine/world/sponsors.ts` | THE MONEY FROM OUTSIDE THE FAMILY: sponsors, the offers they make, and what a trip costs once somebody else is helping pay for it | 11 |
@@ -203,34 +203,6 @@ THE COACH MARKET: who is available at her age and rung, what they cost, and what
 - `settleCoachDeal` – `src/engine/world/coachMarket.ts`
 - `supportPayrollWeeklyCents` – `src/engine/world/coachMarket.ts`
 
-### `src/engine/world/psychologist.ts`
-
-THE PSYCHOLOGIST: the second seat of the travelling team, and the one that does not travel (docs/plans/the-travelling-team-2026-08.md §2, the owner's ruling Б – «массажист ездит, психолог работает дистанционно и стоит только зарплату»; the whole seat is specced in docs/specs/the-psychologists-year-2026-09.md and briefed in docs/plans/life-wave-5-builder-2026-09.md §2 T2).
-
-- `hirePsychologist` – `src/engine/world/psychologist.ts`
-- `PSY_FOCUS_LABEL` – `src/engine/world/psychologist.ts`
-- `PSY_FOCUS_LINE` – `src/engine/world/psychologist.ts`
-- `PSY_FOCUSES` – `src/engine/world/psychologist.ts`
-- `PSYCHOLOGIST_CHANGE_KEY` – `src/engine/world/psychologist.ts`
-- `PSYCHOLOGIST_FOCUS_DECLINE_REFUSAL` – `src/engine/world/psychologist.ts`
-- `PSYCHOLOGIST_FOCUS_NOT_READY_REFUSAL` – `src/engine/world/psychologist.ts`
-- `PSYCHOLOGIST_FOCUS_SEASON_REFUSAL` – `src/engine/world/psychologist.ts`
-- `PSYCHOLOGIST_FOCUS_UNHIRED_REFUSAL` – `src/engine/world/psychologist.ts`
-- `PSYCHOLOGIST_FOCUS_UNKNOWN_REFUSAL` – `src/engine/world/psychologist.ts`
-- `PSYCHOLOGIST_LOCKED_DETAIL` – `src/engine/world/psychologist.ts`
-- `psychologistFocusDetailOf` – `src/engine/world/psychologist.ts`
-- `psychologistFocusOpen` – `src/engine/world/psychologist.ts`
-- `psychologistFocusRefusal` – `src/engine/world/psychologist.ts`
-- `psychologistFocusSeasonFor` – `src/engine/world/psychologist.ts`
-- `psychologistRungOf` – `src/engine/world/psychologist.ts`
-- `psychologistUnlocked` – `src/engine/world/psychologist.ts`
-- `psychologistWeeklyCents` – `src/engine/world/psychologist.ts`
-- `psychologistWorksInWeek` – `src/engine/world/psychologist.ts`
-- `psychologistWorksThisWeek` – `src/engine/world/psychologist.ts`
-- `resolvePsychologist` – `src/engine/world/psychologist.ts`
-- `setPsychologistFocus` – `src/engine/world/psychologist.ts`
-- `setPsychologistRung` – `src/engine/world/psychologist.ts`
-
 ### `src/engine/world/ladder.ts`
 
 THE LADDER: where she stands, and what that standing opens.
@@ -258,13 +230,39 @@ THE LADDER: where she stands, and what that standing opens.
 - `tierOpenFor` – `src/engine/world/ladder.ts`
 - `tierOutgrown` – `src/engine/world/ladder.ts`
 
+### `src/engine/world/psychologist.ts`
+
+THE PSYCHOLOGIST: the second seat of the travelling team, and the one that does not travel (docs/plans/the-travelling-team-2026-08.md §2, the owner's ruling Б – «массажист ездит, психолог работает дистанционно и стоит только зарплату»; the whole seat is specced in docs/specs/the-psychologists-year-2026-09.md and briefed in docs/plans/life-wave-5-builder-2026-09.md §2 T2).
+
+- `hirePsychologist` – `src/engine/world/psychologist.ts`
+- `PSY_FOCUS_LABEL` – `src/engine/world/psychologist.ts`
+- `PSY_FOCUS_LINE` – `src/engine/world/psychologist.ts`
+- `PSY_FOCUSES` – `src/engine/world/psychologist.ts`
+- `PSYCHOLOGIST_CHANGE_KEY` – `src/engine/world/psychologist.ts`
+- `PSYCHOLOGIST_FOCUS_DECLINE_REFUSAL` – `src/engine/world/psychologist.ts`
+- `PSYCHOLOGIST_FOCUS_NOT_READY_REFUSAL` – `src/engine/world/psychologist.ts`
+- `PSYCHOLOGIST_FOCUS_SEASON_REFUSAL` – `src/engine/world/psychologist.ts`
+- `PSYCHOLOGIST_FOCUS_UNHIRED_REFUSAL` – `src/engine/world/psychologist.ts`
+- `PSYCHOLOGIST_FOCUS_UNKNOWN_REFUSAL` – `src/engine/world/psychologist.ts`
+- `psychologistFocusDetailOf` – `src/engine/world/psychologist.ts`
+- `psychologistFocusOpen` – `src/engine/world/psychologist.ts`
+- `psychologistFocusRefusal` – `src/engine/world/psychologist.ts`
+- `psychologistFocusSeasonFor` – `src/engine/world/psychologist.ts`
+- `psychologistRungOf` – `src/engine/world/psychologist.ts`
+- `psychologistUnlocked` – `src/engine/world/psychologist.ts`
+- `psychologistWeeklyCents` – `src/engine/world/psychologist.ts`
+- `psychologistWorksInWeek` – `src/engine/world/psychologist.ts`
+- `psychologistWorksThisWeek` – `src/engine/world/psychologist.ts`
+- `resolvePsychologist` – `src/engine/world/psychologist.ts`
+- `setPsychologistFocus` – `src/engine/world/psychologist.ts`
+- `setPsychologistRung` – `src/engine/world/psychologist.ts`
+
 ### `src/engine/world/masseur.ts`
 
 THE MASSEUR: the first seat of the travelling team (docs/plans/the-travelling-team-2026-08.md, step 1 – the owner's ruling Б, re-cut 22.08).
 
 - `hireMasseur` – `src/engine/world/masseur.ts`
 - `MASSEUR_CHANGE_KEY` – `src/engine/world/masseur.ts`
-- `MASSEUR_LOCKED_DETAIL` – `src/engine/world/masseur.ts`
 - `MASSEUR_NOTE_WINDOW_WEEKS` – `src/engine/world/masseur.ts`
 - `masseurRaiseDue` – `src/engine/world/masseur.ts`
 - `masseurRoomNote` – `src/engine/world/masseur.ts`
@@ -427,7 +425,6 @@ THE SPARRING PARTNER: the third seat of the travelling team, and the one with th
 - `setSparringRung` – `src/engine/world/sparring.ts`
 - `setSparringTravels` – `src/engine/world/sparring.ts`
 - `SPARRING_CHANGE_KEY` – `src/engine/world/sparring.ts`
-- `SPARRING_LOCKED_DETAIL` – `src/engine/world/sparring.ts`
 - `SPARRING_RECEIPT` – `src/engine/world/sparring.ts`
 - `sparringRungOf` – `src/engine/world/sparring.ts`
 - `sparringRustCut` – `src/engine/world/sparring.ts`

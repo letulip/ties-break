@@ -53,7 +53,6 @@ import { staffFeeCents, writeStaffRaise } from './staffRaise'
 import { ECONOMY } from '../economy'
 import { addEvent, seasonIndexOf } from './ledger'
 import { guardNotEnded } from './constants'
-import { activeLadderOf } from './ladder'
 import { inCollege } from './college'
 import { vacationForWeek } from './bookings'
 import { kidAgeExact } from './age'
@@ -66,21 +65,19 @@ import { cp } from '../../shared/i18n'
 /** THE GATE, `masseurUnlocked`'s twin on the SAME one-way door (the travelling-team §2 ruled table:
  *  both seats unlock with the professional career). Her first counting W-series result makes the
  *  professional table her table – `activeLadderOf` reads the never-pruned mark – so the gate can
- *  never close again behind a layoff or a pruned window. Pure read, zero draws. */
-export function psychologistUnlocked(world: WorldState): boolean {
-  return activeLadderOf(world) === 'wta'
+ *  never close again behind a layoff or a pruned window. Pure read, zero draws.
+ *
+ *  ⚖ 19.12.2026 – SUPERSEDED, THE GATE IS OPEN FROM DAY ONE (r54 step 2). His sentence: «Деньги-то у
+ *  человека есть, мы же не можем запретить их тратить… Доступ открыт, хочешь – нанимай»
+ *  (docs/specs/specialists-before-pro-2026-12.md §1, §7; measured in §5.1–5.2). The function and its
+ *  name STAY because the barrel surface (`principles-a03-barrel-surface`) and the snapshot's key set
+ *  (D-P8) are frozen – they now simply answer `true`. The history above is kept as the reasoning it
+ *  replaced: the door was «her first counting W-series result», read through `activeLadderOf`. */
+export function psychologistUnlocked(_world: WorldState): boolean {
+  return true
 }
 
-/** The refusal, written once – the staff card prints it and `hirePsychologist` throws it, so the
- *  disabled state and the refused click can never tell two stories (the R10-16 doctrine, and the
- *  masseur's own `MASSEUR_LOCKED_DETAIL` beside it).
- *
- *  ⭐⭐ NOT A DRAFT ANY MORE – HIS, FROM THE 17.09 SHEET. It read «A psychologist joins a professional
- *  operation – her first counting W-series result opens the door» and the sheet strikes that phrase;
- *  the shape that replaced it is `SPARRING_LOCKED_DETAIL`'s, which is the unlock he wrote himself for
- *  this exact meaning one seat over. So the three seats open with one sentence each in one shape. */
-export const PSYCHOLOGIST_LOCKED_DETAIL =
-  'Her first counting W-series result opens a place for a psychologist.'
+/* ⚖ 19.12.2026 (r54 step 2): `PSYCHOLOGIST_LOCKED_DETAIL` – «Her first counting W-series result opens a place for a psychologist.», his own words of the 17.09 sheet – is retired with its gate; nothing throws or prints it now. */
 
 /** The tag on a psychologist-change event – the coach's `COACH_CHANGE_KEY` pattern through the
  *  masseur's copy of it, week in the key so two changes can never collide. */
@@ -106,7 +103,6 @@ export function hirePsychologist(world: WorldState, hire: boolean): void {
   // left open behind the epilogue must not be able to spend money for a girl who has retired.
   guardNotEnded(world)
   if ((world.psychologistHired ?? false) === hire) return
-  if (hire && !psychologistUnlocked(world)) throw new Error(PSYCHOLOGIST_LOCKED_DETAIL)
   world.psychologistHired = hire
   addEvent(world, {
     week: world.week,

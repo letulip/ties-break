@@ -38,7 +38,6 @@ import { addEvent } from './ledger'
 import { staffAsks } from '../offers'
 import { staffFeeCents, writeStaffRaise } from './staffRaise'
 import { guardNotEnded } from './constants'
-import { activeLadderOf } from './ladder'
 import { inCollege } from './college'
 import { vacationForWeek } from './bookings'
 // ⚠ THE SEASON'S LENGTH, AND IT IS THE CALENDAR'S OWN (round 43 #4). `season/calendar.ts` is a leaf
@@ -51,15 +50,17 @@ import { cp } from '../../shared/i18n'
 /** THE GATE: he joins a professional operation (the plan's own ruling – «эти специалисты могут
  *  открываться в про карьере»). The boundary is the game's own one-way door: her first counting
  *  W-series result makes the professional table her table (`activeLadderOf` reads the never-pruned
- *  mark), so the gate can never close behind a layoff or a pruned window. */
-export function masseurUnlocked(world: WorldState): boolean {
-  return activeLadderOf(world) === 'wta'
+ *  mark), so the gate can never close behind a layoff or a pruned window.
+ *
+ *  ⚖ 19.12.2026 – SUPERSEDED, THE GATE IS OPEN FROM DAY ONE (r54 step 2). His sentence: «Деньги-то у
+ *  человека есть, мы же не можем запретить их тратить… Доступ открыт, хочешь – нанимай»
+ *  (docs/specs/specialists-before-pro-2026-12.md §1, §7; measured in §5.1–5.2). The function and its
+ *  name STAY because the barrel surface (`principles-a03-barrel-surface`) and the snapshot's key set
+ *  (D-P8) are frozen – they now simply answer `true`. The history above is kept as the reasoning it
+ *  replaced: the door was «her first counting W-series result», read through `activeLadderOf`. */
+export function masseurUnlocked(_world: WorldState): boolean {
+  return true
 }
-
-/** The refusal, written once – the market card prints it and `hireMasseur` throws it, so the
- *  disabled state and the refused click can never tell two stories (the R10-16 doctrine). */
-export const MASSEUR_LOCKED_DETAIL =
-  'Her first counting W-series result opens a place for a masseur.'
 
 /** THE HIRE, the coach's own shape: no signing fee, no notice period, effective from the next
  *  weekly bill, and firing must always be allowed – a family that cannot pay has to be able to
@@ -75,7 +76,6 @@ export function hireMasseur(world: WorldState, hire: boolean): void {
   // tab left open behind the epilogue must not be able to spend money for a girl who has retired.
   guardNotEnded(world)
   if ((world.masseurHired ?? false) === hire) return
-  if (hire && !masseurUnlocked(world)) throw new Error(MASSEUR_LOCKED_DETAIL)
   world.masseurHired = hire
   addEvent(world, {
     week: world.week,

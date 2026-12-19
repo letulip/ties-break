@@ -35,8 +35,6 @@ import {
   createWorld,
   lifeBeatFollowUps,
   raiseLifeBeat,
-  MASSEUR_LOCKED_DETAIL,
-  SPARRING_LOCKED_DETAIL,
   masseurRoomNote,
 } from '../src/engine/world'
 import { ENDING_BLURB } from '../src/engine/ending'
@@ -55,7 +53,6 @@ import { readFileSync } from 'node:fs'
 import {
   PSY_FOCUS_LABEL,
   PSY_FOCUS_LINE,
-  PSYCHOLOGIST_LOCKED_DETAIL,
   PSYCHOLOGIST_FOCUS_SEASON_REFUSAL,
   PSYCHOLOGIST_FOCUS_DECLINE_REFUSAL,
   PSYCHOLOGIST_FOCUS_NOT_READY_REFUSAL,
@@ -339,11 +336,10 @@ export const DECLARED_SEATS: readonly Seat[] = [
       { home: 'src/engine/economy/sparring.ts', keys: ECONOMY.sparring.rungs.map((r) => r.note) },
       { home: 'src/engine/radar.ts', keys: uniq([...censusSentences('src/engine/radar.ts'), ...radarTrainingLines(), ...Object.values(RADAR_AXIS_LABEL)]) },
       { home: 'src/engine/kidLife.ts', keys: censusSentences('src/engine/kidLife.ts') },
-      // ⭐ r51 №2 (13.10) – THE SPECIALISTS TAB'S ENGINE SENTENCES BEYOND THE YEARS: the three locked lines (`engineText` in SupportStaffTab.vue), the masseur's four-state room note, and the three refusals that can
+      // ⭐ r51 №2 (13.10) – THE SPECIALISTS TAB'S ENGINE SENTENCES BEYOND THE YEARS: (the three locked lines went with their gate 19.12, r54 step 2), the masseur's four-state room note, and the three refusals that can
       // reach the year's-work note of a HIRED psychologist (the season, the joint decline, the not-ready one – the unhired and unknown-year refusals are thrown to a stale screen and never drawn)
-      { home: 'src/engine/world/psychologist.ts', keys: [...Object.values(PSY_FOCUS_LABEL), ...Object.values(PSY_FOCUS_LINE), PSYCHOLOGIST_LOCKED_DETAIL, PSYCHOLOGIST_FOCUS_SEASON_REFUSAL, PSYCHOLOGIST_FOCUS_DECLINE_REFUSAL, PSYCHOLOGIST_FOCUS_NOT_READY_REFUSAL] },
-      { home: 'src/engine/world/masseur.ts', keys: [MASSEUR_LOCKED_DETAIL, ...masseurRoomNotes()] },
-      { home: 'src/engine/world/sparring.ts', keys: [SPARRING_LOCKED_DETAIL] },
+      { home: 'src/engine/world/psychologist.ts', keys: [...Object.values(PSY_FOCUS_LABEL), ...Object.values(PSY_FOCUS_LINE), PSYCHOLOGIST_FOCUS_SEASON_REFUSAL, PSYCHOLOGIST_FOCUS_DECLINE_REFUSAL, PSYCHOLOGIST_FOCUS_NOT_READY_REFUSAL] },
+      { home: 'src/engine/world/masseur.ts', keys: [...masseurRoomNotes()] },
       { home: 'src/engine/world/coachMarket.ts', keys: coachMarketTexts() },
       { home: 'src/engine/collegeOffer.ts', keys: Object.values(COLLEGE_TIER_NAME) },
     ],

@@ -343,7 +343,8 @@ describe('L2-6 parity – the English the screens shipped, with no catalog', () 
   it('the support staff: three seats locked, available and hired – names, prices, lines, dials and the trip counts', async () => {
     const locked = mountStaff(patched(coached, { masseurUnlocked: false, psychologistUnlocked: false, sparringUnlocked: false, masseurHired: false, psychologistHired: false, sparringHired: false }))
     expect(locked.findAll('.tier-name').map((n) => n.text())).toEqual(['Masseur', 'Psychologist', 'Hitting partner'])
-    expect(locked.findAll('.cm-action.is-locked').map((n) => n.text())).toEqual(['Locked', 'Locked', 'Locked'])
+    // ⚖ 19.12 (r54 step 2): the three seats no longer lock – the flags above are ignored and no «Locked» badge exists.
+    expect(locked.findAll('.cm-action.is-locked')).toHaveLength(0)
     expect(locked.findAll('.tier-range').every((n) => /^\$[\d,.]+ \/wk$/.test(n.text()))).toBe(true)
     locked.unmount()
     const open = mountStaff(staffSnapshot())
@@ -451,7 +452,7 @@ describe('L2-6 completeness – every string of the batch files is a wired key, 
         'Advs Portfolio', 'What she plays with, and what replacing it costs', 'The advertising categories, filled and open']],
       ['src/components/HouseholdStrip.vue', ['Household, every week', 'in', 'out', 'short', 'left over', 'merch {0}', 'the academy {0}', 'Their businesses bring in {0} a week of that – {1}.',
         'Keeping what you own is {0} a week of that, and it is real money.']],
-      ['src/components/SupportStaffTab.vue', ['Masseur', 'Psychologist', 'Hitting partner', '{0} /wk', '{0}/wk', 'Locked', 'Hire', 'Let go', 'Set it', '{0} over the 1 trip booked.', '{0} over the {1} trips booked.',
+      ['src/components/SupportStaffTab.vue', ['Masseur', 'Psychologist', 'Hitting partner', '{0} /wk', '{0}/wk', 'Hire', 'Let go', 'Set it', '{0} over the 1 trip booked.', '{0} over the {1} trips booked.',
         'Table work at home every week, and a hand on every rehab – layoffs end sooner.', 'Travels with her: table work between rounds. The deeper the run, the more it buys – a first-round exit buys nothing.',
         'Stays home on tournament weeks. One fare saved on every trip.', 'Masseur sessions per week', 'Masseur travels to tournaments',
         'Masseur travels to tournaments – on. Press to keep the table work at home.', 'Masseur travels to tournaments – off. Press to buy one additional fare per trip, for table work between rounds.',
@@ -590,7 +591,7 @@ describe('L2-6 Russian smoke – ru.json read by key, no Cyrillic typed here', (
     strip.unmount()
     const staff = mountStaff(patched(coached, { masseurUnlocked: false, psychologistUnlocked: false, sparringUnlocked: false }))
     const text = seen(staff.element)
-    for (const word of ['MASSEUR*', 'LOCKED*']) expect(text, word).toContain(word)
+    for (const word of ['MASSEUR*']) expect(text, word).toContain(word)
     staff.unmount()
   })
 
