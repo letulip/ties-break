@@ -21,7 +21,7 @@ Owner decisions, newest last. Working agreements – revisit explicitly, don't s
 
 ## Where the current answer lives
 
-**Generated** by `npm run decisions` from the headings below – 181 dated entries, newest 2026-12-18. Do not hand-edit this block; `npm run decisions:check` fails when it is stale.
+**Generated** by `npm run decisions` from the headings below – 182 dated entries, newest 2026-12-19. Do not hand-edit this block; `npm run decisions:check` fails when it is stale.
 
 This is a ROUTE, not a ruling. "Current" means the newest entry in that area – open it and read the
 entry itself, which is the record. An entry can revise part of an earlier one without replacing it,
@@ -40,7 +40,7 @@ the owner made. Nothing below the block has been edited: the archive is append-o
 | kid-life-and-school | 1 | [School ends, and "training doubles" did not survive the check](#2026-08-05--school-ends-and-training-doubles-did-not-survive-the-check-featschool-ends-at-18) | 2026-08-05 |
 | life-and-morale | 13 | [THE FORM WAVE IS RULED IN ONE PASS (O1–O8), AND THE PSYCHOLOGIST TURNS OUT TO WORK BY CALL](#16092026--the-form-wave-is-ruled-in-one-pass-o1o8-and-the-psychologist-turns-out-to-work-by-call) | 2026-09-16 |
 | narrative-and-endings | 2 | [The rose stops reading as a verdict](#2026-08-11--the-rose-stops-reading-as-a-verdict-waveflags-grant) | 2026-08-11 |
-| process-and-git | 35 | [NO VIDEO AND NO HEAVY FILE IN GIT](#18122026--no-video-and-no-heavy-file-in-git) | 2026-12-18 |
+| process-and-git | 36 | [ROUND 54: HIS ANSWERS ON THE THREE SPECS (verbatim in the round ledger)](#19122026--round-54-his-answers-on-the-three-specs-verbatim-in-the-round-ledger) | 2026-12-19 |
 | product-and-scope | 8 | [LOCALIZATION: THE NINE QUESTIONS RULED, PLUS THREE ORDERS – THE STACK LANDS WITH THE INTAKE](#07102026--localization-the-nine-questions-ruled-plus-three-orders--the-stack-lands-with-the-intake) | 2026-10-07 |
 | ranking-and-ladder | 10 | [ROUND 46 OPENS: THE LADDER TARGETS, HOUSE INFLATION, NO IN-BROWSER LLM, THE EVENT PICTURES, AND THE SUCCESSION SEED](#05102026--round-46-opens-the-ladder-targets-house-inflation-no-in-browser-llm-the-event-pictures-and-the-succession-seed) | 2026-10-05 |
 | saves-and-schema | 4 | [NO PLAYERS, SO THE SAVE DOORS ANSWER TO ONE RULE: THE PLAYER NEVER GETS STUCK](#26092026--no-players-so-the-save-doors-answer-to-one-rule-the-player-never-gets-stuck) | 2026-09-26 |
@@ -6322,3 +6322,29 @@ archive's history is rewritten without them; replacing the branch on GitHub is h
 holds no video – the game's own sounds are 25 `.mp3` under `public/`, 2.9 MB. Now a gate:
 `scripts/no-media.mjs` (in `npm run check` and CI) fails on a tracked video, raw-audio or archive
 type and on any file over 5 MB; `.gitignore` denies the same types by default.
+
+## 19.12.2026 – ROUND 54: HIS ANSWERS ON THE THREE SPECS (verbatim in the round ledger)
+
+1. **The player is the parent, and in generation 2 the parent IS the mother** – «он же игроку
+   говорит, а игрок – это мама и есть… мы как бы менеджер в роли той самой успешной матери, с
+   которой все эти ребята общались до этого… чтобы у нас не было разрыва в этом подходе». Every
+   line that «remembers the mother» addresses HER – a specialist says «мы с вами работали», a
+   house writes to someone it has dealt with; the booth and the papers alone speak of «her mother».
+2. **The mother's echoes** – the long-layoff threshold is 12 weeks; a specialist who worked with
+   her brings a warm start to the chemistry; the recognising phrase goes to advertising houses
+   too («для всего по мелочи»); lines about the daughter trailing her mother only if «максимально
+   мягкие», decided on the sheet; the sponsor-tier ask stays parked.
+3. **The family academy: variant В** – «это её корты», a discount while she is a junior, no asset
+   on the wallet («настоящая плюшка») – and the daughter may refuse it: «я не хочу в твоей
+   академии учиться, я хочу пройти путь сама… упёртый ребёнок». The 05.10 «не продана, а не
+   основана» is superseded for this one benefit.
+4. **All three specialists open from day one** – «деньги есть… не вижу ограничений… человек сам
+   решит». The architect's dissent on the psychologist is a measurement and an honest card line,
+   not a gate.
+5. **Her word on advertising** – all four occasions written; «ask why» with variability by
+   openness and bond («открытая может сразу сказать… закрытая может и потом не сказать… просто
+   нет и всё»); one bond step, measured; the brand's disposition and a «not now» answer are worth
+   digging into («копнуть поглубже»).
+6. **Measure first where he said so** – the brand's return after a refusal, the specialists'
+   early effect.
+
