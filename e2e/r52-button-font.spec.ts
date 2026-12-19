@@ -375,6 +375,11 @@ test.describe('round 52 №4 – the coach market’s rows are not much taller t
           await bootHome(page, careerAt, locale)
           await press(page.getByRole('button', { name: nameOf('Coach note – open the Coach Market') }))
           await expect(heading(page, 'Coach Market', 2), 'the walk did not arrive at the Coach Market').toBeVisible({ timeout: 5_000 })
+          // ⚠ 19.12 r54 N11 – THE MARKET OPENS ON «Her week» for the regenerated `pro` (she is coached by
+          // her parent there), and the rows live under «Coaches»: pressing it is the walk to the rows,
+          // not a change to what is measured. Where the market already opens on them it is a no-op.
+          const coachesTab = page.getByRole('button', { name: /^(Coaches|Тренеры)$/ })
+          if (await coachesTab.isVisible().catch(() => false)) await press(coachesTab)
           await settle(page)
           const drawn = await rowHeights(page)
           const browserFace = await page.addStyleTag({ content: BEFORE_ARM })
