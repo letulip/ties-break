@@ -69,6 +69,17 @@
 //   WORLD-side leaves (`world` + `worldFields.coachDeal` of 5/0, 6/1, 5/1) are gone, so the persisted world is now the same on
 //   both families; what remains is snapshot-side only (`snapshotFields.coachMarket` / `upcoming` – the quotes, never saved).
 //   Captures: L37_CAPTURE on this Mac; podman --platform linux/amd64 node:22, npm ci inside, --testTimeout=900000.
+// ⚠ REFRESHED 19.12 (r54 N10, the round's close, both platforms): 44 changed leaves, 0 new, 21 gone – IDENTICAL sets on darwin and on
+//   linux. Attributed by a CONTROL capture at `main` 2074c203 on each platform (byte-equal to its stored fixture: 0 leaves), then one
+//   darwin capture per tip: adece116 (step 2, the seats open from day one) 16 – `snapshotFields.masseurUnlocked/sparringUnlocked/
+//   psychologistUnlocked` + the `snapshot` aggregate of the 4 careers whose gate was still shut (5/0, 8/0 and the two college careers);
+//   0f5ab87b (step 3, v96) 44 – `world`, `snapshot`, `worldFields`/`snapshotFields` `schemaVersion` and `careerTotals` on all 7 careers,
+//   plus `snapshotFields.ending` on the two ended careers 5/0 and 8/0 (the record carries the totals and the mother's facts); steps 6, 4,
+//   7, 5 and 8 (to 261c5e3e) 0 leaves – the echoes are rows, letters and prices this bench never reaches; N10's A (the three dead keys
+//   leave the wire) 7 changed + 21 gone – the three booleans on all 7 careers and the 7 `snapshot` aggregates. Zero row, text or
+//   next-draw digests moved. ⭐ THE PLATFORM GAP HOLDS AT 17 LEAVES (darwin vs linux, at main and at this tree alike – the coach-price
+//   quotes, snapshot-side only). Captures: L37_CAPTURE on this Mac; podman --platform linux/amd64 node:22, the tree copied in by tar
+//   without node_modules/dist, npm ci inside, --testTimeout=900000.
 //
 // ⚠⚠ TWO PLATFORM FAMILIES, BOTH TRUE (10.10, the day-long hunt). The PR runner (ubuntu/x64,
 // node 22) produces snapshot digests no darwin/arm64 machine can – measured to the last cell: a

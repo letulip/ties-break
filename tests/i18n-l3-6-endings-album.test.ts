@@ -704,7 +704,11 @@ describe('§8 a career played to a natural ending off the bench', () => {
 const PRE_WAVE_BOOKS_DIGEST = '897e2b1d'
 // ⚠ 12.10 (r50 №5): the brand epilogue line joined the ending views – the diff behind this value
 // is that one line on the brand-owning posed careers, nothing else.
-const PRE_WAVE_VIEWS_DIGEST = '4d592bff'
+// ⚠ 19.12 r54 N10: 4d592bff -> a3f41c5b, moved by step 3 (0f5ab87b, v96) and by nothing after it (run at adece116: green; at 0f5ab87b,
+// 7d79a023, ffeec4f7 and this tree: a3f41c5b). The diff behind the value is the RECORD's new facts alone, no English string – MEASURED:
+// the same views with the eight new keys peeled (`totals.longestLayoff/everMasseur/everPsychologist` and the dynasty's `motherCareer`
+// `longestLayoff/hadMasseur/hadPsychologist/kitHouse/adHouses/academyStage`) digest to 4d592bff again, byte for byte.
+const PRE_WAVE_VIEWS_DIGEST = 'a3f41c5b'
 
 describe('§9 the posed set of books, in English, is the pre-wave tree\'s byte for byte', () => {
   const set = posedBooks()
