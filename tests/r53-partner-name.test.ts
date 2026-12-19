@@ -251,13 +251,15 @@ describe('v95 – the migration', () => {
     ].map((e) => { const { nameKnownWeek: _drop, ...rest } = e; return rest })
     save.lifeLog = [...(save.lifeLog ?? []), { week: 350, kind: 'engaged', detail: 'p:300', answer: 'bless' }]
     const world = migrateSave(save)
-    expect(world.schemaVersion).toBe(95)
+    // ⚠ RE-AIMED 19.12, r54 step 3 – the mother's echoes' facts: the migration now runs on to the v96 head; the v95 claims below are unchanged.
+    expect(world.schemaVersion).toBe(96)
     expect(world.loveEpisodes!.map((e) => e.nameKnownWeek)).toEqual([200, 350, null])
     expect(world.loveEpisodes!.map((e) => e.partnerName)).toEqual(['Ivo', 'Zeno', null])
   })
 
-  it('the golden v95 round-trips through the migration unchanged', () => {
-    const raw = JSON.parse(readFileSync('tests/fixtures/saves/v95.json', 'utf8'))
+  // ⚠ RE-AIMED 19.12, r54 step 3 – the mother's echoes' facts: the head golden is v96.json now, and the claim is the head's – a head save migrates to itself.
+  it('the golden head (v96) round-trips through the migration unchanged', () => {
+    const raw = JSON.parse(readFileSync('tests/fixtures/saves/v96.json', 'utf8'))
     const again = migrateSave(JSON.parse(JSON.stringify(raw)))
     expect(JSON.parse(JSON.stringify(again))).toEqual(raw)
   })

@@ -130,7 +130,7 @@ function showOffer(offer: RetirementOffer, over: Record<string, unknown> = {}): 
       kidRank: 88,
       fundsCents: 1234_00,
       oneMoreYearCount: 0,
-      careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 }, careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }),
+      careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 }, careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
       seed: 'r31f-retire',
       physicalShare: 1,
       retirementOffer: offer,

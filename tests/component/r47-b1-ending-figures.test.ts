@@ -41,7 +41,7 @@ import { NARROW_PHONE, PHONE, assertDismissReachable, availableWidth, demandedWi
 import type { AlbumPage, CareerEndingType, CareerMoney, EndingView, Snapshot } from '../../src/shared/protocol'
 import '../../src/style.css'
 
-const TOTALS = { earnedCents: 4_000_000_00, spentCents: 3_000_000_00, prizeCents: 1_500_000_00, weeksLostToInjury: 0 }
+const TOTALS = { earnedCents: 4_000_000_00, spentCents: 3_000_000_00, prizeCents: 1_500_000_00, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
 const WIDTHS = [NARROW_PHONE.width, PHONE.width, 430]
 
 function albumPage(slot: number): AlbumPage {

@@ -4556,6 +4556,17 @@ export const PRE_V93 = {
  *  re-stamp probe before these constants moved.
  *  ⚠ AND THE ELEVEN LIVE CELLS RE-STAMP ANYWAY, as at every bump: the version number is inside the hash – `FROZEN`'s three, `PRE_R28B`'s five
  *  (its trio shares these cells) and `PRE_NAME_VERA`'s three all moved while the career under them did not. */
+/** ⭐⭐ THE v96 RUNG (round 54, step 3, 19.12) – THE SAME THREE CAREERS AS THEY HASHED UNDER v95. `careerHashAtSchema` peels the
+ *  three new `careerTotals` keys below 96 (the note at its head), so a rollback to 95 is the live career minus them.
+ *  ⚠⚠ THE THREE LITERALS ARE LEFT FOR THE ARCHITECT'S HARVEST AT THE CLOSE OF ROUND 54, deliberately: steps 5 and 8 move the frozen
+ *  careers again, so a value harvested now would be stale twice. The harvest copies the three `FROZEN` cells this branch held at v95
+ *  (the wave branch's head before step 3, 6962d20a) – and the case in coach-travel-edge-recent-schemas.test.ts is RED until it does. */
+export const PRE_V96 = {
+  middleGrinder: 'HARVEST: FROZEN.middleGrinder as it stood at v95',
+  eliteGrinder: 'HARVEST: FROZEN.eliteGrinder as it stood at v95',
+  selfTravelling: 'HARVEST: FROZEN.selfTravelling as it stood at v95',
+}
+
 export const PRE_V94 = {
   middleGrinder: '0d96f3737f94843954f24149036b2e9a9a69b239291b4d7dfd13988f1846795c',
   eliteGrinder: '29405e40cb33eea86a6fba091d9dee013176b183ab51695024be4281910aa1f8',
@@ -5934,7 +5945,17 @@ export function careerHashAtSchema(presetIndex: number, policyIndex: number, sch
   // 92 really drops something – `c` from every row of `events` – and the live `FROZEN` cells below moved for that key ALONE (the per-key run: `events` the only moved key
   // on every cell, `rngMain` byte-identical; and `careerHashAtSchema(·, ·, 92)` returns `PRE_V93` character for character, which is the same claim from the other end).
   // Object rest keeps the RELATIVE order of the keys a row retains, so deleting `c` restores the v92 serialisation wherever `c` sat.
-  const live = walkFrozenCareer(presetIndex, policyIndex)
+  // ⭐⭐ RE-AIMED FOR v96 (round 54, step 3, 19.12), NOT WEAKENED, AND IT PEELS AHEAD OF EVERYTHING BELOW because the three
+  // `careerTotals` keys are the newest. `createWorld` writes `longestLayoff`, `everMasseur` and `everPsychologist` on EVERY world, at
+  // the end of the totals' literal, so every rollback below 96 drops them – object rest keeps the relative order of the rest, and the
+  // rollback to 95 is «the live career minus the three keys». The rung's constants (`PRE_V96`) are left for the architect's harvest.
+  const walked96 = walkFrozenCareer(presetIndex, policyIndex)
+  const live = schemaVersion < 96 && walked96.careerTotals
+    ? (() => {
+        const { longestLayoff: _l, everMasseur: _m, everPsychologist: _p, ...totals } = walked96.careerTotals
+        return { ...walked96, careerTotals: totals as typeof walked96.careerTotals }
+      })()
+    : walked96
   const walked = schemaVersion < 93 ? { ...live, events: live.events.map(({ c: _c, ...row }) => row) } : live
   const { startYear: _startYear, ...preStartYear } = walked
   const world = schemaVersion < 92 ? preStartYear : walked

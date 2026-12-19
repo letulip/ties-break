@@ -161,14 +161,14 @@ describe('⭐⭐⭐ round 46 #9 – the money that left, and the money that only
 
   it('⭐⭐⭐ the break-even milestone moved WITH the figures – a deposit can no longer hold the turn away', () => {
     const { world } = career('r46-money-e', 30)
-    world.careerTotals = { earnedCents: 900_00, spentCents: 500_00, prizeCents: 600_00, weeksLostToInjury: 0 }
+    world.careerTotals = { earnedCents: 900_00, spentCents: 500_00, prizeCents: 600_00, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
     world.milestones = world.milestones.filter((m) => m.type !== 'break-even')
     captureBreakEven(world)
     expect(world.milestones.filter((m) => m.type === 'break-even' && m.kind === 'career'), 'it crosses').toHaveLength(1)
 
     // Now the same career, with the same prize money, having put $400 into a fund the week before.
     const again = career('r46-money-e', 30).world
-    again.careerTotals = { earnedCents: 900_00, spentCents: 500_00, prizeCents: 600_00, weeksLostToInjury: 0 }
+    again.careerTotals = { earnedCents: 900_00, spentCents: 500_00, prizeCents: 600_00, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
     again.milestones = again.milestones.filter((m) => m.type !== 'break-even')
     again.fundsCents += 5_000_00
     buyAsset(again, 'index-fund', 1_000_00)
@@ -404,7 +404,7 @@ describe('⭐⭐⭐ round 46 #9, ruling A – the week arm asks about the tennis
     world.fundsCents += 3_000_000_00
     buyAsset(world, 'merch-brand')
     const paid = world.assets[0].paidCents
-    world.careerTotals = { earnedCents: 900_00, spentCents: paid + 500_00, prizeCents: 600_00, weeksLostToInjury: 0 }
+    world.careerTotals = { earnedCents: 900_00, spentCents: paid + 500_00, prizeCents: 600_00, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
     captureBreakEven(world)
     expect(
       world.milestones.filter((m) => m.type === 'break-even' && m.kind === 'career'),

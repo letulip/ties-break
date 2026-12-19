@@ -171,6 +171,16 @@ function plainDynasty(block: DynastyHandover | undefined): DynastyHandover | und
       slams: block.motherCareer.slams,
       endedWeek: block.motherCareer.endedWeek,
       endingKind: block.motherCareer.endingKind,
+      // ⭐ v96 (round 54, step 3) – the echoes' facts cross field by field too, for the reason above;
+      // the array and the layoff record are rebuilt so no proxy rides along.
+      longestLayoff: block.motherCareer.longestLayoff
+        ? { weeks: block.motherCareer.longestLayoff.weeks, kind: block.motherCareer.longestLayoff.kind }
+        : null,
+      hadMasseur: block.motherCareer.hadMasseur,
+      hadPsychologist: block.motherCareer.hadPsychologist,
+      kitHouse: block.motherCareer.kitHouse,
+      adHouses: [...block.motherCareer.adHouses],
+      academyStage: block.motherCareer.academyStage,
     },
   }
 }

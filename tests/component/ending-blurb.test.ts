@@ -48,7 +48,7 @@ import type { AlbumPage, CareerEndingType, EndingView, Snapshot } from '../../sr
 /** The sweep is keyed on the record itself: a tenth `CareerEndingType` is a tenth key here the day the four total records make the compiler ask for its line. */
 const TYPES = Object.keys(ENDING_BLURB) as CareerEndingType[]
 
-const TOTALS = { earnedCents: 4_000_000_00, spentCents: 3_000_000_00, prizeCents: 1_500_000_00, weeksLostToInjury: 0 }
+const TOTALS = { earnedCents: 4_000_000_00, spentCents: 3_000_000_00, prizeCents: 1_500_000_00, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
 const flat = (s: string | null): string => (s ?? '').replace(/\s+/g, ' ').trim()
 
 beforeEach(() => {

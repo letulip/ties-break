@@ -42,7 +42,7 @@ const px = (v: string): number => Number.parseFloat(v)
 // 8 – THE BOOK LAYER OF THE ENDING IS `bare`
 // =================================================================================================
 
-const TOTALS = { earnedCents: 4_000_000_00, spentCents: 3_000_000_00, prizeCents: 1_500_000_00, weeksLostToInjury: 0 }
+const TOTALS = { earnedCents: 4_000_000_00, spentCents: 3_000_000_00, prizeCents: 1_500_000_00, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
 function endingView(): EndingView {
   return {
     ending: { type: 'natural', week: 900, ageYears: 31, detail: 'she stopped', resumesWeek: null },

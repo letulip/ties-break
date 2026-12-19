@@ -1201,7 +1201,7 @@ describe('#2 college – the only ending that resumes', () => {
 describe('the break-even milestone – captured, never reconstructed', () => {
   it('fires the week prize passes spend, once, and only on prize money', () => {
     const { world } = freshWorld()
-    world.careerTotals = { earnedCents: 900_00, spentCents: 500_00, prizeCents: 0, weeksLostToInjury: 0 }
+    world.careerTotals = { earnedCents: 900_00, spentCents: 500_00, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
     captureBreakEven(world)
     expect(world.milestones.filter((m) => m.type === 'break-even')).toHaveLength(0)
     world.careerTotals.prizeCents = 600_00

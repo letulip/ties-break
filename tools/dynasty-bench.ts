@@ -82,7 +82,7 @@ function blockOf(mother: Temperament, career: Partial<DynastyHandover['motherCar
     motherCountry: 'PL',
     childBirthdays: [],
     motherTemperament: mother,
-    motherCareer: { titles: 0, proTitles: 0, collegeTitles: 0, bestRank: null, slams: 0, endedWeek: 900, endingKind: 'natural', ...career },
+    motherCareer: { titles: 0, proTitles: 0, collegeTitles: 0, bestRank: null, slams: 0, endedWeek: 900, endingKind: 'natural', longestLayoff: null, hadMasseur: false, hadPsychologist: false, kitHouse: null, adHouses: [], academyStage: null, ...career },
   }
 }
 

@@ -41,9 +41,9 @@ function endingView(type: CareerEndingType = 'stopped', over: Partial<EndingView
       { seasonIndex: 0, year: 2031, ageYears: 14, rows: [{ week: 12, label: 'Title', detail: 'Local Open' }] },
     ],
     handoff: { childBorn: false, freshCapitalFork: true, resumesWeek: null, resumesAgeYears: null },
-    totals: { earnedCents: 100_00, spentCents: 50_000_00, prizeCents: 0, weeksLostToInjury: 0 },
+    totals: { earnedCents: 100_00, spentCents: 50_000_00, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false },
     // ⭐ ROUND 46 #9 – derived from the totals above, never stated twice (see `moneyOf`).
-    money: moneyOf({ earnedCents: 100_00, spentCents: 50_000_00, prizeCents: 0, weeksLostToInjury: 0 }),
+    money: moneyOf({ earnedCents: 100_00, spentCents: 50_000_00, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
     seasonsPlayed: 5,
     bestRank: 88,
     bestRankTrack: 'wta',
@@ -68,7 +68,7 @@ function endingView(type: CareerEndingType = 'stopped', over: Partial<EndingView
 
 function patchSnapshot(fields: Record<string, unknown>): void {
   const game = useGameStore()
-  game.$patch({ snapshot: { ageYears: 19, week: 265, kidRank: 88, fundsCents: 1234_00, careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 }, careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }), ...fields } as unknown as Snapshot })
+  game.$patch({ snapshot: { ageYears: 19, week: 265, kidRank: 88, fundsCents: 1234_00, careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 }, careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }), ...fields } as unknown as Snapshot })
 }
 
 describe('the album', () => {
@@ -267,7 +267,7 @@ describe('the album', () => {
     patchSnapshot({
       ending: endingView('stopped', {
         closing: albumPage(7),
-        totals: { earnedCents: 0, spentCents: 41_000_00, prizeCents: 0, weeksLostToInjury: 0 },
+        totals: { earnedCents: 0, spentCents: 41_000_00, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false },
       }),
     })
     const w = mount(EndingScreen)

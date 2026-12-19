@@ -59,9 +59,19 @@ import {
   PRE_V92,
   PRE_V93,
   PRE_V94,
+  PRE_V96,
 } from './coachTravelEdgeFixtures'
 
 describe('the byte-identity of a career that does not travel', () => {
+  it('⭐⭐⭐ v96: rolling the schema back to 95 – dropping the three new `careerTotals` keys – returns the v95 CAREER on all three', () => {
+    // ⭐⭐ v96 (round 54, step 3, 19.12) writes `longestLayoff`, `everMasseur` and `everPsychologist` on EVERY world, so the peel really drops
+    // something. ⚠⚠ RED UNTIL THE ARCHITECT'S HARVEST at the close of round 54: `PRE_V96`'s three literals are placeholders by design (the
+    // block over `PRE_V96` in tests/coachTravelEdgeFixtures.ts says why and what to copy).
+    expect(careerHashAtSchema(5, 0, 95), '25k · middle coach · grinder – the verbatim v95 value').toBe(PRE_V96.middleGrinder)
+    expect(careerHashAtSchema(8, 0, 95), '120k · elite coach · grinder – the verbatim v95 value').toBe(PRE_V96.eliteGrinder)
+    expect(careerHashAtSchema(0, 1, 95), '8k · self-coached · player – the verbatim v95 value').toBe(PRE_V96.selfTravelling)
+  })
+
   it('⭐⭐⭐ v94: rolling the schema back to 93 – with nothing to drop, because the step adds no key and no frozen career ever marries – returns the v93 CAREER on all three', () => {
     // ⭐⭐⭐ A RUNG WHOSE PEEL DOES NOTHING, AND THE REASON IS ITS OWN (the v88/v90/v91 shape). v94 (round 49 №8, 12.10 – the wedding-milestone
     // net) adds NO key anywhere: its step backfills a `type: 'wedding'` milestone only where a latched episode lacks one, and an engine-born

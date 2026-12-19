@@ -1113,6 +1113,12 @@ export interface AdOfferTerms {
    *  constructible into a real company. It is on the terms, not derived, for the same reason
    *  `KitOfferTerms.brand` is: the letter is persisted and must keep naming its own author. */
   brand: string
+  /** ⭐ v96 (round 54, step 3 – declared now so step 7 needs no second schema bump; docs/specs/
+   *  mother-echoes-2026-12.md §6) – «this letter comes AFTER A REFUSAL of the same house and a new
+   *  result of hers»: the week she refused them and which result brought them back. Frozen at
+   *  arrival like every other term. ⚠ NOBODY WRITES IT YET – step 7 is its writer. Absent means an
+   *  ordinary letter, which is every letter written so far. */
+  returnAfter?: { refusedWeek: number; result: 'title' | 'rank' }
   /** WHAT THE HOUSE MAKES, in its own words and in the plural ("watches", "aircraft seats") – the
    *  letter's opening clause, which was a hard-coded «We make watches» while the catalogue had one
    *  house and could not survive a second.

@@ -523,8 +523,14 @@ export function rollInjury(world: WorldState): void {
       // light. Counted HERE, in the same branch that writes the history row, so the two can never
       // disagree about what "recovered" means. Pure state, zero draws.
       // `??=` for the hand-built probe worlds in tests that predate `careerTotals`.
-      world.careerTotals ??= { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }
+      world.careerTotals ??= { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
       world.careerTotals.weeksLostToInjury = (world.careerTotals.weeksLostToInjury ?? 0) + actualWeeks
+      // ⭐ v96 (round 54, step 3) – HER LONGEST LAYOFF, IN THE SAME BRANCH AND FOR THE SAME REASON: the
+      // history row above may be pruned away, the record may not (measured 18.12: the true longest was
+      // already gone from the kept twenty in 2 careers of 180). STRICTLY GREATER – a tie keeps the
+      // earlier layoff, which is the one she lived first. Pure state, zero draws.
+      const record = world.careerTotals.longestLayoff ?? null
+      if (record === null || actualWeeks > record.weeks) world.careerTotals.longestLayoff = { weeks: actualWeeks, kind, week: world.week }
       world.injury = null
       addEvent(world, {
         week: world.week,

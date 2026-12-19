@@ -197,7 +197,7 @@ import type { WorldState } from '../world'
  *
  *  A pure read: no draw, no clock, no world mutation – the whole file's guarantee. */
 export function careerMoney(world: WorldState): CareerMoney {
-  const totals = world.careerTotals ?? { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }
+  const totals = world.careerTotals ?? { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
   let heldCents = 0
   let holdingsCents = 0
   // ⭐ ROUND 47 #3 – the cost of what the family has already SOLD ON out of a row it still holds (see the

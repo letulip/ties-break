@@ -45,7 +45,8 @@ describe('the 150-week twin – a played career migrated as a v92 save', () => {
 
       // ⚠ RE-AIMED 12.10 BY v94 (round 49 №8 – the wedding-milestone net): the head moved; the v94 step writes nothing on an engine-born career (its weddings already carry their milestones), so everything below this line is the same claim it was at 93.
       // ⚠ AND AGAIN AT v95 (22.10, r53 M9 – `nameKnownWeek`): the head moved; the v95 step is `??=` per episode and an engine-born career's episodes already carry the key, so it writes nothing here either.
-      expect(migrated.schemaVersion).toBe(95)
+      // ⚠ AND AGAIN AT v96 (19.12, r54 step 3 – the mother's echoes' facts): the head moved; the v96 step is `??=` on the totals and an engine-born career already carries the three keys, so it writes nothing here.
+      expect(migrated.schemaVersion).toBe(96)
       expect(migrated.rngMain, 'the step draws nothing').toEqual(played.rngMain)
       let converted = 0
       migrated.events.forEach((e, i) => {

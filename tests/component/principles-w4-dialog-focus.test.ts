@@ -169,7 +169,7 @@ async function mountHurt(hurtNote?: string): Promise<VueWrapper> {
  *  is what the engine hands, so «the first focusable is an album ARROW» is measured on the screen a
  *  player gets. */
 function endingView(): EndingView {
-  const totals = { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }
+  const totals = { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
   return {
     ending: { type: 'natural', week: 900, ageYears: 31, detail: 'she stopped at thirty-one', resumesWeek: null },
     closing: {
@@ -208,7 +208,7 @@ function mountEnding(): VueWrapper {
       kidRank: 11,
       fundsCents: 1234_00,
       careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 },
-      careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }),
+      careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
       ending: endingView(),
     } as unknown as Snapshot,
   })

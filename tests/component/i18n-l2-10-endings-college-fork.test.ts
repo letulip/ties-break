@@ -95,7 +95,7 @@ const rowsFor = (english: string) => ROWS.filter((r) => r.english === english)
 // RU-12A / RU-12C – THE LAST PAGE AND ITS DOORS (L2-10a)
 // ===================================================================================================================
 
-const TOTALS = { earnedCents: 4_000_000_00, spentCents: 3_000_000_00, prizeCents: 1_500_000_00, weeksLostToInjury: 0 }
+const TOTALS = { earnedCents: 4_000_000_00, spentCents: 3_000_000_00, prizeCents: 1_500_000_00, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
 const MONEY = { prizeCents: 40_563_980_00, outlayCents: 254_383_557_00, herAccountCents: 321_120_108_00, portfolioCents: 269_490_541_00 }
 const ACADEMY_INCOME = 40_600_000_00
 const DEAL_CASH = 5_250_000_00
@@ -440,7 +440,7 @@ function showOffer(offer: RetirementOffer, over: Record<string, unknown> = {}): 
       oneMoreYearCount: 0,
       physicalShare: 1,
       careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 },
-      careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }),
+      careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
       retirementOffer: offer,
       ...over,
     } as unknown as Snapshot,

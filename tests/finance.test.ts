@@ -260,7 +260,7 @@ function enrolledAt(seed: string, familyPerYearCents: number): WorldState {
   }
   world.events = []
   world.financeWeeks = []
-  world.careerTotals = { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }
+  world.careerTotals = { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
   return world
 }
 

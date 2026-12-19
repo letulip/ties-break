@@ -42,7 +42,7 @@ import type {
 } from '../../src/shared/protocol'
 import '../../src/style.css'
 
-const TOTALS = { earnedCents: 4_000_000_00, spentCents: 3_000_000_00, prizeCents: 1_500_000_00, weeksLostToInjury: 0 }
+const TOTALS = { earnedCents: 4_000_000_00, spentCents: 3_000_000_00, prizeCents: 1_500_000_00, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
 
 /** The figures off the owner's own 20-season save (round 47's probe): the family's prize share, the engine's tennis
  *  outlay, her account and the portfolio. Four DISTINCT numbers, so a figure that travelled to the wrong label shows. */
@@ -229,7 +229,7 @@ function showOffer(offer: RetirementOffer, over: Record<string, unknown> = {}): 
       oneMoreYearCount: 0,
       physicalShare: 1,
       careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 },
-      careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }),
+      careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
       retirementOffer: offer,
       ...over,
     } as unknown as Snapshot,

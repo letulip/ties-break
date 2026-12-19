@@ -422,7 +422,7 @@ export function createWorld(
     // to college. The migration's back-fill is the same set, for the same reason.
     ending: null,
     debtSinceWeek: null,
-    careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 },
+    careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false },
     fork: null,
     retirementOffer: null,
     oneMoreYearCount: 0,

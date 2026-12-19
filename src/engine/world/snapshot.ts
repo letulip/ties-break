@@ -2558,7 +2558,7 @@ export function toSnapshot(world: WorldState, stopReasons?: StopReason[]): Snaps
     // card is drawn long before `buildEndingView` above has anything to return.
     oneMoreYearCount: world.oneMoreYearCount,
     college: world.college,
-    careerTotals: world.careerTotals ?? { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 },
+    careerTotals: world.careerTotals ?? { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false },
     // ⭐⭐⭐ ROUND 46 #9 – THE SAME THREE COUNTERS, READ HONESTLY, AND THE ONE FOLD THAT DOES IT.
     // `careerTotals` above is the raw pair of accumulators and stays exactly what it has always been;
     // this is what the word «spent» actually means once the money that turned into a house, an

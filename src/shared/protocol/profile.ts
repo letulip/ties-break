@@ -489,6 +489,24 @@ export interface DynastyHandover {
      *  it narrowly would make the type lie about a value the save really holds. It is texture licence
      *  and nothing else – no mechanic may branch on it. */
     readonly endingKind: string
+    /** ⭐⭐ v96 (round 54, step 3 – docs/specs/mother-echoes-2026-12.md §4.1–§4.5) – THE FACTS HER
+     *  DAUGHTER'S ECHOES READ. Six, all read by `dynastyHandoverOf` off the finished world, none a
+     *  mechanic of its own. ⚠ On a dynasty begun BEFORE v96 the migration writes the empty answer
+     *  (`null / false / false / null / [] / null`): unknown is unknown, and those echoes simply do not
+     *  fire for that daughter.
+     *
+     *  her longest RECOVERED layoff, off `CareerTotals.longestLayoff` (the recovery week stays behind). */
+    readonly longestLayoff: { readonly weeks: number; readonly kind: string } | null
+    /** she ever had a masseur / a psychologist – `CareerTotals.everMasseur` / `everPsychologist` */
+    readonly hadMasseur: boolean
+    readonly hadPsychologist: boolean
+    /** the brand of her LAST signed kit letter (latest `decidedWeek`), or null when she never signed one */
+    readonly kitHouse: string | null
+    /** the distinct brands of her signed advertising letters, SORTED – one order whatever the inbox's */
+    readonly adHouses: readonly string[]
+    /** the best academy rung the family OWNED (delivered) at the end – `'academy-land'`,
+     *  `'academy-courts'`, `'academy-building'` – or null */
+    readonly academyStage: string | null
   }
 }
 

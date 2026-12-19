@@ -104,6 +104,7 @@ export function hirePsychologist(world: WorldState, hire: boolean): void {
   guardNotEnded(world)
   if ((world.psychologistHired ?? false) === hire) return
   world.psychologistHired = hire
+  if (hire && world.careerTotals) world.careerTotals.everPsychologist = true // ⭐ v96 (r54 step 3, §4.3) – the record a release never clears
   addEvent(world, {
     week: world.week,
     type: 'info',

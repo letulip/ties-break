@@ -77,6 +77,7 @@ export function hireMasseur(world: WorldState, hire: boolean): void {
   guardNotEnded(world)
   if ((world.masseurHired ?? false) === hire) return
   world.masseurHired = hire
+  if (hire && world.careerTotals) world.careerTotals.everMasseur = true // ⭐ v96 (r54 step 3, §4.3) – the record a release never clears
   addEvent(world, {
     week: world.week,
     type: 'info',

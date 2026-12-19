@@ -88,7 +88,7 @@ function snapshotWith(offer: CollegeOffer | null, country = 'US'): Snapshot {
     week: 265,
     kidRank: 210,
     fundsCents: 41_200_00,
-    careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 }, careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }),
+    careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 }, careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
     profile: { kidName: 'Vera', country },
     fork: { askedWeek: 265, ageYears: 19, offer },
   } as unknown as Snapshot

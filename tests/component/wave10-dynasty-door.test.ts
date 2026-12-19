@@ -74,7 +74,7 @@ function albumPage(slot: number): AlbumPage {
 }
 
 function endingView(over: Partial<EndingView> = {}): EndingView {
-  const totals = { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }
+  const totals = { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
   return {
     ending: { type: 'natural', week: 900, ageYears: 31, detail: 'she stopped at thirty-one', resumesWeek: null },
     closing: albumPage(7),
@@ -104,7 +104,7 @@ function mountEpilogue(view: EndingView) {
       kidRank: 11,
       fundsCents: 1234_00,
       careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 },
-      careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }),
+      careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
       ending: view,
     } as unknown as Snapshot,
   })
@@ -414,7 +414,7 @@ describe('SUCCESSION S2c – the dynasty door carries the legacy', () => {
         careerId: 'career-s2c',
         profile: DEFAULT_PROFILE,
         careerTotals: totals,
-        careerMoney: moneyOf({ ...totals, weeksLostToInjury: 0 }),
+        careerMoney: moneyOf({ ...totals, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
         ending: endingView({ dynasty: line }),
       } as unknown as Snapshot,
     })

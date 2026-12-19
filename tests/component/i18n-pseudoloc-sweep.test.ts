@@ -70,7 +70,7 @@ function retirement(): Mounted {
     fundsCents: 1234_00,
     oneMoreYearCount: 0,
     careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 },
-    careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }),
+    careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
     seed: 'l1b-xx-retire',
     physicalShare: 0.6,
     coachMarket: [{ id: 'c1', name: 'Marco Ricci', current: true }],

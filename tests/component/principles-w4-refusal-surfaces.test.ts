@@ -103,7 +103,7 @@ async function refusalSentence(): Promise<string> {
  *  ONE page, deliberately: the footer exists on the LAST page only, and with one page the first IS the
  *  last, so the refusal line's own section is on screen without a walk. */
 function endingView(): EndingView {
-  const totals = { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }
+  const totals = { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
   return {
     ending: { type: 'natural', week: 900, ageYears: 31, detail: 'she stopped at thirty-one', resumesWeek: null },
     closing: {
@@ -217,7 +217,7 @@ const SURFACES: Surface[] = [
           kidRank: 11,
           fundsCents: 1234_00,
           careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 },
-          careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }),
+          careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
           ending: endingView(),
         } as unknown as Snapshot,
       })
