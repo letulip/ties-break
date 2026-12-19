@@ -475,7 +475,7 @@ export interface PendingView {
    *  shipped ruling of the dynasty spec's §2 – so the third count is only ever read where the packet
    *  already exists. It is here because the copy forks on it a third time, in the KNOWN register and
    *  never the pro-cabinet one: a student title is not a WTA title. */
-  boothLineage: { proTitles: number; collegeTitles: number; slams: number } | null
+  boothLineage: { proTitles: number; collegeTitles: number; slams: number; passedMother?: true } | null
   /** ⭐ ROUND 53 · STEP 6 – what she and the girl on deck have already played, for the preview line and
    *  the booth's one remark. ⚠ OPTIONAL AND ABSENT (never `null`) WHEN THEY HAVE NEVER MET, which is
    *  most matches and every College League and Nations Cup view: an always-present key would move

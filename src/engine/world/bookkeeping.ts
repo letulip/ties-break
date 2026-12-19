@@ -15,6 +15,7 @@
 // ⚠ ZERO DRAWS, ON ANY STREAM. Pruning is filtering, the rank recompute is arithmetic over the
 // ledger, and `buildSeason` runs on `${seed}:s<chunk>` – a calendar block is a pure function of the
 // seed and the chunk index, which is what makes content free (see the note on `ensureSeason`).
+import { markMotherEchoRank } from './motherEcho'
 import type { WorldEvent } from '../../shared/protocol'
 import type { WorldState } from './state'
 import { buildSeason } from '../season/calendar'
@@ -76,6 +77,8 @@ export function recomputeRankAndMilestones(world: WorldState): void {
   // reveal week – which is exactly the pair the crossing can land on (the cheque arrives at
   // finalize; the costs arrive on any week at all). Idempotent, so being reached twice is free.
   captureBreakEven(world)
+  // ⭐ r54 step 4: the week her best WTA rank passes her mother's – one kept news row, a read and a sub-stream variant (world/motherEcho.ts).
+  markMotherEchoRank(world)
   // Rank milestones ("top 10/50/1") intentionally removed: in the early season almost no one
   // has points, so the first result rockets her to a single-digit rank and all of them fire at
   // once (reads absurdly). A real "world" ranking belief system belongs to the world-news

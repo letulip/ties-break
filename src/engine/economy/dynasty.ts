@@ -12,4 +12,6 @@
 export const dynasty = {
   /** the chance a daughter takes her mother's openness pole; the rest takes the opposite */
   opennessLean: 0.65,
+  /** ⭐ r54 step 4 – WHAT THE PAPERS CALL A LONG LAYOFF: months, not a year (his 19.12: «12 недель… достаточно долгий»). Measured 18.12: 26 % of careers have one this long, the longest in 180 is 22 weeks. */
+  longLayoffWeeks: 12,
 } as const

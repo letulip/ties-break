@@ -195,6 +195,11 @@ describe('§3 completeness – the keys the grid reaches', () => {
  *    cannot be reached today and can tomorrow does not fall back to English; they cost a translator twelve rows, and the editorial doc already spells the hero-loses family (RU-08 §16.3).
  *  · ONE IS REACHABLE AND SIMPLY RARE: an ace into the body at a deciding point (20% of serves go there, and an ace is the clause of a break, a hold or a set in about one beat in sixty) – §3's second test finds it. */
 const UNREACHED: string[] = [
+  // ⚠ r54 step 4 (19.12): the three «she has gone past her mother» lines (`BOOTH_LINEAGE_PASSED`) – reached only with a lineage packet that carries `passedMother`, which the grid does not pass
+  // (the lineage pools themselves are covered by tests/r54-mother-echo.test.ts and the college-scene pool tests).
+  "{0} has gone past her mother's best ranking now. The name on the board has not stood this high before.",
+  "Her mother's best ranking is behind {0} now. The family name keeps moving up.",
+  "{0} has been ranked higher than her mother ever was.",
   // r53 step 11: the rain's two booth remarks – reached only with a weather, which the grid does not pass.
   // r53 W3: the booth's heat, wind and rain-to-come remarks and the heavy rain line – reached only with a weather, which the grid does not pass.
   "Long rallies are costing more than they should in this heat – the towels at the changeover are not for show.",

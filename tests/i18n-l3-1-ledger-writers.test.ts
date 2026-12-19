@@ -62,6 +62,25 @@ const TABLE = new Set(allTemplateKeys())
  *  requirement keys are the SAME spellings `composables/letterCopy.ts` gives the season notice's stored phrases (`All {0} {1}` / `All {0} {1}s` / `{0} of the {1} {2}s`), so the popup
  *  and the letter are one translation. */
 const NEW_KEYS: readonly string[] = [
+  // ⚠ 19.12 r54 step 4 (the mother's echoes): eighteen whole sentences for a new fact – the papers compare her with her mother (`world/motherEcho.ts`, DRAFTS for his pass). No old save can hold them.
+  "Past her mother's best – the rankings now have her ahead of where her mother ever stood.",
+  "She has gone past her mother's best ranking. The papers do the arithmetic and print it.",
+  "Her mother's best ranking is behind her now. The family name has not stood this high before.",
+  "Her first professional title – her mother won some of those, and the papers remember it.",
+  "A first professional trophy for her, and the papers go looking for her mother's in the archive.",
+  "First professional title: the family cabinet gets a second shelf.",
+  "Her first Grand Slam title – her mother held some of those, and the papers put the two side by side.",
+  "A Slam trophy of her own now. Her mother has some in the cabinet, and the papers say so.",
+  "A first Grand Slam title for her. Her mother knows the feeling, the papers note.",
+  "A long layoff ahead – months, by the look of it. Her mother came back from one of those, too.",
+  "The doctors talk of months. The papers recall that her mother went through a layoff like it, and came back.",
+  "Months out, then. Her mother had a long layoff of her own, and the papers say so.",
+  "Back after months out – the papers are glad to have her on court again.",
+  "Her layoff is over. After months away she is back, and the draw sheets have her name again.",
+  "Months of rehab behind her, and she is back in the entry lists.",
+  "Back after months out, as her mother once was. The papers say the family knows the way back.",
+  "She is back from a long layoff. Her mother made the same trip once, and the papers say so.",
+  "Months out, and now back – her mother came back from one like it, the papers recall.",
   // ⚠ 22.10 r53 step 11 (weather stage 2): the champion row's weather tail – six new whole sentences for a
   // new fact (the day touched the match); no old save can hold them, nothing had a weather tail before.
   '🏆 {0} won the {1} ({2}) in exhausting heat.',
@@ -568,6 +587,8 @@ describe('§1b the dynamic seats', () => {
 // ---------------------------------------------------------------------------------------------------------------------------------------------
 /** Sites where `c` is not the same set of sentences as `text` by SYNTAX – the reason, and the check that stands in. Keyed `file::the first 48 characters of the text expression`. */
 const NOT_ISOMORPHIC: Record<string, string> = {
+  'src/engine/world/motherEcho.ts::ref.k':
+    "r54 step 4: the news row is the English of the SAME ref `c` carries (`write` picks ONE pool entry, hands `ref.k` as `text` and `ref` as `c`) – the pools are whole no-hole sentences; tests/r54-mother-echo.test.ts reads the rows' `text`.",
   'src/engine/world/tournamentClose.ts::champText':
     'r53 step 11: the champion row is the shipped sentence OR one of six weather-tail sentences, and `champText` is the English of the SAME ref `c` carries (`englishOf(dayRef)`) – the test file r53-weather-stage2 renders the tails.',
   'src/engine/world/entries.ts::line': 'the release line is a `let` assigned in an exhaustive switch (three reasons) – §5 releases an entry for each reason and renders the new rows.',
@@ -638,7 +659,7 @@ describe('§2 text / c pairs', () => {
     // + 12 (L3-5): the life beats' twelve sinks – the answer row, the two kept news rows, the ended-now row, the divorce row and its milestone, the leak, the key, the pause, the birth milestone, the loss, the wedding day
     // + 8 (L3-6): the endings' eight sinks – the latch row, the school row, the offer row, the return row, the leaving voice, the college place, turning professional, «one more year»
     // + 1 (r53 step 2, 21.10): the masseur-release withdrawal row (`releaseEntry`'s feedLine)
-    expect(all.length, 'pairs of text + c in src/engine').toBe(171)
+    expect(all.length, 'pairs of text + c in src/engine').toBe(172) // + 1 (r54 step 4, 19.12): the mother-echo writer (`motherEcho.ts` `write`)
   })
 
   it('every pair expands to the SAME sentences – each branch, each inlined ternary, the same holes in the same order – or is announced', () => {
@@ -719,12 +740,12 @@ describe('§3 the writers still on `text` alone', () => {
     expect(sinks().bare, 'a count moved: a wave converted a sink (lower the number) or a NEW text-only writer appeared (decide it: convert it, or list it with the wave that owns it)').toEqual(TEXT_ONLY)
   })
 
-  it('the books close: 143 sinks (the L3-0 sweep\'s 141, plus r53 M9\'s two), 143 of them converted (L3-1: 78, L3-3: 26, L3-4: 1, L3-5: 12, L3-6: 8, L3-7: 16, r53 M9: 2), none left', () => {
+  it('the books close: 144 sinks (the L3-0 sweep\'s 141, plus r53 M9\'s two, plus r54 step 4\'s one), 144 of them converted (L3-1: 78, L3-3: 26, L3-4: 1, L3-5: 12, L3-6: 8, L3-7: 16, r53 M9: 2), none left', () => {
     const { bare, converted } = sinks()
     const left = Object.values(bare).reduce((a, b) => a + b, 0)
     expect(left, 'sinks still on `text` alone').toBe(0)
-    expect(converted, 'sinks that write `c`').toBe(143)
-    expect(converted + left, 'every sink there is').toBe(143)
+    expect(converted, 'sinks that write `c`').toBe(144) // ⚠ 19.12 r54 step 4: +1 – `motherEcho.ts`'s one writer, converted at birth
+    expect(converted + left, 'every sink there is').toBe(144)
   })
 
   it('no money row is left on `text` alone: every sink that writes `amountCents` writes `c`', () => {
