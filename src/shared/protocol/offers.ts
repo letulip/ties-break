@@ -1467,6 +1467,10 @@ export interface Offer {
    *
    *  Absent while the deal is still running – it is the review's verdict, not a live counter. */
   eventsPlayed?: number
+  /** ⚠ A VIEW-ONLY STAMP, NEVER PERSISTED (round 54 step 6, 19.12): the snapshot sets it on a kit or ad letter
+   *  from the house that worked with the player's own mother, so the sheet prints one sentence of recognition.
+   *  Absent otherwise; `world.offers` never holds it and the letter's terms are untouched. */
+  knowsHer?: true
 }
 
 /** A scheduled event surfaced to the UI, with the kid's entry state + tier lookups. */

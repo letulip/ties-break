@@ -393,3 +393,12 @@ Source: `src/components/OfferLetter.vue` (`staffAskLead`, `staffAskSettled`), sp
 | RU20-R02 | `She is in the top ten now, and coaching a top-ten player is priced higher: my rate would go from {0} to {1} {2}. If we cannot agree, I will see the season out and then step aside.` | `Она теперь в топ-10, а работа с игроком топ-10 стоит дороже: моя ставка выросла бы с {0} до {1} {2}. Если не договоримся, я доработаю сезон и уйду.` |
 | RU20-R03 | `Declined – the rate stays at {0} {1} until the season ends, and then the coach leaves.` | `В повышении отказано – ставка остаётся {0} {1} до конца сезона, а затем тренер уходит.` |
 | RU20-R04 | `Lapsed – the rate stays at {0} {1} until the season ends, and then the coach leaves.` | `Срок ответа истёк – ставка остаётся {0} {1} до конца сезона, а затем тренер уходит.` |
+
+## S. A house that knows her (round 54 шаг 6, 19.12 – DRAFT)
+
+Дом, который работал с матерью, пишет ей же – о дочери в третьем лице. Условия письма те же, что у любого письма дома.
+
+| id | English | Russian |
+| --- | --- | --- |
+| RU20-S01 | `We dressed you for a good part of your career – it would be a pleasure to dress your daughter.` | `Мы одевали вас значительную часть вашей карьеры – будем рады одеть вашу дочь.` |
+| RU20-S02 | `We have worked together before – we would be glad to do it again, with your daughter this time.` | `Мы уже работали вместе – будем рады поработать снова, теперь с вашей дочерью.` |

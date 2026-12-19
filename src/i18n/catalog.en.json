@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "count": 6721,
+  "count": 6723,
   "keys": {
     " (+{0} banked – a ranking needs {1} events with points, or {2})": {"home":["src/engine/world/tournamentClose.ts"],"area":["engine"],"ph":[["points"],["RANKABLE_MIN.tournaments"],["RANKABLE_MIN.points"]],"wrapped":true},
     " (does not improve best {0})": {"home":["src/engine/world/tournamentClose.ts"],"area":["engine"],"ph":[["bestN"]],"wrapped":true},
@@ -5521,6 +5521,7 @@
     "We did not choose a new direction this year, so we kept working on the previous one – the one chosen for {0}.": {"home":["src/components/OfferLetter.vue"],"area":["letters"],"wrapped":true},
     "We did this before and she still talks about it. Somebody else this time.": {"home":["src/engine/world/birthday.ts"],"area":["engine"],"wrapped":true,"seat":["birthday.gifts"]},
     "We do not recognise half of them, and that is usually the bad half.": {"home":["src/components/screens/SeasonScreen.vue"],"area":["scripts"],"wrapped":true},
+    "We dressed you for a good part of your career – it would be a pleasure to dress your daughter.": {"home":["src/components/OfferLetter.vue"],"area":["letters"],"wrapped":true},
     "We filled her free morning with an errand. It had been free for a reason.": {"home":["src/engine/diary/weekNotes.ts"],"area":["diary"],"wrapped":true,"seat":["diary.weekNotes"]},
     "We fly people across the world": {"home":["src/composables/letterCopy.ts"],"area":["letters"],"wrapped":true},
     "We gave her one for that box before. This would go beside it.": {"home":["src/engine/world/birthday.ts"],"area":["engine"],"wrapped":true,"seat":["birthday.gifts"]},
@@ -5538,6 +5539,7 @@
     "We have taken the return as far as it goes.": {"home":["src/engine/radar.ts"],"area":["ledger"],"wrapped":true,"seat":["engine.text"]},
     "We have watched her beat most of these.": {"home":["src/components/screens/SeasonScreen.vue"],"area":["scripts"],"wrapped":true},
     "We have worked the season through without settling on one thing to carry, which happens and is worth naming rather than tidying away.": {"home":["src/components/OfferLetter.vue"],"area":["letters"],"wrapped":true},
+    "We have worked together before – we would be glad to do it again, with your daughter this time.": {"home":["src/components/OfferLetter.vue"],"area":["letters"],"wrapped":true},
     "We hear she is going somewhere bigger, and honestly we are not surprised. Our contract stops with this season – no notice to give and nothing to settle. It was a pleasure putting her in our kit.": {"home":["src/components/OfferLetter.vue"],"area":["letters"],"wrapped":true},
     "We keep it all fresh. She will not play a match on dead {0}.": {"home":["src/components/OfferLetter.vue"],"area":["letters"],"wrapped":true},
     "We keep them fresh. She will not play a match on dead {0}.": {"home":["src/components/OfferLetter.vue"],"area":["letters"],"wrapped":true},

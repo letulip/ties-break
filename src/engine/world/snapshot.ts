@@ -146,6 +146,7 @@ import { computeLossStreak, fallbackPlayer, flipScore, kidMatchesOf, kidMatchEve
 import { coachLoadViewOf, pendingKnock, radarViewOf } from './knock'
 // ⭐⭐ B-03 (26.09): `adPortfolioView` is the Money shelf's rows, derived beside the letter writer
 // that decides what may be written – one gate, two surfaces (see the `adPortfolio` line below).
+import { houseKnowsHer } from './houseKnowsHer'
 import { adPortfolioView, coachTravelFareFor, masseurTravelFareFor, sparringTravelFareFor, travelCostFor } from './sponsors'
 // Round 29 part four P7/P8 – the fame fold (zero draws, nothing persisted; see world/fame.ts).
 import { fameAt } from './fame'
@@ -1625,8 +1626,12 @@ function rungRefusalReason(reason: EntryStatus['reason']): TierRefusal['reason']
  *  engine's own `terms` object could mutate the contract it is rendering. `Offer` is flat apart from
  *  `terms`, so two spreads is the whole of it. One spelling, because two would be two things to keep
  *  in step. */
-function copyOffer(o: Offer): Offer {
-  return { ...o, terms: { ...o.terms } }
+function copyOffer(o: Offer, world: WorldState): Offer {
+  const copy: Offer = { ...o, terms: { ...o.terms } }
+  // ⚠ ROUND 54 STEP 6: the VIEW's one optional stamp – absent when false, so every career that is not
+  // a daughter of a house's own star carries a byte-identical wire. Never written to `world.offers`.
+  if (houseKnowsHer(world, o)) copy.knowsHer = true
+  return copy
 }
 
 /**
@@ -1638,7 +1643,7 @@ function copyOffer(o: Offer): Offer {
  * on what letters exist – nothing here or anywhere else prunes the list on disk.
  */
 export function assembleInbox(world: WorldState): Offer[] {
-  return world.offers.map(copyOffer)
+  return world.offers.map((o) => copyOffer(o, world))
 }
 
 /**
@@ -1673,7 +1678,7 @@ function carriedOnTheWire(world: WorldState): Offer[] {
   for (const o of world.offers) {
     if (o.state === 'signed' && week < (o.fromWeek ?? o.decidedWeek ?? o.week)) keep.add(o.id)
   }
-  return world.offers.filter((o) => keep.has(o.id)).map(copyOffer)
+  return world.offers.filter((o) => keep.has(o.id)).map((o) => copyOffer(o, world))
 }
 
 export function toSnapshot(world: WorldState, stopReasons?: StopReason[]): Snapshot {

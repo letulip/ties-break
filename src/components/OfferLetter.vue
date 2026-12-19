@@ -1252,6 +1252,11 @@ const saleSettled = computed(() => (props.offer.state === 'signed' ? t('Sold at 
       <p class="offer-body">
         {{ t('{0}, and we have been following her results. We would like her face in our campaign – her photograph beside our name, and the fee below is hers.', [adTrade]) }}
       </p>
+      <!-- ROUND 54 STEP 6 (DRAFT): a house that worked with HER – the engine's `knowsHer` stamp, never a rule re-spelled here.
+           One sentence to the mother-as-parent, the daughter in the third person; the terms below are the house's ordinary ones. -->
+      <p v-if="offer.knowsHer" class="offer-body">
+        {{ t('We have worked together before – we would be glad to do it again, with your daughter this time.') }}
+      </p>
       <ul class="offer-terms">
         <li>
           {{ adFeeLine }}
@@ -1339,6 +1344,10 @@ const saleSettled = computed(() => (props.offer.state === 'signed' ? t('Sold at 
       </p>
       <p v-else class="offer-body">
         {{ t('We have been watching your daughter play all season, and we would like to put her in our kit.') }}
+      </p>
+      <!-- ROUND 54 STEP 6 (DRAFT): see the advertising paper above – the same stamp, the same one sentence. -->
+      <p v-if="offer.knowsHer" class="offer-body">
+        {{ t('We dressed you for a good part of your career – it would be a pleasure to dress your daughter.') }}
       </p>
       <!-- THE DEAL, IN THE WORDS THE BUTTON COMMITS TO. Generated from the terms themselves; the
            last line is the FAILURE MODE, and the script header above says why it has to be here. -->
