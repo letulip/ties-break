@@ -109,7 +109,8 @@ describe('the psychologist card on screen T', () => {
   it('§1 – ⚖ 19.12 (r54 step 2) OPEN FROM DAY ONE: all three seats are hireable for a junior, nothing says locked', async () => {
     // The claim here was «locked before the professional career, no Hire control» – replaced by its positive.
     const { junior } = snapshots()
-    expect(junior.psychologistUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function; the card's open state is asserted below by what it renders.
+    expect('psychologistUnlocked' in junior, 'the gate key is off the wire').toBe(false)
     const wrapper = await mountCard(junior)
     const block = wrapper.find(SEAT)
     expect(block.exists(), 'his card renders on the Support staff tab').toBe(true)
@@ -154,7 +155,8 @@ describe('the psychologist card on screen T', () => {
 
   it('§2 – unlocked and unhired: the snapshot`s retainer, and hiring asks first', async () => {
     const { pro } = snapshots()
-    expect(pro.psychologistUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function; the card's open state is asserted below by what it renders.
+    expect('psychologistUnlocked' in pro, 'the gate key is off the wire').toBe(false)
     const wrapper = await mountCard(pro)
     const block = wrapper.find(SEAT)
     expect(block.text()).toContain(formatCents(pro.psychologistSalaryCents))

@@ -87,7 +87,8 @@ describe('the masseur card on screen T', () => {
   it('§1 – ⚖ 19.12 (r54 step 2) OPEN FROM DAY ONE: a junior sees the Hire control and nothing locked', async () => {
     // The claim here was «locked before the professional career, no Hire control» – replaced by its positive.
     const { junior } = snapshots()
-    expect(junior.masseurUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function; the card's open state is asserted below by what it renders.
+    expect('masseurUnlocked' in junior, 'the gate key is off the wire').toBe(false)
     const wrapper = await mountCard(junior)
     const card = wrapper.find('.staff-card')
     expect(card.exists(), 'the card renders on the Support staff tab').toBe(true)
@@ -99,7 +100,8 @@ describe('the masseur card on screen T', () => {
 
   it('§2 – unlocked and unhired: the snapshot`s salary, and hiring asks first', async () => {
     const { pro } = snapshots()
-    expect(pro.masseurUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function; the card's open state is asserted below by what it renders.
+    expect('masseurUnlocked' in pro, 'the gate key is off the wire').toBe(false)
     const wrapper = await mountCard(pro)
     const block = wrapper.find('.staff-block')
     // The price is the snapshot's rung-priced flat bill, asserted through the app's own formatter

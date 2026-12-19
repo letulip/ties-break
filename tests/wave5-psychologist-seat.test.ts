@@ -606,7 +606,9 @@ describe('wave 5 T2 D – the household strip follows the payroll', () => {
     const world = pro('psy-snapshot-facts')
     const idle = toSnapshot(world)
     expect(idle.psychologistHired).toBe(false)
-    expect(idle.psychologistUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function.
+    expect('psychologistUnlocked' in idle, 'the gate key is off the wire').toBe(false)
+    expect(psychologistUnlocked(world)).toBe(true)
     expect(idle.psychologistRung).toBe(ECONOMY.psychologist.defaultRung)
     expect(idle.psychologistSalaryCents).toBe(
       ECONOMY.psychologist.rungs[ECONOMY.psychologist.defaultRung].salaryCents,
@@ -617,7 +619,8 @@ describe('wave 5 T2 D – the household strip follows the payroll', () => {
     expect(idle.psychologistFocus, 'nobody has been asked what the year is for').toBeNull()
     expect(idle.psychologistFocusOpen, 'and nothing is on offer without a hire').toEqual([])
     expect(idle.psychologistFocusDetail, '...so the row has nothing to explain').toBe('')
-    expect(toSnapshot(junior('psy-snapshot-junior')).psychologistUnlocked, 'and the open gate reaches the wire for a junior (19.12)').toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function (the junior arm was step 2's «reaches the wire»; the open gate is the engine's claim).
+    expect(psychologistUnlocked(junior('psy-snapshot-junior')), 'and the gate is open for a junior (19.12)').toBe(true)
 
     hirePsychologist(world, true)
     setPsychologistRung(world, 2)

@@ -232,11 +232,6 @@ export interface Snapshot {
   /** v59, the travelling team step 1: is the masseur on the payroll. Suspends (does not cancel) at
    *  college and on booked family weeks – the coach's own stand-down pair. */
   masseurHired: boolean
-  /** ...whether the hire is even on offer – her first counting W-series result opens the door
-   *  (`masseurUnlocked`, the professional table's own one-way latch). The card locks with
-   *  `MASSEUR_LOCKED_DETAIL` until this is true, so the disabled state and the refused click can
-   *  never tell two stories. */
-  masseurUnlocked: boolean // ⚖ 19.12 r54 step 2: ALWAYS true now (the gate is open from day one); the key stays – the wire is pinned
   /** ...the weekly bill at the family's chosen rung, in cents – a FLAT contract per rung (sessions
    *  × the professional session rate, no corridor, no jitter), so the card's quote IS the ledger's
    *  row. */
@@ -280,10 +275,6 @@ export interface Snapshot {
    *  who does not travel stands down on a week she is away at an event, which is the whole of what
    *  his travel switch buys. */
   sparringHired: boolean
-  /** ...whether the hire is even on offer – the SAME one-way door the other two seats use (her
-   *  first counting W-series result). The card locks with `SPARRING_LOCKED_DETAIL` until this is
-   *  true, so the disabled state and the refused click can never tell two stories (R10-16). */
-  sparringUnlocked: boolean // ⚖ 19.12 r54 step 2: ALWAYS true now (the gate is open from day one); the key stays – the wire is pinned
   /** ⭐⭐ ...AND WHETHER THE ARRANGEMENT IS STANDING DOWN THIS WEEK – hired, but the college freeze or
    *  a booked family week has suspended it, so no salary is charged and no rust is cut. The owner's
    *  17.09 copy review named this as a state the card was missing, and it was: the engine has had it
@@ -326,11 +317,6 @@ export interface Snapshot {
    *  masseur's flag one seat over, and the same stand-down pair behind it – suspends (does not
    *  cancel) at college and on booked family weeks. */
   psychologistHired: boolean
-  /** ...whether the hire is even on offer – the SAME one-way door as the masseur's (the
-   *  travelling-team §2 ruled table: both seats unlock with the professional career). The card locks
-   *  with `PSYCHOLOGIST_LOCKED_DETAIL` until this is true, so the disabled state and the refused
-   *  click can never tell two stories. */
-  psychologistUnlocked: boolean // ⚖ 19.12 r54 step 2: ALWAYS true now (the gate is open from day one); the key stays – the wire is pinned
   /** ...the weekly retainer at the family's chosen rung, in cents. FLAT, and with nothing to
    *  multiply it by: one session a week at every rung, so the person's retainer IS the week (the
    *  spec's «the rung buys WHO comes to the call»). The card's quote IS the ledger's row. */

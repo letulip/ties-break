@@ -131,10 +131,10 @@ import { kidMatchPlayerFor } from './player'
 import type { MatchPlayer } from '../match/types'
 import { coachBilling, coachDeclineNoteRef, coachEdgeView, coachEntryLineRef, coachLadderNoteRef, coachMarket, coachNoteText, coachRoomNoteRef, coachRoomShortRef, coachTravelsWithHer, handoverBaseBand, handoverRoomBand, lastWinterIn } from './coachMarket'
 import { masseurReleaseConsequences } from './masseurRelease'
-import { masseurRehabWeeksAhead, masseurRoomNote, masseurRungOf, masseurSessionCents, masseurUnlocked, masseurWeeklyCents } from './masseur'
+import { masseurRehabWeeksAhead, masseurRoomNote, masseurRungOf, masseurSessionCents, masseurWeeklyCents } from './masseur'
 // ⭐⭐⭐ v80, WAVE F2 – the third seat's two derivations, from the leaf that owns them.
-import { sparringRungIndexOf, sparringRungWeeklyCents, sparringStoodDown, sparringTopRungCents, sparringUnlocked, sparringWeeklyCents } from './sparring'
-import { psychologistRungWeeklyCents, psychologistUnlocked, psychologistWeeklyCents, psychologistFocusOpen, psychologistFocusDetailOf } from './psychologist'
+import { sparringRungIndexOf, sparringRungWeeklyCents, sparringStoodDown, sparringTopRungCents, sparringWeeklyCents } from './sparring'
+import { psychologistRungWeeklyCents, psychologistWeeklyCents, psychologistFocusOpen, psychologistFocusDetailOf } from './psychologist'
 import { kitDealView, kitLineViews } from './kit'
 import { shopView, reachableFundsCents } from './shop'
 // ⭐ ROUND 35 #9 – the till's own «does the brand pay this week» predicate, so her page and the
@@ -2036,7 +2036,6 @@ export function toSnapshot(world: WorldState, stopReasons?: StopReason[]): Snaps
     // with the stance forced ON, because a price the switch's row quotes must not change the
     // moment the switch is flipped).
     masseurHired: world.masseurHired ?? false,
-    masseurUnlocked: masseurUnlocked(world),
     masseurSalaryCents: masseurWeeklyCents(world),
     masseurPerSessionCents: masseurSessionCents(world),
     masseurNote: masseurRoomNote(world),
@@ -2073,7 +2072,6 @@ export function toSnapshot(world: WorldState, stopReasons?: StopReason[]): Snaps
     // receipt (`SPARRING_RECEIPT`) rather than a standing line. The psychologist's card made the same
     // call one seat down for the same reason.
     sparringHired: world.sparringHired ?? false,
-    sparringUnlocked: sparringUnlocked(world),
     // ⭐⭐ RETAINED BUT NOT WORKING THIS WEEK (his 17.09 review's first missing state). Derived from
     // the engine's own predicate rather than re-assembled here out of `inCollege` and `vacationWeek`,
     // which the card could otherwise have done: the bill and the card then answer with one function,
@@ -2128,7 +2126,6 @@ export function toSnapshot(world: WorldState, stopReasons?: StopReason[]): Snaps
     // «absent means off» is the ruled reading in both directions.
     weightEnabled: world.weightEnabled ?? false,
     psychologistHired: world.psychologistHired ?? false,
-    psychologistUnlocked: psychologistUnlocked(world),
     psychologistSalaryCents: psychologistWeeklyCents(world),
     // ⭐⭐⭐ ROUND 45 #3 – what each rung costs THIS career, off the same derivation the bill uses.
     psychologistRungSalaryCents: psychologistRungWeeklyCents(world),

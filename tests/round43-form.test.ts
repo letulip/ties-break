@@ -317,7 +317,9 @@ describe('§4 the sparring partner – one channel, and the fence around it', ()
     setSparringRung(world, 0)
     const snap = toSnapshot(world)
     expect(snap.sparringHired).toBe(true)
-    expect(snap.sparringUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function.
+    expect('sparringUnlocked' in snap, 'the gate key is off the wire').toBe(false)
+    expect(sparringUnlocked(world)).toBe(true)
     expect(snap.sparringRung).toBe(0)
     expect(snap.sparringTravels).toBe(false)
     expect(snap.sparringSalaryCents).toBe(ECONOMY.sparring.rungs[0].weeklyCents)
@@ -605,7 +607,8 @@ describe('§8 his 17.09 review – the seat stands down without leaving, and the
     // assertion about the sentence would still pass. `sparringUnlocked` reads the never-pruned W mark,
     // so the door cannot close behind her – asserted here rather than trusted to a docblock.
     expect(sparringUnlocked(world), 'the gate does not close behind a college career').toBe(true)
-    expect(toSnapshot(world).sparringUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function.
+    expect('sparringUnlocked' in toSnapshot(world), 'the gate key is off the wire').toBe(false)
   })
 
   it('⭐ a booked family week stands him down too (ruling J – pay nothing, receive nothing)', () => {

@@ -63,9 +63,6 @@ const MOUNT = { attachTo: document.body, global: { stubs: { teleport: true } } }
 const pose = (over: Record<string, unknown> = {}): Snapshot =>
   ({
     ...coached(),
-    masseurUnlocked: true,
-    psychologistUnlocked: true,
-    sparringUnlocked: true,
     masseurHired: true,
     psychologistHired: true,
     sparringHired: true,

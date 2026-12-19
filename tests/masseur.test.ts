@@ -97,7 +97,8 @@ describe('1. the gate – OPEN FROM DAY ONE (⚖ 19.12.2026, r54 step 2)', () =>
     hireMasseur(world, true)
     expect(world.masseurHired).toBe(true)
     expect(masseurWeeklyCents(world), 'the weekly bill carries his cost').toBeGreaterThan(0)
-    expect(toSnapshot(world).masseurUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function.
+    expect('masseurUnlocked' in toSnapshot(world), 'the gate key is off the wire').toBe(false)
   })
 
   it('her first counting W-series result opens the door for good', () => {
@@ -410,7 +411,9 @@ describe('5. ⭐ the sentence – the §4 room note, four states and no digits',
     setMasseurSessions(world, 7)
     const snap = toSnapshot(world)
     expect(snap.masseurHired).toBe(true)
-    expect(snap.masseurUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function.
+    expect('masseurUnlocked' in snap, 'the gate key is off the wire').toBe(false)
+    expect(masseurUnlocked(world)).toBe(true)
     expect(snap.masseurSalaryCents, 'the RUNG`s price, not a constant').toBe(masseurWeeklyCents(world))
     expect(snap.masseurSalaryCents).toBe(7 * ECONOMY.masseur.perSessionCents)
     expect(snap.masseurSessionsPerWeek).toBe(7)
