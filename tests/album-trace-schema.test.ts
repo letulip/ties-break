@@ -85,8 +85,15 @@ function handoverOf(seed: string): { run: PrologueRun; handover: PrologueHandove
 
 // ⚠ RE-AIMED 09.10 BY v93 (the localization rig L3-0, `WorldEvent.c`): the head's step attaches a ref BESIDE each recognised ledger row's text, so «the step wrote nothing
 // else» is read on the rows WITHOUT that one optional key – every other byte of every row, and every other key, is compared exactly as before.
-const bareJson = (key: string, value: unknown): string =>
-  JSON.stringify(key === 'events' && Array.isArray(value) ? value.map(({ c: _c, ...row }: Record<string, unknown>) => row) : value)
+// ⚠ RE-AIMED 19.12 BY v96 (r54 step 3 – the mother's echoes' facts): the v96 step adds three `careerTotals` keys on the way up, so they are
+// peeled here beside v93's `c` – every totals key the v83 payload carried is still compared exactly.
+const bareJson = (key: string, value: unknown): string => {
+  if (key === 'careerTotals' && value && typeof value === 'object') {
+    const { longestLayoff: _l, everMasseur: _m, everPsychologist: _p, ...rest } = value as Record<string, unknown>
+    return JSON.stringify(rest)
+  }
+  return JSON.stringify(key === 'events' && Array.isArray(value) ? value.map(({ c: _c, ...row }: Record<string, unknown>) => row) : value)
+}
 
 describe('v84 §A – the migration back-fills the trace, and only ever with the truth', () => {
   it('a v83 payload arrives at the head carrying `prologueTrace: null`, and nothing else of it moves', () => {

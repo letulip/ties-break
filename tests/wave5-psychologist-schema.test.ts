@@ -444,7 +444,8 @@ describe('wave 5 T1 B – what the step adds, and everything it leaves alone', (
         !== bare(k, (migrateSave(v76()) as unknown as Record<string, unknown>)[k]),
     )
     expect(movedAboveV76.sort(), 'and the only pre-existing key any rung above v76 moves is the asset list')
-      .toEqual(['assets', 'schemaVersion'])
+      // ⚠ RE-AIMED 19.12 BY v96 (r54 step 3 – the mother's echoes' facts): v96 adds three `careerTotals` keys, so the totals move too.
+      .toEqual(['assets', 'careerTotals', 'schemaVersion'])
     for (const key of Object.keys(before)) {
       if (key === 'schemaVersion' || movedAboveV76.includes(key)) continue
       expect(bare(key, after[key]), `${key} survives the step untouched`).toBe(bare(key, before[key]))

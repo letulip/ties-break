@@ -297,7 +297,7 @@ describe('S2 · schema v90 – the migration writes nothing (spec §2i)', () => 
     // v90.json's two episodes were never named (`partnerName: null`, `latchedWeek: null`), so it is `null` on both – the expectation names it beside the moved head number.
     const v90 = read(90) as unknown as { loveEpisodes: Record<string, unknown>[] }
     expect(v90.loveEpisodes.every((e) => e.partnerName === null && e.latchedWeek === null), 'the fixture\'s episodes were never named').toBe(true)
-    expect({ ...migrated89, events: migrated89.events.map(({ c: _c, ...row }) => row) }, 'the recipe every fixture since v25 uses').toEqual({ ...(read(90) as object), schemaVersion: SAVE_SCHEMA_VERSION, startYear: 2031, loveEpisodes: v90.loveEpisodes.map((e) => ({ ...e, nameKnownWeek: null })) })
+    expect({ ...migrated89, events: migrated89.events.map(({ c: _c, ...row }) => row) }, 'the recipe every fixture since v25 uses').toEqual({ ...(read(90) as object), schemaVersion: SAVE_SCHEMA_VERSION, careerTotals: expect.objectContaining((read(90) as { careerTotals: object }).careerTotals) /* ⚠ RE-AIMED 19.12 BY v96 (r54 step 3 – the mother's echoes' facts): the v96 step adds three totals keys */, startYear: 2031, loveEpisodes: v90.loveEpisodes.map((e) => ({ ...e, nameKnownWeek: null })) })
   })
 
   it('a v89 save loads with BOTH fields absent and nothing invented on any row', () => {

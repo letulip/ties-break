@@ -484,8 +484,12 @@ describe('buying and selling', () => {
 describe('§2e-2 – careerTotals grows by nothing, and nothing else moves', () => {
   it('⭐ has exactly the four fields it had at v39/v40', () => {
     const world = createWorld('shop-totals-shape')
+    // ⚠ RE-AIMED 19.12 BY v96 (r54 step 3 – the mother's echoes' facts): three keys join the totals (`longestLayoff`, `everMasseur`, `everPsychologist`), each written at its own choke point.
     expect(Object.keys(world.careerTotals).sort()).toEqual([
       'earnedCents',
+      'everMasseur',
+      'everPsychologist',
+      'longestLayoff',
       'prizeCents',
       'spentCents',
       'weeksLostToInjury',
