@@ -2044,5 +2044,5 @@ Vocabulary is the tab's own: `серия W`, `массажист`, `психол
 
 | id | English | Russian |
 | --- | --- | --- |
-| RU21-MON-127 | `I kept you on your feet through your seasons – your daughter will be in the same hands.` | `Я держал вас на ногах все ваши сезоны – ваша дочь будет в тех же руках.` |
+| RU21-MON-127 | `I kept you on your feet through your seasons – your daughter will be in the same hands.` | `Все ваши сезоны вы были на ногах в этих руках – ваша дочь будет в тех же.` |
 | RU21-MON-128 | `We talked through your hardest matches – I would be glad to do the same for your daughter.` | `Мы вместе разбирали ваши самые трудные матчи – с радостью сделаю то же для вашей дочери.` |
