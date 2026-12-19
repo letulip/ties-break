@@ -343,6 +343,12 @@ test.describe('round 52 №2 – every button speaks the app’s font', () => {
 // (EN 320), +90 (RU 320), +41 (EN 375), +40 (RU 375) – and restored they are green. In CI's image the same relation on the tree without the
 // block reads rows over 30 px: 16 of 16 (EN 320), 16 (RU 320), 1 (EN 375) and 0 (RU 375, the one case that only a Mac reddens). The net holds the
 // 30 px half of the target and does not assert lines; the +1 line half was measured with the same arms (the worst row is +1 line at both sizes).
+// ⚠ 19.12 r54 N12: the regenerated `pro` fixture (e2e-pro-49, schema v96, other coaches) exposed one row in CI's Linux image: «Viktor Sartori» –
+// his name sets ~2 px wider than the 95 px text column in Manrope on Linux's whole-pixel glyph advances, so `.cm-name` wrapped (16 → 38 px) and
+// the row drew +34 px against a browser-face baseline of 246 (the Mac's worst was +14). Fix: `letter-spacing: -0.02em` on `.cm-row .cm-name`
+// inside the same ≤500 px block in style.css; no word, size or budget moved. Worst row over the browser face now (Mac | Linux image):
+// 320 EN +14 | +15, 320 RU +15 | +12, 375 EN +0 | +7, 375 RU +0 | +12. Block switched off on the Mac: 320 EN +80, 320 RU +90, 375 RU +40 are red;
+// 375 EN reads +26 with this fixture, inside the budget, so that arm no longer reddens on the mutation (the fixture's rows changed, not the net).
 const ROW_BUDGET_PX = 30
 const PARAGRAPHS = ['.cm-blurb', '.cm-profile', '.cm-plaque', '.cm-decline', '.cm-load', '.cm-travel-edge'].map((c) => `.cm-row .cm-body ${c}`).join(', ')
 const BEFORE_ARM = [

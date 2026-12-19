@@ -6272,6 +6272,13 @@ tr.kid-row td {
   .cm-row .cm-body .cm-uplift {
     line-height: 1.25;
   }
+  /* 19.12 r54 N12: the name, 14.5px bold, in the same column. The regenerated e2e fixture (e2e-pro-49) brought «Viktor Sartori», whose
+     name sets 2 px wider than the 95 px column in Manrope on Linux's whole-pixel glyph advances, so it wrapped onto a second line (the
+     name 16 → 38 px) and the row drew +34 px against the browser face's +14 on the rows around it. -0.02em takes the name back onto
+     one line at 320 (EN +34 → +15, nothing else moves by more than the line it already had); the SIZE stays 14.5px and no word changes. */
+  .cm-row .cm-name {
+    letter-spacing: -0.02em;
+  }
 }
 
 /* ⭐⭐⭐ ROUND 36 PHASE 2 – THE MARKET, TWO TO A ROW ON A TABLET. The owner, on screen AJ:
