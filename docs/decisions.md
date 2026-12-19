@@ -21,7 +21,7 @@ Owner decisions, newest last. Working agreements – revisit explicitly, don't s
 
 ## Where the current answer lives
 
-**Generated** by `npm run decisions` from the headings below – 182 dated entries, newest 2026-12-19. Do not hand-edit this block; `npm run decisions:check` fails when it is stale.
+**Generated** by `npm run decisions` from the headings below – 183 dated entries, newest 2026-12-19. Do not hand-edit this block; `npm run decisions:check` fails when it is stale.
 
 This is a ROUTE, not a ruling. "Current" means the newest entry in that area – open it and read the
 entry itself, which is the record. An entry can revise part of an earlier one without replacing it,
@@ -40,7 +40,7 @@ the owner made. Nothing below the block has been edited: the archive is append-o
 | kid-life-and-school | 1 | [School ends, and "training doubles" did not survive the check](#2026-08-05--school-ends-and-training-doubles-did-not-survive-the-check-featschool-ends-at-18) | 2026-08-05 |
 | life-and-morale | 13 | [THE FORM WAVE IS RULED IN ONE PASS (O1–O8), AND THE PSYCHOLOGIST TURNS OUT TO WORK BY CALL](#16092026--the-form-wave-is-ruled-in-one-pass-o1o8-and-the-psychologist-turns-out-to-work-by-call) | 2026-09-16 |
 | narrative-and-endings | 2 | [The rose stops reading as a verdict](#2026-08-11--the-rose-stops-reading-as-a-verdict-waveflags-grant) | 2026-08-11 |
-| process-and-git | 36 | [ROUND 54: HIS ANSWERS ON THE THREE SPECS (verbatim in the round ledger)](#19122026--round-54-his-answers-on-the-three-specs-verbatim-in-the-round-ledger) | 2026-12-19 |
+| process-and-git | 37 | [ROUND 54: «СТРОИМ» ON STEPS 2–8](#19122026--round-54-строим-on-steps-28) | 2026-12-19 |
 | product-and-scope | 8 | [LOCALIZATION: THE NINE QUESTIONS RULED, PLUS THREE ORDERS – THE STACK LANDS WITH THE INTAKE](#07102026--localization-the-nine-questions-ruled-plus-three-orders--the-stack-lands-with-the-intake) | 2026-10-07 |
 | ranking-and-ladder | 10 | [ROUND 46 OPENS: THE LADDER TARGETS, HOUSE INFLATION, NO IN-BROWSER LLM, THE EVENT PICTURES, AND THE SUCCESSION SEED](#05102026--round-46-opens-the-ladder-targets-house-inflation-no-in-browser-llm-the-event-pictures-and-the-succession-seed) | 2026-10-05 |
 | saves-and-schema | 4 | [NO PLAYERS, SO THE SAVE DOORS ANSWER TO ONE RULE: THE PLAYER NEVER GETS STUCK](#26092026--no-players-so-the-save-doors-answer-to-one-rule-the-player-never-gets-stuck) | 2026-09-26 |
@@ -6348,3 +6348,12 @@ type and on any file over 5 MB; `.gitignore` denies the same types by default.
 6. **Measure first where he said so** – the brand's return after a refusal, the specialists'
    early effect.
 
+
+## 19.12.2026 – ROUND 54: «СТРОИМ» ON STEPS 2–8
+
+«На шаги 2–8 строим точно. Целиком. Можно запускать… "Поднимает самообладание" – да, хорошая
+строка вообще. Про 9 и 9б – ну, можем оставить.» After the three measurements of step 1 (the round
+ledger): the specialists' gates go, the psychologist's card says what the measurement supports –
+he raises her composure, about one point of wins, no promise about tight matches – and her word on
+advertising with the house's disposition waits for a second wave, so the family academy ships
+without the daughter's refusal for now.
