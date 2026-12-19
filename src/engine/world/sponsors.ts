@@ -30,6 +30,7 @@ import type { SeasonEvent, TierId } from '../season/types'
 import { LADDER_LABEL, type AdCategory, type AdOfferTerms, type AdPortfolioRow, type CoachTier, type KitEndReason, type KitOfferTerms, type Offer, type SaleOfferTerms, type WorldEventCategory } from '../../shared/protocol'
 import { accrueKidShare, addEvent } from './ledger'
 import { kidPoints, tableSize } from './ladder'
+import { returnAfterFor } from './houseWritesAgain'
 // ⚠ ROUND 29 #5 – the leaf, never `./shop`: `shop.ts` imports `./endings`, `endings` imports
 // `./entries` and `entries` imports `./medical`, which is a real cycle. `world/assets.ts` imports
 // the catalogue and a type and nothing else.
@@ -1019,6 +1020,11 @@ export function reviewAdOffer(world: WorldState): void {
     // clock). `shootCount` is on the paper from the first read (step 2, §4a): the letter states
     // its own price in time, and a catalogue retune between arrival and signature cannot change
     // what this letter promised. The WEEKS themselves are the signature's to name – `acceptOffer`.
+    // ⭐ ROUND 54 STEP 7 – A HOUSE THAT WAS REFUSED WRITES AGAIN AND SAYS SO. A pure read of the paper trail and her
+    // results, after every figure is fixed: it adds a marker and nothing else, so the cheque, term and shoot weeks are
+    // those of any letter this week, and no draw is taken here (the arrival dice above are untouched).
+    const returnAfter = returnAfterFor(world, terms.brand)
+    if (returnAfter) terms = { ...terms, returnAfter }
     raiseAdOffer(world.offers, world.week, terms, deadline)
   }
 }

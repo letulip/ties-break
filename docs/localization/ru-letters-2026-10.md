@@ -402,3 +402,12 @@ Source: `src/components/OfferLetter.vue` (`staffAskLead`, `staffAskSettled`), sp
 | --- | --- | --- |
 | RU20-S01 | `We dressed you for a good part of your career – it would be a pleasure to dress your daughter.` | `Мы одевали вас значительную часть вашей карьеры – будем рады одеть вашу дочь.` |
 | RU20-S02 | `We have worked together before – we would be glad to do it again, with your daughter this time.` | `Мы уже работали вместе – будем рады поработать снова, теперь с вашей дочерью.` |
+
+## T. A house writes again (round 54 шаг 7, 19.12 – DRAFT)
+
+Дом, которому отказали, пишет снова после её нового результата и говорит об этом одной фразой. Условия письма те же, что у любого письма дома.
+
+| id | English | Russian |
+| --- | --- | --- |
+| RU20-T01 | `We wrote to you before, and you said no. Since then she has won a title – we would like to ask again.` | `Мы вам уже писали, и вы ответили отказом. С тех пор она выиграла титул – мы хотели бы спросить ещё раз.` |
+| RU20-T02 | `We wrote to you before, and you said no. She has climbed since – we would like to ask again.` | `Мы вам уже писали, и вы ответили отказом. С тех пор она поднялась в рейтинге – мы хотели бы спросить ещё раз.` |

@@ -1257,6 +1257,14 @@ const saleSettled = computed(() => (props.offer.state === 'signed' ? t('Sold at 
       <p v-if="offer.knowsHer" class="offer-body">
         {{ t('We have worked together before – we would be glad to do it again, with your daughter this time.') }}
       </p>
+      <!-- ROUND 54 STEP 7 (DRAFT): a house she refused that writes again after a new result of hers – the engine's `returnAfter`
+           marker on the frozen terms, never a rule re-spelled here. One sentence; it points at HER result and adds nothing to the terms. -->
+      <p v-if="adTerms.returnAfter?.result === 'title'" class="offer-body">
+        {{ t('We wrote to you before, and you said no. Since then she has won a title – we would like to ask again.') }}
+      </p>
+      <p v-else-if="adTerms.returnAfter?.result === 'rank'" class="offer-body">
+        {{ t('We wrote to you before, and you said no. She has climbed since – we would like to ask again.') }}
+      </p>
       <ul class="offer-terms">
         <li>
           {{ adFeeLine }}

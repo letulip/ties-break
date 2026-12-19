@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "count": 6744,
+  "count": 6746,
   "keys": {
     " (+{0} banked – a ranking needs {1} events with points, or {2})": {"home":["src/engine/world/tournamentClose.ts"],"area":["engine"],"ph":[["points"],["RANKABLE_MIN.tournaments"],["RANKABLE_MIN.points"]],"wrapped":true},
     " (does not improve best {0})": {"home":["src/engine/world/tournamentClose.ts"],"area":["engine"],"ph":[["bestN"]],"wrapped":true},
@@ -5593,6 +5593,8 @@
     "We were loud, not surprised.": {"home":["src/engine/world/albumCorpus.ts"],"area":["album"],"wrapped":true,"seat":["album.corpus"]},
     "We would have made more of it.": {"home":["src/engine/world/albumCorpus.ts"],"area":["album"],"wrapped":true,"seat":["album.corpus"]},
     "We would see, I said.": {"home":["src/engine/world/albumCorpus.ts"],"area":["album"],"wrapped":true,"seat":["album.corpus"]},
+    "We wrote to you before, and you said no. She has climbed since – we would like to ask again.": {"home":["src/components/OfferLetter.vue"],"area":["letters"],"wrapped":true},
+    "We wrote to you before, and you said no. Since then she has won a title – we would like to ask again.": {"home":["src/components/OfferLetter.vue"],"area":["letters"],"wrapped":true},
     "Weakest counted: {0} pts – a new result must beat it to raise the total.": {"home":["src/components/screens/StatsScreen.vue"],"area":["screens"],"wrapped":true},
     "Wealthy": {"home":["src/components/OnboardingWizard.vue"],"area":["scripts"],"wrapped":true},
     "Wear something warm. It is colder than it looks.": {"home":["src/composables/fridgeNote.ts"],"area":["scripts"],"wrapped":true,"seat":["fridge.note"]},
