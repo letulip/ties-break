@@ -1774,7 +1774,14 @@ const RECIPES: Recipe[] = [
  *  ~16 minutes**, and a seed here is a whole eight-season walk. `--only` keeps that off every day's
  *  work; a schema bump pays it once. A cheaper `belated` would have to be a LESS TRUE one, and the
  *  corpus's founding rule prices that trade for us. */
-const DEFAULT_BUDGET = 900
+// ⚠ 19.12 r54 N11 – 900 -> 1500, AND NOTHING IN `belated`'S RECIPE MOVED. At v96 the walked careers were
+// re-timed (heat V1's earlier fatigue onset, and specialists hired from day one), so every recipe picks a
+// different seed – and `belated` was accepted at seed 715 of 900 (716 seeds, 1674 s). MEASURED over those
+// 716 careers: 12 held the told-late state (1.7%, the 1.9% of v75) and 11 of the 12 were thrown out by the
+// clauses that ARE the mechanic (answering leaves a tournament 7, a reveal after the news 2, the briefing 1,
+// a knock 1) – so 1 accepted in 716, the same order as 1 in 473 on 22.10. The event is not rarer; the old
+// ceiling just had 20% headroom left. A run that stops near 370 seeds has not reached the state yet.
+const DEFAULT_BUDGET = 1500
 
 interface Generated {
   entry: FixtureEntry
