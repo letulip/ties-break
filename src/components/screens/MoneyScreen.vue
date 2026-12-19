@@ -359,6 +359,15 @@ const trainingBillNote = computed<string | null>(() => {
       ])
 })
 
+// ⭐ r54 step 8 – HER MOTHER'S COURTS (docs/specs/mother-echoes-2026-12.md §4.5, §14). The court figure in
+// the note above is ALREADY the smaller one, because the engine handed it over that way; this line only
+// names why. The share is the engine's (`coachBilling.herCourtsPct`, absent when zero) – nothing here
+// decides who gets it or re-derives it.
+const herCourtsNote = computed<string | null>(() => {
+  const pct = game.snapshot?.coachBilling.herCourtsPct
+  return pct ? t("Her mother's courts – {0}% off the court bill", [String(pct)]) : null
+})
+
 const incomeCents = computed(() => activeFinance.value?.incomeCents ?? 0)
 const spentCents = computed(() => activeFinance.value?.expenseCents ?? 0)
 const netCents = computed(() => activeFinance.value?.netCents ?? 0)
@@ -1334,6 +1343,7 @@ const { saleDialogRow, saleDialogHeading, saleDialogLines, closeSaleDialog, list
                reader who has just noticed that Coaching is not the number on the coach's card finds
                the reason in the next line rather than in a help screen. -->
           <p v-if="trainingBillNote" class="money-panel-note money-bill-note">{{ trainingBillNote }}</p>
+          <p v-if="herCourtsNote" class="money-panel-note money-her-courts-note">{{ herCourtsNote }}</p>
 
           <PrimaryPill class="money-cta" variant="cta" @click="showAllTransactions">
             {{ t('View all transactions') }}

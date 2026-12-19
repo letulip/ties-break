@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "count": 6749,
+  "count": 6750,
   "keys": {
     " (+{0} banked – a ranking needs {1} events with points, or {2})": {"home":["src/engine/world/tournamentClose.ts"],"area":["engine"],"ph":[["points"],["RANKABLE_MIN.tournaments"],["RANKABLE_MIN.points"]],"wrapped":true},
     " (does not improve best {0})": {"home":["src/engine/world/tournamentClose.ts"],"area":["engine"],"ph":[["bestN"]],"wrapped":true},
@@ -2408,6 +2408,7 @@
     "Her message came and did not ask for a reply. \"Good week. I needed that.\"": {"home":["src/engine/world/lifeBeat/smallTalkCopy.ts"],"area":["smalltalk"]},
     "Her mother's best ranking is behind her now. The family name has not stood this high before.": {"home":["src/engine/world/motherEcho.ts"],"area":["engine"],"wrapped":true},
     "Her mother's best ranking is behind {0} now. The family name keeps moving up.": {"home":["src/viz/commentary.ts"],"area":["engine"],"ph":[["who"]],"wrapped":true},
+    "Her mother's courts – {0}% off the court bill": {"home":["src/components/screens/MoneyScreen.vue"],"area":["scripts"],"wrapped":true},
     "Her mother’s album": {"home":["src/components/screens/AlbumScreen.vue"],"area":["album"],"wrapped":true},
     "Her name comes back on the list the day she wants it there. Good luck at school.": {"home":["src/components/OfferLetter.vue"],"area":["letters"],"wrapped":true},
     "Her name looked too big.": {"home":["src/engine/world/albumCorpus.ts"],"area":["album"],"wrapped":true,"seat":["album.corpus"]},

@@ -12,6 +12,7 @@
 // ⚠ RNG: nothing here draws on MAIN. The market is a pure function of (seed, age).
 // ⚠ `coachFactor` AND `StyleFit` JOINED FOR T12's PROFILE (wave 5), and they are a READ of the two
 // shipped factor tables rather than a second home for them – see the profile block below.
+import { herCourtsDiscount } from './herCourts'
 import { bestFitCoachAt, buildCoachRoster, coachBillRangeCents, coachById, coachEdgeCorridorPp, coachEdgePlacement, coachFactor, coachFitFor, coachIncludesPhysio, coachRetainerBand, coachSeasonUplift, coachTierById, coachWeeklyCents, COACH_TIER_LABEL, eliteGateShortfall, practiceCoachRateCents, facilityRateCents, tierOf, weeklyBillSplit } from '../coach'
 import type { Coach, StyleFit } from '../coach'
 // ⭐⭐ v82 – THE TWO PURE HALVES OF THE AGREED FEE (round 42 #51). `coachLabourCents` is
@@ -879,7 +880,24 @@ export function coachBilling(world: WorldState): Snapshot['coachBilling'] {
   // is the fee of a man already on the payroll.
   const rate = coach ? coachRateCents(world, coach) : facilityRateCents(age, tierOf(coach))
   // ⚠ THE RUNG, round 41 P1: the quote has to know whether the corridor still prices this week.
-  const weeklyCents = coachWeeklyCents(rate, world.plan, world.profile.background, tierOf(coach))
+  // ⭐ r54 step 8 – HER MOTHER'S COURTS: the quote's split takes the same share the till does, and the
+  // week's figure drops by exactly what the court lost, so `split.totalCents === weeklyCents` survives.
+  // At 0 the saving is 0 and every figure below is the shipped one to the cent.
+  const courtShareOff = herCourtsDiscount(world)
+  const split = weeklyBillSplit({
+    rateCents: rate,
+    ageYears: age,
+    tier: tierOf(coach),
+    plan: world.plan,
+    background: world.profile.background,
+    courtShareOff,
+  })
+  const courtSaved =
+    courtShareOff > 0
+      ? weeklyBillSplit({ rateCents: rate, ageYears: age, tier: tierOf(coach), plan: world.plan, background: world.profile.background }).facilityCents -
+        split.facilityCents
+      : 0
+  const weeklyCents = coachWeeklyCents(rate, world.plan, world.profile.background, tierOf(coach)) - courtSaved
   const seasonStart = seasonStartWeek(world.week)
   const enteredIn = (from: number) => {
     const to = from + WEEKS_PER_YEAR
@@ -960,15 +978,17 @@ export function coachBilling(world: WorldState): Snapshot['coachBilling'] {
     // rather than re-derived: one bill, quoted once, read by both figures in the block.
     household: householdWeekly(world, weeklyCents),
     // U-03: the same `rate`, `age` and `tier` the line above billed at - no second read of the coach.
-    weekRangeCents: coachBillRangeCents(rate, world.plan, world.profile.background, tierOf(coach)),
-    split: weeklyBillSplit({
-      rateCents: rate,
-      ageYears: age,
-      tier: tierOf(coach),
-      plan: world.plan,
-      background: world.profile.background,
-    }),
+    weekRangeCents: rangeLessSaving(coachBillRangeCents(rate, world.plan, world.profile.background, tierOf(coach)), courtSaved),
+    split,
+    // ⭐ r54 step 8 – the share in whole percent for the court row's note; ABSENT when zero, so every
+    // career without her mother's courts carries a byte-identical wire.
+    ...(courtShareOff > 0 ? { herCourtsPct: Math.round(courtShareOff * 100) } : {}),
   }
+}
+
+/** r54 step 8 – the week's envelope less what her mother's courts take off the quote; the identity at 0. */
+function rangeLessSaving([lo, hi]: [number, number], saved: number): [number, number] {
+  return saved > 0 ? [Math.max(0, lo - saved), Math.max(0, hi - saved)] : [lo, hi]
 }
 
 /** ⭐ 15.08 – IS ANY SUPPORT TAKING ANYTHING OFF HER TRAVEL RIGHT NOW?

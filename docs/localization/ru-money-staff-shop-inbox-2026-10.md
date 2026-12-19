@@ -2046,3 +2046,11 @@ Vocabulary is the tab's own: `серия W`, `массажист`, `психол
 | --- | --- | --- |
 | RU21-MON-127 | `I kept you on your feet through your seasons – your daughter will be in the same hands.` | `Все ваши сезоны вы были на ногах в этих руках – ваша дочь будет в тех же.` |
 | RU21-MON-128 | `We talked through your hardest matches – I would be glad to do the same for your daughter.` | `Мы вместе разбирали ваши самые трудные матчи – с радостью сделаю то же для вашей дочери.` |
+
+## ⚙ 19.12 agent-authored DRAFT, r54 шаг 8 – her mother's courts, the note under the training bill
+
+⚙ 19.12 agent-authored, DRAFT – the owner has not read it yet. One ledger note on the Money screen, under the training-bill note, shown only while the daughter of a mother who owned academy courts is still a junior (docs/specs/mother-echoes-2026-12.md §4.5, §14). Addressed to nobody in particular: it is a ledger note, not a letter. `{0}` is the engine's whole-percent share.
+
+| id | English | Russian |
+| --- | --- | --- |
+| RU21-MON-129 | `Her mother's courts – {0}% off the court bill` | `Корты её матери – счёт за корты на {0} % меньше` |

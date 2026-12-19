@@ -57,6 +57,7 @@ import {
 // ⚠ NO CYCLE: `coachMarket.ts` does not import this module (`coachWorksThisWeek` lives HERE, with
 // the bill that is its first reader – see this file's own note at the top), so the edge is one-way.
 import { coachRateCents, resolveCoachBandDeparture, settleCoachDeal } from './coachMarket'
+import { herCourtsDiscount } from './herCourts'
 import { activeKitDeal, lifetimeKitHouse } from '../offers'
 import { GEAR_CATEGORY_LINE } from '../equipment'
 import { schoolIsOver } from '../kidLife'
@@ -531,6 +532,9 @@ function resolveBaseCosts(world: WorldState, rng: Rng): void {
     background: world.profile.background,
     corridor,
     jitter,
+    // ⭐ r54 step 8 – her mother's courts: the ONE place the court bill is computed takes the share, so
+    // the 'facility' row, the wallet and every screen agree by construction (world/herCourts.ts).
+    courtShareOff: herCourtsDiscount(world),
   })
   const expense = works ? split.totalCents : 0
   world.fundsCents -= expense

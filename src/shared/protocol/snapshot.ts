@@ -601,6 +601,9 @@ export interface Snapshot {
      *  `split.totalCents === weeklyCents` by construction. */
     weekRangeCents: [number, number]
     split: { totalCents: number; coachCents: number; facilityCents: number }
+    /** ⭐ r54 step 8 – her mother's courts: the whole-percent share off the court half while she is a junior
+     *  (`herCourtsDiscount`). ABSENT when zero, so a career without it has a byte-identical wire. */
+    herCourtsPct?: number
     /** weeks of the season she is entered for – the season she is in, or the one just finished */
     eventWeeks: number
     /** weeks of the coming year the retainer is actually charged for */
