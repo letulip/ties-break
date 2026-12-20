@@ -68,7 +68,7 @@ const retireSnap = (over: Record<string, unknown>): Snapshot =>
   ({
     ageYears: 41, week: 1453, kidRank: 88, fundsCents: 1234_00, oneMoreYearCount: 0, physicalShare: 0.6,
     careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 },
-    careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }),
+    careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
     seed: 'l42-retire', coachMarket: [{ id: 'c1', name: 'Marco Ricci', current: true }], retirementOffer: WINTER, ...over,
   }) as unknown as Snapshot
 

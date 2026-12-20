@@ -204,10 +204,10 @@
     0.10872006509453058,
     0.37577401218004525
    ],
-   "world": "5d541e1b6f4d",
-   "snapshot": "ac9e0e8824dd",
+   "world": "2afc41299694",
+   "snapshot": "11e452474da4",
    "worldFields": {
-    "schemaVersion": "8e63fd3e7779",
+    "schemaVersion": "6fb84aed32fa",
     "careerId": "dd8f797b8a8c",
     "seed": "9b68e6cd6e13",
     "week": "e26973e6ee8a",
@@ -263,7 +263,7 @@
     "kit": "a571e362cf06",
     "ending": "4f3b5d28f826",
     "debtSinceWeek": "2be88ca4242c",
-    "careerTotals": "06e42c7c42d8",
+    "careerTotals": "46173de1b339",
     "fork": "cc3954f269de",
     "retirementOffer": "2be88ca4242c",
     "oneMoreYearCount": "b6589fc6ab0d",
@@ -312,7 +312,7 @@
     "walkoverWeek": "065f8e41a20c"
    },
    "snapshotFields": {
-    "schemaVersion": "8e63fd3e7779",
+    "schemaVersion": "6fb84aed32fa",
     "careerId": "dd8f797b8a8c",
     "seed": "9b68e6cd6e13",
     "week": "e26973e6ee8a",
@@ -331,7 +331,6 @@
     "injuryReport": "2be88ca4242c",
     "physioActive": "5ffe533b830f",
     "masseurHired": "7cb6efb98ba5",
-    "masseurUnlocked": "7cb6efb98ba5",
     "masseurSalaryCents": "a5f4fde1e3af",
     "masseurPerSessionCents": "63c34a2a7797",
     "masseurNote": "dd29ecf524b0",
@@ -340,7 +339,6 @@
     "masseurTravelFareCents": "b6589fc6ab0d",
     "masseurTravelTrips": "b6589fc6ab0d",
     "sparringHired": "7cb6efb98ba5",
-    "sparringUnlocked": "7cb6efb98ba5",
     "sparringStoodDown": "7cb6efb98ba5",
     "sparringSalaryCents": "e5530378a91b",
     "sparringRungSalaryCents": "0c7968b451d7",
@@ -351,7 +349,6 @@
     "sparringTravelTrips": "b6589fc6ab0d",
     "weightEnabled": "7cb6efb98ba5",
     "psychologistHired": "7cb6efb98ba5",
-    "psychologistUnlocked": "7cb6efb98ba5",
     "psychologistSalaryCents": "352bc7d47dec",
     "psychologistRungSalaryCents": "cba1b9cff4a7",
     "psychologistRung": "356a192b7913",
@@ -422,7 +419,7 @@
     "lastSeasonSummary": "5216cfa50ebc",
     "seasonWrapPrompt": "2be88ca4242c",
     "seasonHistory": "006e199f24dd",
-    "ending": "6c23764fed2b",
+    "ending": "0649150472f1",
     "debt": "2be88ca4242c",
     "fork": "08120bfbcaca",
     "retirementOffer": "2be88ca4242c",
@@ -430,7 +427,7 @@
     "lastWinterIn": "2be88ca4242c",
     "oneMoreYearCount": "b6589fc6ab0d",
     "college": "2be88ca4242c",
-    "careerTotals": "06e42c7c42d8",
+    "careerTotals": "46173de1b339",
     "careerMoney": "964d581b4770"
    }
   },
@@ -449,10 +446,10 @@
     0.30679384991526604,
     0.533905585296452
    ],
-   "world": "038c45babcf7",
-   "snapshot": "0500e8747e60",
+   "world": "dd6dc73b53c1",
+   "snapshot": "5c11116e98b1",
    "worldFields": {
-    "schemaVersion": "8e63fd3e7779",
+    "schemaVersion": "6fb84aed32fa",
     "careerId": "ee58d00eaa2f",
     "seed": "48ea91fa1ba6",
     "week": "e26973e6ee8a",
@@ -508,7 +505,7 @@
     "kit": "a571e362cf06",
     "ending": "7858ff020839",
     "debtSinceWeek": "2d0c8af807ef",
-    "careerTotals": "005547b98805",
+    "careerTotals": "75241706010c",
     "fork": "2be88ca4242c",
     "retirementOffer": "2be88ca4242c",
     "oneMoreYearCount": "b6589fc6ab0d",
@@ -555,7 +552,7 @@
     "fieldSeasonTitles": "ae9ac88b07a3"
    },
    "snapshotFields": {
-    "schemaVersion": "8e63fd3e7779",
+    "schemaVersion": "6fb84aed32fa",
     "careerId": "ee58d00eaa2f",
     "seed": "48ea91fa1ba6",
     "week": "e26973e6ee8a",
@@ -574,7 +571,6 @@
     "injuryReport": "2be88ca4242c",
     "physioActive": "5ffe533b830f",
     "masseurHired": "7cb6efb98ba5",
-    "masseurUnlocked": "7cb6efb98ba5",
     "masseurSalaryCents": "a5f4fde1e3af",
     "masseurPerSessionCents": "63c34a2a7797",
     "masseurNote": "dd29ecf524b0",
@@ -583,7 +579,6 @@
     "masseurTravelFareCents": "b6589fc6ab0d",
     "masseurTravelTrips": "b6589fc6ab0d",
     "sparringHired": "7cb6efb98ba5",
-    "sparringUnlocked": "7cb6efb98ba5",
     "sparringStoodDown": "7cb6efb98ba5",
     "sparringSalaryCents": "e5530378a91b",
     "sparringRungSalaryCents": "026755e9bca3",
@@ -594,7 +589,6 @@
     "sparringTravelTrips": "b6589fc6ab0d",
     "weightEnabled": "7cb6efb98ba5",
     "psychologistHired": "7cb6efb98ba5",
-    "psychologistUnlocked": "7cb6efb98ba5",
     "psychologistSalaryCents": "352bc7d47dec",
     "psychologistRungSalaryCents": "cba1b9cff4a7",
     "psychologistRung": "356a192b7913",
@@ -665,7 +659,7 @@
     "lastSeasonSummary": "c777fb56b322",
     "seasonWrapPrompt": "2be88ca4242c",
     "seasonHistory": "6ad31c4cb7ab",
-    "ending": "98c3c8904de4",
+    "ending": "c4603696834e",
     "debt": "d5da49a45d6d",
     "fork": "2be88ca4242c",
     "retirementOffer": "2be88ca4242c",
@@ -673,7 +667,7 @@
     "lastWinterIn": "2be88ca4242c",
     "oneMoreYearCount": "b6589fc6ab0d",
     "college": "2be88ca4242c",
-    "careerTotals": "005547b98805",
+    "careerTotals": "75241706010c",
     "careerMoney": "c2df3f02a05f"
    }
   },
@@ -692,10 +686,10 @@
     0.42566752806305885,
     0.06560832215473056
    ],
-   "world": "a8d5b41b1fd0",
-   "snapshot": "caafbc41991c",
+   "world": "df8344eaf3d8",
+   "snapshot": "f3e247cf61f6",
    "worldFields": {
-    "schemaVersion": "8e63fd3e7779",
+    "schemaVersion": "6fb84aed32fa",
     "careerId": "889bef910f8d",
     "seed": "ecdb77036b6c",
     "week": "e26973e6ee8a",
@@ -751,7 +745,7 @@
     "kit": "a571e362cf06",
     "ending": "2be88ca4242c",
     "debtSinceWeek": "2be88ca4242c",
-    "careerTotals": "01f39a38b22c",
+    "careerTotals": "32fe5ac8c68a",
     "fork": "7baec6ae917a",
     "retirementOffer": "2be88ca4242c",
     "oneMoreYearCount": "b6589fc6ab0d",
@@ -801,7 +795,7 @@
     "spotlightKeepSeason": "ac3478d69a3c"
    },
    "snapshotFields": {
-    "schemaVersion": "8e63fd3e7779",
+    "schemaVersion": "6fb84aed32fa",
     "careerId": "889bef910f8d",
     "seed": "ecdb77036b6c",
     "week": "e26973e6ee8a",
@@ -820,7 +814,6 @@
     "injuryReport": "2be88ca4242c",
     "physioActive": "7cb6efb98ba5",
     "masseurHired": "7cb6efb98ba5",
-    "masseurUnlocked": "5ffe533b830f",
     "masseurSalaryCents": "a5f4fde1e3af",
     "masseurPerSessionCents": "63c34a2a7797",
     "masseurNote": "dd29ecf524b0",
@@ -829,7 +822,6 @@
     "masseurTravelFareCents": "c005d80e27d2",
     "masseurTravelTrips": "da4b9237bacc",
     "sparringHired": "7cb6efb98ba5",
-    "sparringUnlocked": "5ffe533b830f",
     "sparringStoodDown": "7cb6efb98ba5",
     "sparringSalaryCents": "e5530378a91b",
     "sparringRungSalaryCents": "0c7968b451d7",
@@ -840,7 +832,6 @@
     "sparringTravelTrips": "da4b9237bacc",
     "weightEnabled": "7cb6efb98ba5",
     "psychologistHired": "7cb6efb98ba5",
-    "psychologistUnlocked": "5ffe533b830f",
     "psychologistSalaryCents": "352bc7d47dec",
     "psychologistRungSalaryCents": "cba1b9cff4a7",
     "psychologistRung": "356a192b7913",
@@ -918,7 +909,7 @@
     "lastWinterIn": "2be88ca4242c",
     "oneMoreYearCount": "b6589fc6ab0d",
     "college": "2be88ca4242c",
-    "careerTotals": "01f39a38b22c",
+    "careerTotals": "32fe5ac8c68a",
     "careerMoney": "5ad4ebecf78c"
    }
   },
@@ -937,10 +928,10 @@
     0.10872006509453058,
     0.37577401218004525
    ],
-   "world": "d7bf92c57cb2",
-   "snapshot": "1d8641161ccf",
+   "world": "a93bdca4bedb",
+   "snapshot": "45e916fc5c6e",
    "worldFields": {
-    "schemaVersion": "8e63fd3e7779",
+    "schemaVersion": "6fb84aed32fa",
     "careerId": "dd8f797b8a8c",
     "seed": "9b68e6cd6e13",
     "week": "e26973e6ee8a",
@@ -996,7 +987,7 @@
     "kit": "a571e362cf06",
     "ending": "2be88ca4242c",
     "debtSinceWeek": "2be88ca4242c",
-    "careerTotals": "e6773233ed7b",
+    "careerTotals": "b19772250794",
     "fork": "7fa03bff34ce",
     "retirementOffer": "2be88ca4242c",
     "oneMoreYearCount": "b6589fc6ab0d",
@@ -1046,7 +1037,7 @@
     "spotlightKeepSeason": "ac3478d69a3c"
    },
    "snapshotFields": {
-    "schemaVersion": "8e63fd3e7779",
+    "schemaVersion": "6fb84aed32fa",
     "careerId": "dd8f797b8a8c",
     "seed": "9b68e6cd6e13",
     "week": "e26973e6ee8a",
@@ -1065,7 +1056,6 @@
     "injuryReport": "2be88ca4242c",
     "physioActive": "5ffe533b830f",
     "masseurHired": "7cb6efb98ba5",
-    "masseurUnlocked": "5ffe533b830f",
     "masseurSalaryCents": "a5f4fde1e3af",
     "masseurPerSessionCents": "63c34a2a7797",
     "masseurNote": "dd29ecf524b0",
@@ -1074,7 +1064,6 @@
     "masseurTravelFareCents": "efc9cc74fe39",
     "masseurTravelTrips": "da4b9237bacc",
     "sparringHired": "7cb6efb98ba5",
-    "sparringUnlocked": "5ffe533b830f",
     "sparringStoodDown": "7cb6efb98ba5",
     "sparringSalaryCents": "e5530378a91b",
     "sparringRungSalaryCents": "0c7968b451d7",
@@ -1085,7 +1074,6 @@
     "sparringTravelTrips": "da4b9237bacc",
     "weightEnabled": "7cb6efb98ba5",
     "psychologistHired": "7cb6efb98ba5",
-    "psychologistUnlocked": "5ffe533b830f",
     "psychologistSalaryCents": "352bc7d47dec",
     "psychologistRungSalaryCents": "cba1b9cff4a7",
     "psychologistRung": "356a192b7913",
@@ -1164,7 +1152,7 @@
     "lastWinterIn": "2be88ca4242c",
     "oneMoreYearCount": "b6589fc6ab0d",
     "college": "2be88ca4242c",
-    "careerTotals": "e6773233ed7b",
+    "careerTotals": "b19772250794",
     "careerMoney": "604fc2ed32e3"
    }
   },
@@ -1183,10 +1171,10 @@
     0.10872006509453058,
     0.37577401218004525
    ],
-   "world": "f9e19a33bd74",
-   "snapshot": "fa3bf6c6147f",
+   "world": "0e427fbe2b6e",
+   "snapshot": "ca6b18fd896e",
    "worldFields": {
-    "schemaVersion": "8e63fd3e7779",
+    "schemaVersion": "6fb84aed32fa",
     "careerId": "dd8f797b8a8c",
     "seed": "9b68e6cd6e13",
     "week": "e26973e6ee8a",
@@ -1242,7 +1230,7 @@
     "kit": "a571e362cf06",
     "ending": "2be88ca4242c",
     "debtSinceWeek": "2be88ca4242c",
-    "careerTotals": "03c0825c2c73",
+    "careerTotals": "e7411bfa0cf2",
     "fork": "53f9e66c9e1a",
     "retirementOffer": "2be88ca4242c",
     "oneMoreYearCount": "b6589fc6ab0d",
@@ -1292,7 +1280,7 @@
     "walkoverWeek": "42d2a6ad49f9"
    },
    "snapshotFields": {
-    "schemaVersion": "8e63fd3e7779",
+    "schemaVersion": "6fb84aed32fa",
     "careerId": "dd8f797b8a8c",
     "seed": "9b68e6cd6e13",
     "week": "e26973e6ee8a",
@@ -1311,7 +1299,6 @@
     "injuryReport": "2be88ca4242c",
     "physioActive": "5ffe533b830f",
     "masseurHired": "7cb6efb98ba5",
-    "masseurUnlocked": "5ffe533b830f",
     "masseurSalaryCents": "a5f4fde1e3af",
     "masseurPerSessionCents": "63c34a2a7797",
     "masseurNote": "dd29ecf524b0",
@@ -1320,7 +1307,6 @@
     "masseurTravelFareCents": "efc9cc74fe39",
     "masseurTravelTrips": "da4b9237bacc",
     "sparringHired": "7cb6efb98ba5",
-    "sparringUnlocked": "5ffe533b830f",
     "sparringStoodDown": "7cb6efb98ba5",
     "sparringSalaryCents": "e5530378a91b",
     "sparringRungSalaryCents": "0c7968b451d7",
@@ -1331,7 +1317,6 @@
     "sparringTravelTrips": "da4b9237bacc",
     "weightEnabled": "7cb6efb98ba5",
     "psychologistHired": "7cb6efb98ba5",
-    "psychologistUnlocked": "5ffe533b830f",
     "psychologistSalaryCents": "352bc7d47dec",
     "psychologistRungSalaryCents": "cba1b9cff4a7",
     "psychologistRung": "356a192b7913",
@@ -1410,7 +1395,7 @@
     "lastWinterIn": "2be88ca4242c",
     "oneMoreYearCount": "b6589fc6ab0d",
     "college": "2be88ca4242c",
-    "careerTotals": "03c0825c2c73",
+    "careerTotals": "e7411bfa0cf2",
     "careerMoney": "3c51c9dd5040"
    }
   }
@@ -1430,10 +1415,10 @@
     0.6604983219876885
    ],
    "weeks": 364,
-   "world": "5f0dc28a91f5",
-   "snapshot": "cbcdecfff48d",
+   "world": "3122ff488980",
+   "snapshot": "4dcd1f7555d2",
    "worldFields": {
-    "schemaVersion": "8e63fd3e7779",
+    "schemaVersion": "6fb84aed32fa",
     "careerId": "1fde16c8132c",
     "seed": "b48967110b4e",
     "week": "56e43ae4ca93",
@@ -1489,7 +1474,7 @@
     "kit": "a571e362cf06",
     "ending": "2be88ca4242c",
     "debtSinceWeek": "2be88ca4242c",
-    "careerTotals": "092ed18bc097",
+    "careerTotals": "9b1a91b07528",
     "fork": "93a9ac5542cc",
     "retirementOffer": "2be88ca4242c",
     "oneMoreYearCount": "b6589fc6ab0d",
@@ -1536,7 +1521,7 @@
     "ageCurve": "706ff1317ac8"
    },
    "snapshotFields": {
-    "schemaVersion": "8e63fd3e7779",
+    "schemaVersion": "6fb84aed32fa",
     "careerId": "1fde16c8132c",
     "seed": "b48967110b4e",
     "week": "56e43ae4ca93",
@@ -1555,7 +1540,6 @@
     "injuryReport": "2be88ca4242c",
     "physioActive": "5ffe533b830f",
     "masseurHired": "7cb6efb98ba5",
-    "masseurUnlocked": "7cb6efb98ba5",
     "masseurSalaryCents": "a5f4fde1e3af",
     "masseurPerSessionCents": "63c34a2a7797",
     "masseurNote": "dd29ecf524b0",
@@ -1564,7 +1548,6 @@
     "masseurTravelFareCents": "b6589fc6ab0d",
     "masseurTravelTrips": "b6589fc6ab0d",
     "sparringHired": "7cb6efb98ba5",
-    "sparringUnlocked": "7cb6efb98ba5",
     "sparringStoodDown": "7cb6efb98ba5",
     "sparringSalaryCents": "e5530378a91b",
     "sparringRungSalaryCents": "0c7968b451d7",
@@ -1575,7 +1558,6 @@
     "sparringTravelTrips": "b6589fc6ab0d",
     "weightEnabled": "7cb6efb98ba5",
     "psychologistHired": "7cb6efb98ba5",
-    "psychologistUnlocked": "7cb6efb98ba5",
     "psychologistSalaryCents": "352bc7d47dec",
     "psychologistRungSalaryCents": "cba1b9cff4a7",
     "psychologistRung": "356a192b7913",
@@ -1654,7 +1636,7 @@
     "lastWinterIn": "2be88ca4242c",
     "oneMoreYearCount": "b6589fc6ab0d",
     "college": "82cba32d15f4",
-    "careerTotals": "092ed18bc097",
+    "careerTotals": "9b1a91b07528",
     "careerMoney": "a9ef889e9046"
    }
   },
@@ -1672,10 +1654,10 @@
     0.3359662333969027
    ],
    "weeks": 260,
-   "world": "63b69ca9193b",
-   "snapshot": "82c8dd61b5a5",
+   "world": "993d330ea9dd",
+   "snapshot": "42d2c3aa79ff",
    "worldFields": {
-    "schemaVersion": "8e63fd3e7779",
+    "schemaVersion": "6fb84aed32fa",
     "careerId": "b7c113c71c39",
     "seed": "31e3c9466084",
     "week": "09d66f6e5482",
@@ -1731,7 +1713,7 @@
     "kit": "a571e362cf06",
     "ending": "2be88ca4242c",
     "debtSinceWeek": "2be88ca4242c",
-    "careerTotals": "bf6e70fe59c7",
+    "careerTotals": "0c6d591cdd81",
     "fork": "98e77ca7ca21",
     "retirementOffer": "2be88ca4242c",
     "oneMoreYearCount": "b6589fc6ab0d",
@@ -1778,7 +1760,7 @@
     "ageCurve": "5b562a631b06"
    },
    "snapshotFields": {
-    "schemaVersion": "8e63fd3e7779",
+    "schemaVersion": "6fb84aed32fa",
     "careerId": "b7c113c71c39",
     "seed": "31e3c9466084",
     "week": "09d66f6e5482",
@@ -1797,7 +1779,6 @@
     "injuryReport": "2be88ca4242c",
     "physioActive": "5ffe533b830f",
     "masseurHired": "7cb6efb98ba5",
-    "masseurUnlocked": "7cb6efb98ba5",
     "masseurSalaryCents": "a5f4fde1e3af",
     "masseurPerSessionCents": "63c34a2a7797",
     "masseurNote": "dd29ecf524b0",
@@ -1806,7 +1787,6 @@
     "masseurTravelFareCents": "b6589fc6ab0d",
     "masseurTravelTrips": "b6589fc6ab0d",
     "sparringHired": "7cb6efb98ba5",
-    "sparringUnlocked": "7cb6efb98ba5",
     "sparringStoodDown": "7cb6efb98ba5",
     "sparringSalaryCents": "e5530378a91b",
     "sparringRungSalaryCents": "0c7968b451d7",
@@ -1817,7 +1797,6 @@
     "sparringTravelTrips": "b6589fc6ab0d",
     "weightEnabled": "7cb6efb98ba5",
     "psychologistHired": "7cb6efb98ba5",
-    "psychologistUnlocked": "7cb6efb98ba5",
     "psychologistSalaryCents": "352bc7d47dec",
     "psychologistRungSalaryCents": "cba1b9cff4a7",
     "psychologistRung": "356a192b7913",
@@ -1896,7 +1875,7 @@
     "lastWinterIn": "2be88ca4242c",
     "oneMoreYearCount": "b6589fc6ab0d",
     "college": "d2a9218c578c",
-    "careerTotals": "bf6e70fe59c7",
+    "careerTotals": "0c6d591cdd81",
     "careerMoney": "605207b52541"
    }
   }

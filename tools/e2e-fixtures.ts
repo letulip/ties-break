@@ -92,7 +92,7 @@ import { EXPOSURE_ROW, MOOD_WORD, SPIRIT_BANDS } from '../src/engine/spirit'
 import { ECONOMY } from '../src/engine/economy'
 // ⚠ THE SCREEN'S OWN FEED FILTER – see `feedStacksOf` for why a generator may import a composable and
 // why re-spelling this rule here would be the defect rather than the tidy thing.
-import { feedContext, feedShows } from '../src/composables/tierState'
+import { feedContext, feedShows, weekEventStack } from '../src/composables/tierState'
 import { resumeMain, rngFromSeed, pickInt, type Rng } from '../src/engine/rng'
 import { decodeExportFile, encodeExportFile, sha256 } from '../src/engine/saveCodec'
 import { debtWeeks, ENDINGS } from '../src/engine/ending'
@@ -490,10 +490,19 @@ function feedStacksOf(world: WorldState): Map<number, number> {
     tierOpen: snap.tierOpen,
     upcoming: snap.upcoming,
   })
-  const perWeek = new Map<number, number>()
+  // ⚠ 19.12 r54 N11 – A WEEK'S CARDS ARE `weekEventStack`'s, NOT THE RAW FEED COUNT. This used to count
+  // every event `feedShows` lets through, which is the row's CANDIDATES: the screen draws the lead plus
+  // only those she can actually enter (`eventActionable`), so a week of «two» here could be ONE card on
+  // screen. The regenerated v96 `sinking` (seed 8) passed «exactly two» on the raw count and drew no
+  // `.week-stack.swipeable` at all – seven specs red (responsive.spec 281/394, parity.spec 858/1535/
+  // 1606/1648/1708). The stack is now asked of the composable SeasonScreen itself calls, per week, at
+  // the snapshot's own week, so there is no second definition of «stacked».
+  const shown = new Map<number, typeof snap.upcoming>()
   for (const e of snap.upcoming) {
-    if (feedShows(e, ctx)) perWeek.set(e.week, (perWeek.get(e.week) ?? 0) + 1)
+    if (feedShows(e, ctx)) shown.set(e.week, [...(shown.get(e.week) ?? []), e])
   }
+  const perWeek = new Map<number, number>()
+  for (const [w, events] of shown) perWeek.set(w, weekEventStack(events, snap.week).length)
   return perWeek
 }
 
@@ -734,6 +743,14 @@ const RECIPES: Recipe[] = [
       // time the balance moves, and no unit test can see that happen.
       if (buildTourBriefing(world) === null)
         return 'boots outside the top 50, so no tour briefing (a11y.spec.ts raises TourBriefingDialog here)'
+      // ⚠ 19.12 r54 N11 – AND SHE HAS A HIRED COACH, which parity.spec.ts:1106 states in its own words
+      // («`pro` has a coach – measured at head, one seat, `Coach · $389 /wk`») and nothing asked for. The
+      // regenerated v96 walk (e2e-pro-18) boots self-coached (`coachId === null`), so the Team-budget
+      // card listed no filled seat and round 42 #23's rows went unmeasured. A seat is the same fact the
+      // card reads (`useCoachingBudget`: `coachId !== null` is the coach line). Measured: 2 of the 50
+      // seeds the search tried (e2e-pro-0..49) died on this clause, 2 of the 8 that reached it – the walk
+      // is self-coached roughly one career in four, and the new `pro` is seed 49.
+      if (world.coachId === null) return 'self-coached at boot, so the Team budget card lists no filled seat (parity.spec.ts:1106)'
       // ⭐⭐ AND THE CAMERAS WERE ON HER THE WEEK THE BROWSER ARRIVES ON (round 43, 16.09).
       // `e2e/spotlight.spec.ts` §1 scopes its read to `News – ${weekLabel(facts.week)}` – the fixture's
       // OWN week's news group – and asserts `EXPOSURE_ROW` is in it. That scoping is deliberate and its
@@ -1774,7 +1791,14 @@ const RECIPES: Recipe[] = [
  *  ~16 minutes**, and a seed here is a whole eight-season walk. `--only` keeps that off every day's
  *  work; a schema bump pays it once. A cheaper `belated` would have to be a LESS TRUE one, and the
  *  corpus's founding rule prices that trade for us. */
-const DEFAULT_BUDGET = 900
+// ⚠ 19.12 r54 N11 – 900 -> 1500, AND NOTHING IN `belated`'S RECIPE MOVED. At v96 the walked careers were
+// re-timed (heat V1's earlier fatigue onset, and specialists hired from day one), so every recipe picks a
+// different seed – and `belated` was accepted at seed 715 of 900 (716 seeds, 1674 s). MEASURED over those
+// 716 careers: 12 held the told-late state (1.7%, the 1.9% of v75) and 11 of the 12 were thrown out by the
+// clauses that ARE the mechanic (answering leaves a tournament 7, a reveal after the news 2, the briefing 1,
+// a knock 1) – so 1 accepted in 716, the same order as 1 in 473 on 22.10. The event is not rarer; the old
+// ceiling just had 20% headroom left. A run that stops near 370 seeds has not reached the state yet.
+const DEFAULT_BUDGET = 1500
 
 interface Generated {
   entry: FixtureEntry

@@ -66,7 +66,10 @@ const BIRTHS: Record<string, [number, number] | null> = { default: null, dec31: 
  *  (M9, v95) and made the weather a fact of the event and the match (M10/M11: results move). Every `rngN` green –
  *  each of the nine failed only at `hN`.
  *  ⚠ RE-STAMPED 22.10 (r53 W1, heat variant V1 – she tires EARLIER in heat, fatigue onset 120 / heat): all nine `hN` moved – a hot match past point 75 plays differently, so the
- *  walked careers' results move. Every `rngN` green – each of the nine failed only at `hN`. */
+ *  walked careers' results move. Every `rngN` green – each of the nine failed only at `hN`.
+ *  ⚠ 19.12 r54 N10 – NOT RE-STAMPED: v96 (step 3) put three new keys on `careerTotals` and all eighteen digests (h0 and hN) went red;
+ *  `digest()` now peels them, and with that peel every one of the eighteen stored values reproduces unchanged – so the round moved these
+ *  walks by the key append alone, no behaviour inside 110 weeks. Every `rngN` green throughout (no MAIN draw added). */
 const BASELINE: Record<string, { rng0: string; h0: string; rngN: string; hN: string }> = {
   's1-alpha|default': { rng0: '-1306492581:0', h0: '1662620015bc23c9', rngN: '-1625113431:87894', hN: 'a105acd5fba35084' },
   's1-alpha|dec31': { rng0: '-1306492581:0', h0: 'e3c0dbdc02dfe2c4', rngN: '-1625113431:87894', hN: 'fc5b365677599757' },
@@ -87,6 +90,11 @@ function digest(world: unknown): string {
   // v91 world minus TWO keys – `startYear` and the ref on every row (`tests/coachTravelEdgeFixtures.ts` `careerHashAtSchema` peels the same key, and the per-key run over
   // `FROZEN` shows `events` the only key that moved).
   for (const e of (c.events ?? []) as Array<Record<string, unknown>>) delete e.c
+  // ⚠ 19.12 r54 N10 (v96, step 3 0f5ab87b): `careerTotals` gained `longestLayoff`, `everMasseur` and `everPsychologist` on EVERY world, at
+  // creation included – peeled here as `c` is above (and as `careerHashAtSchema` peels them below 96), so the claim stays «the v91 world
+  // minus the named keys» rather than a re-stamp of the creation digests for a key append.
+  const totals = c.careerTotals as Record<string, unknown> | undefined
+  if (totals) for (const k of ['longestLayoff', 'everMasseur', 'everPsychologist']) delete totals[k]
   return createHash('sha1').update(JSON.stringify(c)).digest('hex').slice(0, 16)
 }
 
@@ -256,15 +264,20 @@ describe('S1 · C – the schema move', () => {
     // only attaches a ref BESIDE each recognised row's text – so the fixture equals the migrated save minus the version and those refs.
     // ⚠ RE-AIMED 22.10 (r53 M9, v95): the head's steps now also stamp `nameKnownWeek` on every love row (the partner is named at the row's birth), so the
     // fixture equals the migrated save minus the version, those refs AND that field – stripped from `loveEpisodes` the way `c` is from `events`.
+    // ⚠ 19.12 r54 N10 (v96, step 3 0f5ab87b): and v96's step writes `longestLayoff`, `everMasseur` and `everPsychologist` into `careerTotals`
+    // – stripped there too, so the fixture equals the migrated save minus the version, the refs, the love field and those three totals.
     const migrated = migrateSave(load('v92.json')) as unknown as {
       schemaVersion: number
       events: Record<string, unknown>[]
       loveEpisodes?: Record<string, unknown>[]
+      careerTotals: Record<string, unknown>
     }
+    const { longestLayoff: _l, everMasseur: _m, everPsychologist: _p, ...totals92 } = migrated.careerTotals
     expect(migrated.schemaVersion).toBe(SAVE_SCHEMA_VERSION)
     expect({
       ...migrated,
       schemaVersion: 92,
+      careerTotals: totals92,
       events: migrated.events.map(({ c: _c, ...row }) => row),
       ...(migrated.loveEpisodes ? { loveEpisodes: migrated.loveEpisodes.map(({ nameKnownWeek: _n, ...row }) => row) } : {}),
     }).toEqual(fixture)

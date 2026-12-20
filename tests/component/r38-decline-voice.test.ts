@@ -359,7 +359,7 @@ function retireCard(over: Record<string, unknown> = {}): {
       fundsCents: 1234_00,
       oneMoreYearCount: 0,
       physicalShare: 0.8,
-      careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 }, careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }),
+      careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 }, careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
       retirementOffer: AGE_OFFER,
       seasonHistory: [],
       coachMarket: [],

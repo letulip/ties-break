@@ -34,7 +34,7 @@ import { ECONOMY } from '../economy'
 import { TIERS, TIER_LADDER } from '../season/calendar'
 import { KID_ID } from './constants'
 import { completedShootWeeks } from './fame'
-import { kidPoints } from './ladder'
+import { bestRankOn, kidPoints } from './ladder'
 import { loveEpisodesOf } from './loveEpisodes'
 import type { BoothPrivateLife } from '../../shared/protocol/narrative'
 import type { TierId } from '../season/types'
@@ -186,7 +186,7 @@ export function lineageLicensed(world: WorldState): boolean {
  *  third true thing to say, and `src/viz/commentary.ts` owns whether to say it.
  *
  *  ⚠ ZERO DRAWS AND ZERO WRITES, this file's own standing law: three reads and a record. */
-export function boothLineageAt(world: WorldState, tier: TierId): { proTitles: number; collegeTitles: number; slams: number } | null {
+export function boothLineageAt(world: WorldState, tier: TierId): { proTitles: number; collegeTitles: number; slams: number; passedMother?: true } | null {
   if (!atOrAboveStageBar(tier)) return null
   if (newsStandingOf(world) === 'quiet') return null
   if (!lineageLicensed(world)) return null
@@ -198,7 +198,19 @@ export function boothLineageAt(world: WorldState, tier: TierId): { proTitles: nu
   // said in the KNOWN register and never in the pro-cabinet one. The junior shelves stay out of this
   // packet (they are in `titles`, which this deliberately does not carry) – a student championship is
   // a thing she won as an adult at a named competition, which is why it crosses and they do not.
-  return { proTitles: career.proTitles, collegeTitles: career.collegeTitles, slams: career.slams }
+  // ⭐ r54 step 4 – `passedMother` RIDES ALONG ONLY WHEN TRUE (a key that is absent otherwise, so every shipped packet and every `toEqual` over one is byte-identical): the booth then
+  // says «she has gone past her mother» IN PLACE OF its ordinary lineage remark – a replacement inside the same once-a-match budget, never a second remark. A read, no draw.
+  return { proTitles: career.proTitles, collegeTitles: career.collegeTitles, slams: career.slams, ...(herBestRankPassedMother(world) ? { passedMother: true as const } : {}) }
+}
+
+/** ⭐ r54 step 4 – HAS HER OWN BEST WTA RANK GONE STRICTLY PAST HER MOTHER'S? Both on the pro table (`bestRankOn(world, 'wta')`, the mother's `bestRank` is the same table); a null on either side is «no». A read of two facts. */
+export function herBestRankPassedMother(world: WorldState): boolean {
+  const dynasty = world.dynasty
+  if (dynasty === null) return false
+  const mother = dynasty.motherCareer.bestRank
+  if (mother === null) return false
+  const own = bestRankOn(world, 'wta')
+  return own !== null && own < mother
 }
 /** Is this tier at or above the big-stage bar? `TIER_LADDER`'s index and nothing else – ruling F.
  *

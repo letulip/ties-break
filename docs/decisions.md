@@ -21,7 +21,7 @@ Owner decisions, newest last. Working agreements – revisit explicitly, don't s
 
 ## Where the current answer lives
 
-**Generated** by `npm run decisions` from the headings below – 179 dated entries, newest 2026-12-07. Do not hand-edit this block; `npm run decisions:check` fails when it is stale.
+**Generated** by `npm run decisions` from the headings below – 183 dated entries, newest 2026-12-19. Do not hand-edit this block; `npm run decisions:check` fails when it is stale.
 
 This is a ROUTE, not a ruling. "Current" means the newest entry in that area – open it and read the
 entry itself, which is the record. An entry can revise part of an earlier one without replacing it,
@@ -40,7 +40,7 @@ the owner made. Nothing below the block has been edited: the archive is append-o
 | kid-life-and-school | 1 | [School ends, and "training doubles" did not survive the check](#2026-08-05--school-ends-and-training-doubles-did-not-survive-the-check-featschool-ends-at-18) | 2026-08-05 |
 | life-and-morale | 13 | [THE FORM WAVE IS RULED IN ONE PASS (O1–O8), AND THE PSYCHOLOGIST TURNS OUT TO WORK BY CALL](#16092026--the-form-wave-is-ruled-in-one-pass-o1o8-and-the-psychologist-turns-out-to-work-by-call) | 2026-09-16 |
 | narrative-and-endings | 2 | [The rose stops reading as a verdict](#2026-08-11--the-rose-stops-reading-as-a-verdict-waveflags-grant) | 2026-08-11 |
-| process-and-git | 33 | [ROUND 53, HIS REVIEW SHEET (his marks live in the sheet's db; counts and ids in the round ledger)](#22102026--round-53-his-review-sheet-his-marks-live-in-the-sheets-db-counts-and-ids-in-the-round-ledger) | 2026-10-22 |
+| process-and-git | 37 | [ROUND 54: «СТРОИМ» ON STEPS 2–8](#19122026--round-54-строим-on-steps-28) | 2026-12-19 |
 | product-and-scope | 8 | [LOCALIZATION: THE NINE QUESTIONS RULED, PLUS THREE ORDERS – THE STACK LANDS WITH THE INTAKE](#07102026--localization-the-nine-questions-ruled-plus-three-orders--the-stack-lands-with-the-intake) | 2026-10-07 |
 | ranking-and-ladder | 10 | [ROUND 46 OPENS: THE LADDER TARGETS, HOUSE INFLATION, NO IN-BROWSER LLM, THE EVENT PICTURES, AND THE SUCCESSION SEED](#05102026--round-46-opens-the-ladder-targets-house-inflation-no-in-browser-llm-the-event-pictures-and-the-succession-seed) | 2026-10-05 |
 | saves-and-schema | 4 | [NO PLAYERS, SO THE SAVE DOORS ANSWER TO ONE RULE: THE PLAYER NEVER GETS STUCK](#26092026--no-players-so-the-save-doors-answer-to-one-rule-the-player-never-gets-stuck) | 2026-09-26 |
@@ -6274,3 +6274,86 @@ capture rig (fifteen `playwright.devlogN.config.ts`, `tools/devlogN/` with 1.5 G
 `tools/_vN_*` probes) – untracked by the video skill's own rule, so they moved whole to
 `../ties-break-media-archive/tb-devlog-rig/`, nothing deleted; the GameJolt content plan of 12.10
 was the one real document among them and lands here. The tidy wave is this PR.
+
+## 18.12.2026 – ROUND 54: THE MOTHER'S ECHOES – HIS WORD ON A PLAYER'S IDEA (verbatim in the round ledger)
+
+A Game Jolt player proposed tying the mother's long injury to the daughter's support and to a
+sponsor's interest in the comeback story; he brought it as a draft for architectural review, and
+after the architect's reading answered by voice:
+
+1. **The brand still does not carry** – «Бренд не переносится. Да, моё слово остаётся, новая
+   карьера – это действительно карьера дочки. Но мы можем посмотреть какие-то дополнительные
+   фишки-плюшки в процессе этой карьеры, которые будут отсылками к бренду предыдущего игрока в
+   поколении». References, never a transfer.
+2. **The staff still does not carry, but may remember** – «он как бы присоединяется и вспоминает,
+   говорит: да, мы же с твоей мамой работали».
+3. **Specialists must not be locked while the family has the money** – «деньги-то у человека есть,
+   мы же не можем запретить их тратить… если у нас так, то это точно надо переделать. Доступ
+   открыт, хочешь – нанимай». The gate today is her first counting W-series result (his own
+   ruling of the travelling-team plan), not an age; the 22.08 deferred question is open again.
+4. **The mother does not return to the court and does not meet her daughter there** – «мне
+   кажется, это странная история». Instead the press and the booth may compare them.
+5. **The family academy in generation 2 is reopened** – «я, честно говоря, не помню этого
+   решения… если у матери была академия и она её не продала, то теоретически дочка может пойти в
+   эту академию с какими-то дополнительными бенефитами. Вот это уже есть о чём поговорить». The
+   05.10 «не продана, а не основана» stands until he picks a variant.
+6. **No bonus for an injury** – the mother's injury is an occasion for words («помнится, её мама
+   получала такую же травму»), not a reward.
+7. **Her voice on advertising is worth building, carefully** – «это дорогая часть, но в целом она,
+   наверное, поддержит общую идею наших смоллтоков. Только надо её очень грамотно, мудро и хорошо
+   сделать».
+8. **Measure before anything** – «надо измерить, и, может быть, это вообще не имеет никакого
+   смысла»; «режем на куски… распиши шаги… отрази всё в спеках».
+
+Three draft specs and the plan: [mother-echoes](specs/mother-echoes-2026-12.md),
+[specialists-before-pro](specs/specialists-before-pro-2026-12.md),
+[her-say-on-ads](specs/her-say-on-ads-2026-12.md), [round-54-plan](plans/round-54-plan-2026-12.md).
+Nothing is built until he answers each spec's questions (his 21.10 rule).
+
+## 18.12.2026 – NO VIDEO AND NO HEAVY FILE IN GIT
+
+«Проверь, чтобы никакие там видео, большие файлы не попадали на гит. Туда только документы идут,
+код и вот это всё. Картинки, может быть, некоторые.» – said while the two August codex branches
+were folded into `archive/codex-docs-2026-08` (24 documents, 287 KB, nothing else). The audit of
+everything on GitHub found the architect's own breach: `archive/film-2026-09`, pushed 27.10, carries
+four rendered clips (`tools/film/out/*.mp4`, five blobs, 16.5 MB) the September film branches had
+committed. The clips are saved in `../ties-break-media-archive/tb-film-out-2026-08/` and the
+archive's history is rewritten without them; replacing the branch on GitHub is his click. `main`
+holds no video – the game's own sounds are 25 `.mp3` under `public/`, 2.9 MB. Now a gate:
+`scripts/no-media.mjs` (in `npm run check` and CI) fails on a tracked video, raw-audio or archive
+type and on any file over 5 MB; `.gitignore` denies the same types by default.
+
+## 19.12.2026 – ROUND 54: HIS ANSWERS ON THE THREE SPECS (verbatim in the round ledger)
+
+1. **The player is the parent, and in generation 2 the parent IS the mother** – «он же игроку
+   говорит, а игрок – это мама и есть… мы как бы менеджер в роли той самой успешной матери, с
+   которой все эти ребята общались до этого… чтобы у нас не было разрыва в этом подходе». Every
+   line that «remembers the mother» addresses HER – a specialist says «мы с вами работали», a
+   house writes to someone it has dealt with; the booth and the papers alone speak of «her mother».
+2. **The mother's echoes** – the long-layoff threshold is 12 weeks; a specialist who worked with
+   her brings a warm start to the chemistry; the recognising phrase goes to advertising houses
+   too («для всего по мелочи»); lines about the daughter trailing her mother only if «максимально
+   мягкие», decided on the sheet; the sponsor-tier ask stays parked.
+3. **The family academy: variant В** – «это её корты», a discount while she is a junior, no asset
+   on the wallet («настоящая плюшка») – and the daughter may refuse it: «я не хочу в твоей
+   академии учиться, я хочу пройти путь сама… упёртый ребёнок». The 05.10 «не продана, а не
+   основана» is superseded for this one benefit.
+4. **All three specialists open from day one** – «деньги есть… не вижу ограничений… человек сам
+   решит». The architect's dissent on the psychologist is a measurement and an honest card line,
+   not a gate.
+5. **Her word on advertising** – all four occasions written; «ask why» with variability by
+   openness and bond («открытая может сразу сказать… закрытая может и потом не сказать… просто
+   нет и всё»); one bond step, measured; the brand's disposition and a «not now» answer are worth
+   digging into («копнуть поглубже»).
+6. **Measure first where he said so** – the brand's return after a refusal, the specialists'
+   early effect.
+
+
+## 19.12.2026 – ROUND 54: «СТРОИМ» ON STEPS 2–8
+
+«На шаги 2–8 строим точно. Целиком. Можно запускать… "Поднимает самообладание" – да, хорошая
+строка вообще. Про 9 и 9б – ну, можем оставить.» After the three measurements of step 1 (the round
+ledger): the specialists' gates go, the psychologist's card says what the measurement supports –
+he raises her composure, about one point of wins, no promise about tight matches – and her word on
+advertising with the house's disposition waits for a second wave, so the family academy ships
+without the daughter's refusal for now.

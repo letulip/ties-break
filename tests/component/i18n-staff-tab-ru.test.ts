@@ -32,12 +32,11 @@ import { createPinia, setActivePinia } from 'pinia'
 import { readFileSync } from 'node:fs'
 import '../../src/style.css'
 import SupportStaffTab from '../../src/components/SupportStaffTab.vue'
-import { createWorld, masseurRoomNote, MASSEUR_LOCKED_DETAIL, SPARRING_LOCKED_DETAIL } from '../../src/engine/world'
+import { createWorld, masseurRoomNote } from '../../src/engine/world'
 import {
   PSY_FOCUSES,
   PSY_FOCUS_LABEL,
   PSY_FOCUS_LINE,
-  PSYCHOLOGIST_LOCKED_DETAIL,
   PSYCHOLOGIST_FOCUS_DECLINE_REFUSAL,
   PSYCHOLOGIST_FOCUS_NOT_READY_REFUSAL,
   PSYCHOLOGIST_FOCUS_SEASON_REFUSAL,
@@ -64,15 +63,11 @@ const MOUNT = { attachTo: document.body, global: { stubs: { teleport: true } } }
 const pose = (over: Record<string, unknown> = {}): Snapshot =>
   ({
     ...coached(),
-    masseurUnlocked: true,
-    psychologistUnlocked: true,
-    sparringUnlocked: true,
     masseurHired: true,
     psychologistHired: true,
     sparringHired: true,
     ...over,
   }) as unknown as Snapshot
-const LOCKED = { masseurUnlocked: false, psychologistUnlocked: false, sparringUnlocked: false, masseurHired: false, psychologistHired: false, sparringHired: false }
 const OPEN = { masseurHired: false, psychologistHired: false, sparringHired: false }
 
 /** The masseur's room note in each of its four states, off the real function (the same pose `tools/i18n-seats.ts` enumerates the seat from). */
@@ -149,13 +144,19 @@ async function inRussian(): Promise<void> {
 }
 
 describe('Specialists tab, Russian – each engine sentence is its own row', () => {
-  it('a closed seat prints the Russian row of the refusal the engine throws, for all three seats', async () => {
+  // ⚖ 19.12.2026 (r54 step 2): the test «a closed seat prints the Russian row of the refusal the engine throws»
+  // is RETIRED – the three gates are gone and no seat is closed. Its positive is the note below.
+  it('⭐ the psychologist\'s card before the professional table prints the approved Russian note, and not on it', async () => {
     await inRussian()
-    const w = await mountTab(pose(LOCKED))
-    expect(seat(w, 'masseur', '.staff-line')).toBe(reading(MASSEUR_LOCKED_DETAIL))
-    expect(seat(w, 'psychologist', '.staff-line')).toBe(reading(PSYCHOLOGIST_LOCKED_DETAIL))
-    expect(seat(w, 'sparring', '.staff-line')).toBe(reading(SPARRING_LOCKED_DETAIL))
+    const w = await mountTab(pose({ ...OPEN, activeLadder: 'itf' }))
+    expect(seat(w, 'psychologist', '.staff-note')).toBe('Поднимает самообладание')
+    expect(seat(w, 'psychologist', '.staff-note')).toBe(reading('Raises her composure'))
     w.unmount()
+    document.body.innerHTML = ''
+    const pro = await mountTab(pose({ ...OPEN, activeLadder: 'wta' }))
+    expect(pro.find('[data-staff="psychologist"] .staff-note').exists()).toBe(false)
+    expect(pro.find('[data-staff="masseur"] .staff-note').exists(), 'only his card carries one').toBe(false)
+    pro.unmount()
   })
 
   it('the hired masseur prints the Russian row of his room note in every one of its four states', async () => {
@@ -204,7 +205,6 @@ describe('Specialists tab, Russian – each engine sentence is its own row', () 
 
 describe('Specialists tab, Russian – no English word anywhere, and no row missed', () => {
   const POSES: Array<[string, Record<string, unknown>]> = [
-    ['all three seats closed', LOCKED],
     ['open, nobody hired', OPEN],
     ['all hired, richest state', RICH],
     ['all hired, travel off, no year chosen, hitting partner stood down', { ...RICH, masseurTravels: false, masseurTravelTrips: 0, sparringTravels: false, sparringTravelTrips: 0, psychologistFocus: null, sparringStoodDown: true }],
@@ -268,13 +268,7 @@ describe('Specialists tab, Russian – no English word anywhere, and no row miss
 })
 
 describe('Specialists tab, English – the engine\'s sentences are drawn as written (the boundary changes nothing a player reads today)', () => {
-  it('locked lines, room note, year note and the ask carry the engine\'s English byte for byte', async () => {
-    const locked = await mountTab(pose(LOCKED))
-    expect(seat(locked, 'masseur', '.staff-line')).toBe(MASSEUR_LOCKED_DETAIL)
-    expect(seat(locked, 'psychologist', '.staff-line')).toBe(PSYCHOLOGIST_LOCKED_DETAIL)
-    expect(seat(locked, 'sparring', '.staff-line')).toBe(SPARRING_LOCKED_DETAIL)
-    locked.unmount()
-    document.body.innerHTML = ''
+  it('room note, year note and the ask carry the engine\'s English byte for byte', async () => {
     const note = ROOM_NOTES[1]!
     const rich = await mountTab(pose({ ...RICH, masseurNote: note, psychologistFocus: 'listen' }))
     expect(seat(rich, 'masseur', '.staff-line')).toBe(note)

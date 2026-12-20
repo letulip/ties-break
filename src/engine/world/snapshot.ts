@@ -131,10 +131,10 @@ import { kidMatchPlayerFor } from './player'
 import type { MatchPlayer } from '../match/types'
 import { coachBilling, coachDeclineNoteRef, coachEdgeView, coachEntryLineRef, coachLadderNoteRef, coachMarket, coachNoteText, coachRoomNoteRef, coachRoomShortRef, coachTravelsWithHer, handoverBaseBand, handoverRoomBand, lastWinterIn } from './coachMarket'
 import { masseurReleaseConsequences } from './masseurRelease'
-import { masseurRehabWeeksAhead, masseurRoomNote, masseurRungOf, masseurSessionCents, masseurUnlocked, masseurWeeklyCents } from './masseur'
+import { masseurRehabWeeksAhead, masseurRoomNote, masseurRungOf, masseurSessionCents, masseurWeeklyCents } from './masseur'
 // ⭐⭐⭐ v80, WAVE F2 – the third seat's two derivations, from the leaf that owns them.
-import { sparringRungIndexOf, sparringRungWeeklyCents, sparringStoodDown, sparringTopRungCents, sparringUnlocked, sparringWeeklyCents } from './sparring'
-import { psychologistRungWeeklyCents, psychologistUnlocked, psychologistWeeklyCents, psychologistFocusOpen, psychologistFocusDetailOf } from './psychologist'
+import { sparringRungIndexOf, sparringRungWeeklyCents, sparringStoodDown, sparringTopRungCents, sparringWeeklyCents } from './sparring'
+import { psychologistRungWeeklyCents, psychologistWeeklyCents, psychologistFocusOpen, psychologistFocusDetailOf } from './psychologist'
 import { kitDealView, kitLineViews } from './kit'
 import { shopView, reachableFundsCents } from './shop'
 // ⭐ ROUND 35 #9 – the till's own «does the brand pay this week» predicate, so her page and the
@@ -146,6 +146,8 @@ import { computeLossStreak, fallbackPlayer, flipScore, kidMatchesOf, kidMatchEve
 import { coachLoadViewOf, pendingKnock, radarViewOf } from './knock'
 // ⭐⭐ B-03 (26.09): `adPortfolioView` is the Money shelf's rows, derived beside the letter writer
 // that decides what may be written – one gate, two surfaces (see the `adPortfolio` line below).
+import { houseKnowsHer } from './houseKnowsHer'
+import { motherSeats } from './workedWithHer'
 import { adPortfolioView, coachTravelFareFor, masseurTravelFareFor, sparringTravelFareFor, travelCostFor } from './sponsors'
 // Round 29 part four P7/P8 – the fame fold (zero draws, nothing persisted; see world/fame.ts).
 import { fameAt } from './fame'
@@ -1625,8 +1627,12 @@ function rungRefusalReason(reason: EntryStatus['reason']): TierRefusal['reason']
  *  engine's own `terms` object could mutate the contract it is rendering. `Offer` is flat apart from
  *  `terms`, so two spreads is the whole of it. One spelling, because two would be two things to keep
  *  in step. */
-function copyOffer(o: Offer): Offer {
-  return { ...o, terms: { ...o.terms } }
+function copyOffer(o: Offer, world: WorldState): Offer {
+  const copy: Offer = { ...o, terms: { ...o.terms } }
+  // ⚠ ROUND 54 STEP 6: the VIEW's one optional stamp – absent when false, so every career that is not
+  // a daughter of a house's own star carries a byte-identical wire. Never written to `world.offers`.
+  if (houseKnowsHer(world, o)) copy.knowsHer = true
+  return copy
 }
 
 /**
@@ -1638,7 +1644,7 @@ function copyOffer(o: Offer): Offer {
  * on what letters exist – nothing here or anywhere else prunes the list on disk.
  */
 export function assembleInbox(world: WorldState): Offer[] {
-  return world.offers.map(copyOffer)
+  return world.offers.map((o) => copyOffer(o, world))
 }
 
 /**
@@ -1673,7 +1679,7 @@ function carriedOnTheWire(world: WorldState): Offer[] {
   for (const o of world.offers) {
     if (o.state === 'signed' && week < (o.fromWeek ?? o.decidedWeek ?? o.week)) keep.add(o.id)
   }
-  return world.offers.filter((o) => keep.has(o.id)).map(copyOffer)
+  return world.offers.filter((o) => keep.has(o.id)).map((o) => copyOffer(o, world))
 }
 
 export function toSnapshot(world: WorldState, stopReasons?: StopReason[]): Snapshot {
@@ -2030,7 +2036,6 @@ export function toSnapshot(world: WorldState, stopReasons?: StopReason[]): Snaps
     // with the stance forced ON, because a price the switch's row quotes must not change the
     // moment the switch is flipped).
     masseurHired: world.masseurHired ?? false,
-    masseurUnlocked: masseurUnlocked(world),
     masseurSalaryCents: masseurWeeklyCents(world),
     masseurPerSessionCents: masseurSessionCents(world),
     masseurNote: masseurRoomNote(world),
@@ -2067,7 +2072,6 @@ export function toSnapshot(world: WorldState, stopReasons?: StopReason[]): Snaps
     // receipt (`SPARRING_RECEIPT`) rather than a standing line. The psychologist's card made the same
     // call one seat down for the same reason.
     sparringHired: world.sparringHired ?? false,
-    sparringUnlocked: sparringUnlocked(world),
     // ⭐⭐ RETAINED BUT NOT WORKING THIS WEEK (his 17.09 review's first missing state). Derived from
     // the engine's own predicate rather than re-assembled here out of `inCollege` and `vacationWeek`,
     // which the card could otherwise have done: the bill and the card then answer with one function,
@@ -2122,7 +2126,6 @@ export function toSnapshot(world: WorldState, stopReasons?: StopReason[]): Snaps
     // «absent means off» is the ruled reading in both directions.
     weightEnabled: world.weightEnabled ?? false,
     psychologistHired: world.psychologistHired ?? false,
-    psychologistUnlocked: psychologistUnlocked(world),
     psychologistSalaryCents: psychologistWeeklyCents(world),
     // ⭐⭐⭐ ROUND 45 #3 – what each rung costs THIS career, off the same derivation the bill uses.
     psychologistRungSalaryCents: psychologistRungWeeklyCents(world),
@@ -2166,6 +2169,8 @@ export function toSnapshot(world: WorldState, stopReasons?: StopReason[]): Snaps
     // – not `null`, not `undefined` – on a career with no legacy): the Money screen quotes the number the career really got, not its tier's base. The test is the BLOCK's
     // presence and not the number's truthiness, so a legal grant of zero cents is still a grant.
     ...(world.legacy ? { openingFundsCents: world.legacy.savingsSliceCents } : {}),
+    // ⭐ r54 STEP 5 – the seats' two flags, key ABSENT unless her mother had one (`motherSeats`).
+    ...(motherSeats(world) ? { motherSeats: motherSeats(world)! } : {}),
     devLifeBoost: lifeEventBoostOn(),
     // ⭐⭐⭐ v85 T10 – WHICH PREGNANCY PAINTING THE WEEK WEARS, and the ONE fact of `world.pregnancy`
     // that crosses to the UI. The record itself stays engine-side (T1's own ruling); the window is
@@ -2558,7 +2563,7 @@ export function toSnapshot(world: WorldState, stopReasons?: StopReason[]): Snaps
     // card is drawn long before `buildEndingView` above has anything to return.
     oneMoreYearCount: world.oneMoreYearCount,
     college: world.college,
-    careerTotals: world.careerTotals ?? { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 },
+    careerTotals: world.careerTotals ?? { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false },
     // ⭐⭐⭐ ROUND 46 #9 – THE SAME THREE COUNTERS, READ HONESTLY, AND THE ONE FOLD THAT DOES IT.
     // `careerTotals` above is the raw pair of accumulators and stays exactly what it has always been;
     // this is what the word «spent» actually means once the money that turned into a house, an

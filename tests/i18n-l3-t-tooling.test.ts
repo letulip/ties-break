@@ -146,7 +146,9 @@ const SEAT_KEYS: Record<string, number> = {
   // ⭐ 11.10 (RU-22, the display boundary) – the seventh dynamic `t()` call, and the coach's two remarks on her form:
   'form.eye': 2, //                 `coachFormNote`'s two returned literals (a `return '…'` no census rule reads), stored as `c: { k: eye }` – the keys exist the day the seat does
   // ⭐ RE-AIMED 13.10 (r51 №2): 291 -> 301 – the Specialists tab's engine sentences beyond the years: the three locked lines (`MASSEUR_/PSYCHOLOGIST_/SPARRING_LOCKED_DETAIL`), the masseur's four room notes (read off `masseurRoomNote` by posing a world) and the three refusals a hired psychologist's year's-work note can show (the season, the joint decline, the not-ready one).
-  'engine.text': 307, //            `engineText(english)` in words.ts: every `label`/`blurb`/`note` of ECONOMY (the shop, the kit, the vacations, the ads, the staff rungs, the hitting partner's three notes), the radar's note pool + its training read (MOVE_POOL 45 + FOG_POOL 5, read off the source) + its five axis labels, the kid tiles' friend lines, the psychologist's four years, the three college places ⭐ RU-23 (11.10): + the coach market's own prose, 251 -> 291 – the sixteen bios, the four load notes, the profile's four labels and four arguments (cut at the dash by the engine's own splitter), the plaque's eleven and the travel line, read off the real functions. // ⚠ RE-AIMED 22.10 r53 (N2): +6 – M8's six pedigree lines of the coach market (the same six i18n-coach-market.test.ts §5 counts, 40 → 46)
+  // ⚖ 19.12 (r54 step 2): 307 -> 304 – the three LOCKED_DETAIL sentences went with their gates.
+  // ⚠ 19.12 r54 N10: 304 -> 305 – step 5 (9945c467) added `MOTHER_COACH_LINE` to this seat and re-aimed nothing; 307 - 3 (step 2) + 1 (step 5).
+  'engine.text': 305, //            `engineText(english)` in words.ts: every `label`/`blurb`/`note` of ECONOMY (the shop, the kit, the vacations, the ads, the staff rungs, the hitting partner's three notes), the radar's note pool + its training read (MOVE_POOL 45 + FOG_POOL 5, read off the source) + its five axis labels, the kid tiles' friend lines, the psychologist's four years, the three college places ⭐ RU-23 (11.10): + the coach market's own prose, 251 -> 291 – the sixteen bios, the four load notes, the profile's four labels and four arguments (cut at the dash by the engine's own splitter), the plaque's eleven and the travel line, read off the real functions. // ⚠ RE-AIMED 22.10 r53 (N2): +6 – M8's six pedigree lines of the coach market (the same six i18n-coach-market.test.ts §5 counts, 40 → 46)
   'coach.room': 12, //              ⭐ RU-23 (11.10): the four labels and the four arguments of the long note's reads, the short of Home's plate that is not a label (the other three are their labels: one key each), the three rungs of the below-best ladder – `{ k: text }` refs, read off `ROOM_BANDS` and `BELOW_BEST_LADDER`
 }
 
@@ -211,7 +213,7 @@ describe('§2 the declared seats – every dynamic key set the code asks for is 
     // – every seat-only key the census cannot see. ⭐ RE-AIMED 10.10: 193 -> 202. ⭐ RE-AIMED 11.10 (RU-22): 202 -> 210 – the three hitting-partner notes (a `note:` property), the three college places (`COLLEGE_TIER_NAME` values) and the coach's two remarks on her form (returned literals); then 210 -> 260 with the radar's training read (the 50 lines of two private arrays – 45 of them already had RU-05's rows waiting).
     // ⭐ RE-AIMED 11.10 (RU-23): 260 -> 308 – the coach market's prose (39 of the 40 new `engine.text` keys: the travel line is an exported constant the census reads on its own) and nine of the twelve keys of `coach.room` (the three rungs of the below-best ladder are `text:` properties the census already reads).
     // ⭐ RE-AIMED 13.10 (r51 №2): 308 -> 315 – seven more keys no census rule sees: the three locked lines of the Specialists tab and the masseur's four room-note literals. The three refusals the same seat now names were catalog keys already, so they are counted in `flipped` below and not here.
-    expect(bare.catalog.count, 'the catalog the census alone sees').toBe(built.catalog.count - 315)
+    expect(bare.catalog.count, 'the catalog the census alone sees').toBe(built.catalog.count - 312) // ⚖ 19.12 (r54 step 2): 315 -> 312, the three LOCKED_DETAIL lines left the engine.text seat
     expect([...gifts].filter((g) => bare.catalog.keys[g] !== undefined)).toEqual([])
   })
 
@@ -235,7 +237,7 @@ describe('§2 the declared seats – every dynamic key set the code asks for is 
     // 159 gifts + 34 of the 10.10 families + the nine epilogue paragraphs (10.10, item 34), as above – ⭐ RE-AIMED 10.10: 193 -> 202; ⭐ RE-AIMED 11.10 (RU-22): 202 -> 260, as above
     // ⭐ RE-AIMED 11.10 (RU-23): 260 -> 308, as above
     // ⭐ RE-AIMED 13.10 (r51 №2): 308 -> 315, as above (the three refusals are in `flipped`: the census had them, unwrapped, and the seat wires them)
-    expect(built.stats.wrapped - bare.stats.wrapped).toBe(flipped + 315)
+    expect(built.stats.wrapped - bare.stats.wrapped).toBe(flipped + 312) // ⚖ 19.12 (r54 step 2): 315 -> 312
   })
 
   // ── the mutations: a fabricated seat, driven through the SAME code ──────────────────────────────────────────────────────────
@@ -326,7 +328,7 @@ describe('§2 the declared seats – every dynamic key set the code asks for is 
     // ⭐ RE-AIMED A SIXTH TIME 14.10 (r52, builder H2): reach +114 (six stint situations – 24 openers and 72 replies on the corpus seat, 18 labels on the option-label seat).
     // ⭐ RE-AIMED A SEVENTH TIME 14.10 (r52, builder J1): 3257 → 3261 (+4 `diary.weekNotes` keys: the checkpoint the bond shut, two lines for strained and two for cold).
     // ⭐ RE-AIMED AN EIGHTH TIME 22.10 (r53, builder N2): 3261 → 3273 (+12: the name question's two answers on the option-label seat, M8's six pedigree lines on engine.text, M10's two weather photo captions on diary.pool and two weather travel scraps on diary.travel).
-    expect(green.lines.join('\n')).toMatch(/seats {5}20 declared \(tools\/i18n-seats\.ts\) reach 3273 catalog keys/)
+    expect(green.lines.join('\n')).toMatch(/seats {5}20 declared \(tools\/i18n-seats\.ts\) reach 3271 catalog keys/) // ⚠ 19.12 r54 N10: 3273 - 3 (step 2, the LOCKED_DETAIL lines) + 1 (step 5, MOTHER_COACH_LINE) = 3271; no seat is stale
   })
 })
 

@@ -918,6 +918,18 @@ export interface CareerTotals {
    *  back-fill from whatever the pruned list still holds: exact for every career under twenty
    *  layoffs, an honest undercount for the rest, and never larger than the truth. */
   weeksLostToInjury: number
+  /** ⭐ v96 (round 54, step 3 – docs/specs/mother-echoes-2026-12.md §4.1) – HER LONGEST LAYOFF, kept
+   *  here for `weeksLostToInjury`'s own reason: `injuryHistory` keeps twenty rows, and measured 18.12
+   *  the true longest one had already been pruned away in 2 careers of 180. Written in the recovery
+   *  branch of injury.ts, beside the history row, only when the weeks she was actually out BEAT the
+   *  record – a tie keeps the earlier one. `week` is the recovery week. null until the first layoff
+   *  ends. Pure state, zero draws. */
+  longestLayoff: { weeks: number; kind: string; week: number } | null
+  /** ⭐ v96 – «a specialist who worked with her» (§4.3): true from the first hire on and never cleared,
+   *  because the live flag (`masseurHired`) forgets a release. Written inside `hireMasseur`. */
+  everMasseur: boolean
+  /** ⭐ v96 – the psychologist's twin of `everMasseur`, written inside `hirePsychologist`. */
+  everPsychologist: boolean
 }
 
 /** ⭐⭐⭐ ROUND 46 #9 – THE SAME CAREER'S MONEY, READ HONESTLY. A DERIVED VIEW AND NOT A NEW FACT:

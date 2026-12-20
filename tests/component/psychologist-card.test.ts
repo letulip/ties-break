@@ -42,7 +42,6 @@ import {
   hirePsychologist,
   setPsychologistRung,
   toSnapshot,
-  PSYCHOLOGIST_LOCKED_DETAIL,
   // v76 T3 – the year-focus catalogue and the two refusal sentences these cases render. Imported
   // from the engine that authors them, never retyped, so the вычитка moves the draft and the pin.
   PSYCHOLOGIST_FOCUS_DECLINE_REFUSAL,
@@ -55,7 +54,7 @@ import {
 import { ECONOMY } from '../../src/engine/economy'
 import { DEFAULT_PROFILE, type Snapshot } from '../../src/shared/protocol'
 import { formatCents } from '../../src/shared/money'
-import { assertDismissReachable, availableWidth, boxOf, setViewport, DESKTOP, PHONE, TABLET, type Viewport } from './fits'
+import { assertDismissReachable, availableWidth, boxOf, setViewport, DESKTOP, NARROW_PHONE, PHONE, TABLET, type Viewport } from './fits'
 
 /** ⭐ HIS STANDING RULE OF 14.09 – the visual pass is a deliverable, at the wave gate's own parity
  *  widths. 900 is the top of his tablet band and has no entry in `fits.ts`. */
@@ -107,24 +106,57 @@ describe('the psychologist card on screen T', () => {
     wrapper.unmount()
   })
 
-  it('§1 – locked before the professional career, with the engine`s own sentence and no Hire control', async () => {
+  it('§1 – ⚖ 19.12 (r54 step 2) OPEN FROM DAY ONE: all three seats are hireable for a junior, nothing says locked', async () => {
+    // The claim here was «locked before the professional career, no Hire control» – replaced by its positive.
     const { junior } = snapshots()
-    expect(junior.psychologistUnlocked).toBe(false)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function; the card's open state is asserted below by what it renders.
+    expect('psychologistUnlocked' in junior, 'the gate key is off the wire').toBe(false)
     const wrapper = await mountCard(junior)
     const block = wrapper.find(SEAT)
     expect(block.exists(), 'his card renders on the Support staff tab').toBe(true)
-    expect(block.find('.staff-card').classes()).toContain('locked')
-    // The line IS the refusal `hirePsychologist` throws – imported, not retyped, so the two cannot
-    // drift however the вычитка rewrites the draft.
-    expect(block.text()).toContain(PSYCHOLOGIST_LOCKED_DETAIL)
-    expect(block.find('.staff-card').find('button').exists(), 'no control is offered while locked').toBe(false)
-    expect(block.find('.staff-dial').exists(), 'and no roster to choose from either').toBe(false)
+    expect(block.find('.staff-card').classes()).not.toContain('locked')
+    const cards = wrapper.findAll('.staff-block')
+    expect(cards.map((b) => b.find('.staff-card').findAll('button').map((x) => x.text()))).toEqual([['Hire'], ['Hire'], ['Hire']])
+    expect(wrapper.text()).not.toContain('Locked')
+    expect(wrapper.text()).not.toContain('opens a place for')
+    expect(block.find('.staff-dial').exists(), 'and the roster to choose from').toBe(true)
     wrapper.unmount()
+  })
+
+  it('§1b – ⭐ the quiet note «Raises her composure» sits on his card before the professional table, and only there', async () => {
+    // Honest by measurement (specialists-before-pro §5.2): about +7 composure by 18, about one point of wins.
+    const { junior, pro } = snapshots()
+    expect(junior.activeLadder).not.toBe('wta')
+    expect(pro.activeLadder, 'the pro fixture really is on the professional table').toBe('wta')
+    const j = await mountCard(junior)
+    expect(j.find(`${SEAT} .staff-note`).text()).toBe('Raises her composure')
+    expect(j.findAll('.staff-note'), 'only his card carries one').toHaveLength(1)
+    j.unmount()
+    const p = await mountCard(pro)
+    expect(p.find(`${SEAT} .staff-note`).exists()).toBe(false)
+    p.unmount()
+  })
+
+  it('§1c – the note row does not widen the page at 320, and the arm with an unbounded note does', async () => {
+    setViewport(NARROW_PHONE)
+    const { junior } = snapshots()
+    const wrapper = await mountCard(junior, true)
+    const note = wrapper.find(`${SEAT} .staff-note`).element as HTMLElement
+    const room = availableWidth(note, NARROW_PHONE)
+    const declared = (): number => Number.parseFloat(getComputedStyle(note).width)
+    // A plain tab row: it declares no width of its own (NaN for `auto`), so its text wraps inside the card.
+    expect(Number.isNaN(declared()) || declared() <= room, 'the note declares no width wider than the card').toBe(true)
+    expect(getComputedStyle(note).whiteSpace, 'and it may wrap').not.toBe('nowrap')
+    note.style.width = '900px'
+    expect(declared() > room, 'the mutation arm: a 900px note must read as wider than the room, or this test cannot fail').toBe(true)
+    wrapper.unmount()
+    setViewport(DESKTOP)
   })
 
   it('§2 – unlocked and unhired: the snapshot`s retainer, and hiring asks first', async () => {
     const { pro } = snapshots()
-    expect(pro.psychologistUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function; the card's open state is asserted below by what it renders.
+    expect('psychologistUnlocked' in pro, 'the gate key is off the wire').toBe(false)
     const wrapper = await mountCard(pro)
     const block = wrapper.find(SEAT)
     expect(block.text()).toContain(formatCents(pro.psychologistSalaryCents))

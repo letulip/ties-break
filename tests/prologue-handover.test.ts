@@ -231,7 +231,8 @@ describe('⭐⭐ a prologue career and a wizard career are the same SHAPE of wor
       expect(w.onRampCleared, label).toEqual({ itf: false, wta: false })
       expect(w.seasonStartRank, label).toBe(w.kidRank)
       expect(w.ending, label).toBe(null)
-      expect(w.careerTotals, label).toEqual({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 })
+      // ⚠ RE-AIMED 19.12 BY v96 (r54 step 3 – the mother's echoes' facts): the totals open with the three new facts empty.
+      expect(w.careerTotals, label).toEqual({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false })
       expect(w.fundsCents, label).toBeGreaterThan(0)
     }
   })

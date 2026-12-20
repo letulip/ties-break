@@ -179,7 +179,7 @@ const props = withDefaults(
      *  the game has ever created. */
     /** ⭐ v89 (the college scene, T4.3): `collegeTitles` rides the same packet – the copy forks on it
      *  in `src/viz/commentary.ts` and this component still holds no opinion about what may be said. */
-    boothLineage?: { proTitles: number; collegeTitles: number; slams: number } | null
+    boothLineage?: { proTitles: number; collegeTitles: number; slams: number; passedMother?: true } | null
     /** ⭐ ROUND 53 · STEP 6 – what the two have already played (`PendingView.headToHead`), counted by the
      *  engine; this component passes it through. Absent/null is every replay of an old match and every
      *  first meeting: the log and the preview are byte-identical to what they were. */

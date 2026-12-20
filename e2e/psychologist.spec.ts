@@ -225,6 +225,9 @@ test.describe('the psychologist takes the weekly call', () => {
     // ⚠ THE UNLOCK, READ OFF THE SCREEN AND NOT OFF THE MANIFEST. §0 says the career is professional;
     // this says the card AGREES - a locked seat draws the word `Locked` and no control at all, so a
     // live Hire button is the gate having crossed the worker boundary. Arm C reds here.
+    // ⚖ 19.12 (r54 step 2): the gate is gone for juniors too, so this assertion no longer distinguishes a pro
+    // from a junior – it still proves the Hire control is live on a professional card; the claim «locked
+    // before the pro career» is retired (nothing here asserted it of a junior).
     await expect(hire, 'the professional gate has opened on the card itself').toBeEnabled()
     await expect(seat, 'and it is not the locked sentence under his name').toContainText(UNHIRED_LINE)
     await expect(seat, 'his head carries the retainer he would cost').toContainText(

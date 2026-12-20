@@ -1,4 +1,4 @@
-// THE FROZEN CAREERS, THE RUNGS AT THE TOP – v94 down to v85 (v84's rung moved to -late-schemas on 12.10, when r49 №8's v94 made this the eleventh; v83's went the same way on 09.10).
+// THE FROZEN CAREERS, THE RUNGS AT THE TOP – v96 down to v86 (⚠ 19.12 r54 N10: v85's rung moved to -late-schemas when step 3's v96 made this the eleventh – the ratchet's standing cut, bar unmoved; v84's went the same way on 12.10, when r49 №8's v94 did, and v83's on 09.10).
 //
 // ⚠⚠ WHY THIS FILE EXISTS, AND IT IS THE THIRD TIME THIS FAMILY HAS BEEN CUT FOR THE SAME REASON.
 // birpc's RPC window is a hard 60 s and it is not raisable; a file whose tests cross it fails the job
@@ -49,7 +49,6 @@
 import { describe, it, expect } from 'vitest'
 import {
   careerHashAtSchema,
-  PRE_V85,
   PRE_V86,
   PRE_V87,
   PRE_V88,
@@ -59,9 +58,19 @@ import {
   PRE_V92,
   PRE_V93,
   PRE_V94,
+  PRE_V96,
 } from './coachTravelEdgeFixtures'
 
 describe('the byte-identity of a career that does not travel', () => {
+  it('⭐⭐⭐ v96: rolling the schema back to 95 – dropping the three new `careerTotals` keys – returns the v95 CAREER on all three', () => {
+    // ⭐⭐ v96 (round 54, step 3, 19.12) writes `longestLayoff`, `everMasseur` and `everPsychologist` on EVERY world, so the peel really drops
+    // something. ⚠ 19.12 r54 N10: HARVESTED – `PRE_V96`'s three literals were placeholders until the round's close; they are `main`'s v95
+    // `FROZEN` cells, verified live at step 2's `adece116` (the block over `PRE_V96` in tests/coachTravelEdgeFixtures.ts records how).
+    expect(careerHashAtSchema(5, 0, 95), '25k · middle coach · grinder – the verbatim v95 value').toBe(PRE_V96.middleGrinder)
+    expect(careerHashAtSchema(8, 0, 95), '120k · elite coach · grinder – the verbatim v95 value').toBe(PRE_V96.eliteGrinder)
+    expect(careerHashAtSchema(0, 1, 95), '8k · self-coached · player – the verbatim v95 value').toBe(PRE_V96.selfTravelling)
+  })
+
   it('⭐⭐⭐ v94: rolling the schema back to 93 – with nothing to drop, because the step adds no key and no frozen career ever marries – returns the v93 CAREER on all three', () => {
     // ⭐⭐⭐ A RUNG WHOSE PEEL DOES NOTHING, AND THE REASON IS ITS OWN (the v88/v90/v91 shape). v94 (round 49 №8, 12.10 – the wedding-milestone
     // net) adds NO key anywhere: its step backfills a `type: 'wedding'` milestone only where a latched episode lacks one, and an engine-born
@@ -227,32 +236,4 @@ describe('the byte-identity of a career that does not travel', () => {
     expect(careerHashAtSchema(8, 0, 85), '120k · elite coach · grinder – the verbatim v85 value').toBe(PRE_V86.eliteGrinder)
     expect(careerHashAtSchema(0, 1, 85), '8k · self-coached · player – the verbatim v85 value').toBe(PRE_V86.selfTravelling)
   })
-
-  it('⭐⭐⭐ v85: rolling the schema back to 84 – dropping `pregnancy`, `children` and `comeback` – returns the v84 CAREER on all three', () => {
-    // ⭐⭐ AN IDENTITY, v84's OWN KIND, AND THE CASE NAME SAYS SO because the per-key diff proved it
-    // before a constant was touched. v85 appends THREE world keys – `pregnancy` and `children`, the
-    // pregnancy and the return (wave 8 T1), and `comeback`, the week she came back and the freeze she
-    // came back with (added to this same version after gate 2) – and `createWorld` writes them `null`,
-    // `[]` and `null`.
-    //
-    // ⚠⚠ THE WRITER SET IS THE WHOLE ARGUMENT, and on this rung it is still EMPTY FOR THESE CELLS,
-    // although it is no longer empty on the tree: T2 has landed and `rollPregnancy` writes
-    // `world.pregnancy`. That makes the SECOND half of the argument the load-bearing one, and it is
-    // the half a later reader should lean on anyway – the walk stops at 156 weeks, age 16.6, the
-    // hazard's window opens at 24 and marriage is the door, so a frozen career can never reach a
-    // latch, let alone a pregnancy, a birth or a return. A red HERE beside a green freeze means a
-    // pregnancy reached a sixteen-year-old, which the age window forbids. ⚠ `comeback` keeps the
-    // stronger half too, for as long as T6 is unwritten: nothing on this tree can set it at all.
-    //
-    // ⚠ THE MEASUREMENT is in the two blocks over `PRE_V85` in tests/coachTravelEdgeFixtures.ts –
-    // three keys moved per cell at T1 and ONE more at T2½, nothing else on either pass, `rngMain`
-    // byte-identical everywhere, and `careerHashAtSchema(·, ·, 84)` reproduced the three shipped v84
-    // `FROZEN` constants character for character BOTH TIMES: once with the bump in the tree, and
-    // again with the third key in it.
-    expect(careerHashAtSchema(5, 0, 84), '25k · middle coach · grinder – the verbatim v84 value').toBe(PRE_V85.middleGrinder)
-    expect(careerHashAtSchema(8, 0, 84), '120k · elite coach · grinder – the verbatim v84 value').toBe(PRE_V85.eliteGrinder)
-    expect(careerHashAtSchema(0, 1, 84), '8k · self-coached · player – the verbatim v84 value').toBe(PRE_V85.selfTravelling)
-  })
-
-
 })

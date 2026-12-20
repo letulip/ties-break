@@ -53,7 +53,7 @@ export function dynastyOf(seed: string, over: Partial<DynastyHandover['motherCar
     motherCountry: 'PL',
     childBirthdays: [{ month: 7, day: 2 }],
     motherTemperament: 'sunny',
-    motherCareer: { titles: 5, proTitles: 0, collegeTitles: 0, bestRank: 4, slams: 1, endedWeek: 900, endingKind: 'college', ...over },
+    motherCareer: { titles: 5, proTitles: 0, collegeTitles: 0, bestRank: 4, slams: 1, endedWeek: 900, endingKind: 'college', longestLayoff: null, hadMasseur: false, hadPsychologist: false, kitHouse: null, adHouses: [], academyStage: null, ...over },
   }
   return createWorld(seed, DEFAULT_PROFILE, 'c-a', undefined, block)
 }

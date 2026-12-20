@@ -18,6 +18,7 @@
 // ⚠ `rankingDeltaSuffix` TRAVELS WITH ITS ONE CALLER and stays on the barrel: it is the sentence
 // `finalizeTournament` appends to a summary, and it is exported because the tests and the ladder's
 // own copy pins read it.
+import { markMotherEchoTitle } from './motherEcho'
 import { formatShortName } from '../../shared/format'
 import { weekLabel } from '../../shared/dates'
 import { formatCents } from '../../shared/money'
@@ -711,6 +712,8 @@ function finalizeTournament(world: WorldState): void {
   }
   // D10: the durable ledger remembers the FIRST title and the FIRST final per tier, at the moment
   // they land. A title week captures both – reaching the final is part of winning it.
+  // ⭐ r54 step 4: BEFORE the capture, so «first» is read off the ledger as it stood (world/motherEcho.ts).
+  markMotherEchoTitle(world, event.tier, kidFinish)
   if (kidFinish === 0) captureMilestone(world, { type: 'title', week: world.week, tier: event.tier })
   if (kidFinish <= 1) captureMilestone(world, { type: 'final', week: world.week, tier: event.tier })
   if (

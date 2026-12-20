@@ -237,7 +237,7 @@ function forkSnapshot(): Snapshot {
     week: 265,
     kidRank: 88,
     fundsCents: 1234_00,
-    careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 }, careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }),
+    careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 }, careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
     fork: {
       askedWeek: 265,
       ageYears: 19,

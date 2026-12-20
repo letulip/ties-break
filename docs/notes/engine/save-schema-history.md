@@ -1220,3 +1220,25 @@ The version-by-version chronicle that stood above `SAVE_SCHEMA_VERSION` in `src/
 // tests/fixtures/saves/README.md, docs/context/saves-and-worker.md's mechanically-checked schema sentence, the e2e fixtures (re-stamped) and the frozen-career family: `PRE_V93`, the eleven re-stamped
 // live cells and the v93 case in tests/coach-travel-edge-recent-schemas.test.ts (whose v83 rung moved to -late-schemas, the standing cut).
 ```
+
+## v96 – the mother's echoes' facts
+
+```ts
+// ⭐⭐ v96 – THE MOTHER'S ECHOES' FACTS, ONE STEP (ROUND 54, STEP 3, 19.12; docs/specs/mother-echoes-2026-12.md §9). Succession S1's precedent: ONE bump
+// carrying every persisted fact the wave's later steps read, so steps 4–8 add no second bump. NO behaviour and NO string rides on it.
+//   `CareerTotals` +longestLayoff: { weeks; kind; week } | null – written in injury.ts's recovery branch beside the history row, only when the weeks
+//                  she was actually out BEAT the record (a tie keeps the earlier). It exists because `injuryHistory` is pruned to twenty rows: measured
+//                  18.12, the true longest layoff was already gone from the kept rows in 2 careers of 180.
+//                  +everMasseur / +everPsychologist: boolean – set inside `hireMasseur` / `hirePsychologist` on a hire, never cleared by a release.
+//   `DynastyHandover.motherCareer` (and so `DynastyRecord`) +longestLayoff {weeks, kind} | null, +hadMasseur, +hadPsychologist, +kitHouse (her LAST signed
+//                  kit letter's brand), +adHouses (the distinct signed ad brands, sorted), +academyStage (the best DELIVERED academy rung) – all read
+//                  by `dynastyHandoverOf`; `plainDynasty` in stores/game.ts carries them across the wire field by field.
+//   `AdOfferTerms` +returnAfter?: { refusedWeek; result: 'title' | 'rank' } – declared for step 7, written by nobody yet; absent = an ordinary letter.
+// The migration: `longestLayoff` from the longest row of WHAT SURVIVED in `injuryHistory` (wrong in about one career in a hundred, and then short),
+// the «ever» flags from the live ones, and a daughter's `motherCareer` gets null / false / false / null / [] / null – her echoes do not fire.
+// ⚠ ZERO DRAWS – facts written at their choke points; the frozen MAIN capture (41550 / e6b0c709) is untouched.
+//
+// Full move: `SAVE_SCHEMA_VERSION` in world/state.ts, the v95 -> v96 step in migrations.ts, tests/fixtures/saves/v96.json, its row in
+// tests/fixtures/saves/README.md, docs/context/saves-and-worker.md's schema sentence, the e2e fixtures (regenerated) and the coach-travel rung
+// `PRE_V96` (the peel in `careerHashAtSchema` is in; its three literals and the live `FROZEN` re-stamp are the architect's harvest at the close).
+```

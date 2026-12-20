@@ -61,8 +61,8 @@ function viewWith(scroll: ScrollSeason[]): EndingView {
     closing: albumPage(7),
     scroll,
     handoff: { childBorn: false, freshCapitalFork: true, resumesWeek: null, resumesAgeYears: null },
-    totals: { earnedCents: 10000, spentCents: 5000000, prizeCents: 0, weeksLostToInjury: 0 },
-    money: moneyOf({ earnedCents: 10000, spentCents: 5000000, prizeCents: 0, weeksLostToInjury: 0 }),
+    totals: { earnedCents: 10000, spentCents: 5000000, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false },
+    money: moneyOf({ earnedCents: 10000, spentCents: 5000000, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
     seasonsPlayed: 5, bestRank: 88, bestRankTrack: 'wta', titles: 2, oneMoreYearCount: 0,
     academy: null, lifetimeDeal: null, college: null, dynasty: dynastyOf(),
   } as EndingView

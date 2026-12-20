@@ -928,6 +928,8 @@ export interface CommentaryLineage {
   collegeTitles: number
   /** the slam shelf alone, out of the cabinet */
   slams: number
+  /** ⭐ r54 step 4 – her own best WTA rank is strictly better than her mother's. Present only when true; the booth then speaks `BOOTH_LINEAGE_PASSED` INSTEAD of the pool the cabinet picks. */
+  passedMother?: true
 }
 
 /** «Дочь той самой», when the cabinet is real. DRAFTS for his pass – new strings, written once.
@@ -966,6 +968,15 @@ const BOOTH_LINEAGE_COLLEGE: readonly ((who: string) => Line)[] = [
   (who) => line(cp`${who} is not the first in her family to walk out here. Her mother came through the college game, and won it on the way.`),
 ]
 
+/** ⭐ r54 step 4 (round 54, docs/specs/mother-echoes-2026-12.md §4.2) – «SHE HAS GONE PAST HER MOTHER», DRAFTS for his pass. The booth speaks to the PUBLIC, so here – and only here with the papers – the
+ *  mother is «her mother» in the third person. It REPLACES the cabinet's pool once her best WTA rank is strictly better than her mother's (`passedMother`), never adds a second remark, and says only
+ *  what the two numbers license: not one line names the mother or claims a title. */
+const BOOTH_LINEAGE_PASSED: readonly ((who: string) => Line)[] = [
+  (who) => line(cp`${who} has gone past her mother's best ranking now. The name on the board has not stood this high before.`),
+  (who) => line(cp`Her mother's best ranking is behind ${who} now. The family name keeps moving up.`),
+  (who) => line(cp`${who} has been ranked higher than her mother ever was.`),
+]
+
 /** Which of the THREE the facts license – the fork the packet exists for.
  *
  *  ⚠⚠ THE ORDER IS THE CLAIM AND NOT A STYLE: `proTitles` FIRST, so a mother who has both cabinets is
@@ -983,6 +994,7 @@ export interface CommentaryRivalry {
 }
 
 export function boothLineageLines(ctx: CommentaryLineage): readonly ((who: string) => Line)[] {
+  if (ctx.passedMother) return BOOTH_LINEAGE_PASSED
   if (ctx.proTitles > 0) return BOOTH_LINEAGE_TITLED
   if (ctx.collegeTitles > 0) return BOOTH_LINEAGE_COLLEGE
   return BOOTH_LINEAGE_KNOWN

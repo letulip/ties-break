@@ -38,7 +38,7 @@ import { nextTick } from 'vue'
 import '../../src/style.css'
 import CoachMarketScreen from '../../src/components/screens/CoachMarketScreen.vue'
 import { useGameStore } from '../../src/stores/game'
-import { createWorld, hireSparring, setSparringRung, toSnapshot, SPARRING_LOCKED_DETAIL } from '../../src/engine/world'
+import { createWorld, hireSparring, setSparringRung, toSnapshot } from '../../src/engine/world'
 import { ECONOMY } from '../../src/engine/economy'
 import { DEFAULT_PROFILE, type Snapshot } from '../../src/shared/protocol'
 import { formatCents } from '../../src/shared/money'
@@ -86,25 +86,25 @@ describe('the hitting partner`s card on screen T', () => {
     wrapper.unmount()
   })
 
-  it('§1 – locked before the professional career, with the engine`s own sentence and no controls', async () => {
+  it('§1 – ⚖ 19.12 (r54 step 2) OPEN FROM DAY ONE: a junior sees the Hire control, the dial and nothing locked', async () => {
+    // The claim here was «locked before the professional career, no controls» – replaced by its positive.
     const { junior } = snapshots()
-    expect(junior.sparringUnlocked).toBe(false)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function; the card's open state is asserted below by what it renders.
+    expect('sparringUnlocked' in junior, 'the gate key is off the wire').toBe(false)
     const wrapper = await mountCard(junior)
     const block = wrapper.find(SEAT)
     expect(block.exists(), 'his card renders on the Support staff tab').toBe(true)
-    expect(block.find('.staff-card').classes()).toContain('locked')
-    // The line IS the refusal `hireSparring` throws – imported, not retyped, so the two cannot drift
-    // however the вычитка rewrites the draft.
-    expect(block.text()).toContain(SPARRING_LOCKED_DETAIL)
-    expect(block.find('.staff-card').find('button').exists(), 'no control while locked').toBe(false)
-    expect(block.find('.staff-dial').exists(), 'and no ladder to choose from').toBe(false)
-    expect(block.find('.staff-travel').exists(), 'and nothing to send anywhere').toBe(false)
+    expect(block.find('.staff-card').classes()).not.toContain('locked')
+    expect(block.text()).not.toContain('Locked')
+    expect(block.find('.staff-card').findAll('button').map((b) => b.text())).toEqual(['Hire'])
+    expect(block.find('.staff-dial').exists(), 'and the ladder to choose from').toBe(true)
     wrapper.unmount()
   })
 
   it('§2 – unlocked and unhired: the snapshot`s contract, and hiring asks first', async () => {
     const { pro } = snapshots()
-    expect(pro.sparringUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function; the card's open state is asserted below by what it renders.
+    expect('sparringUnlocked' in pro, 'the gate key is off the wire').toBe(false)
     const wrapper = await mountCard(pro)
     const block = wrapper.find(SEAT)
     expect(block.text()).toContain(formatCents(pro.sparringSalaryCents))

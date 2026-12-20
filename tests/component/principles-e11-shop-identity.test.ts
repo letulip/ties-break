@@ -1,3 +1,7 @@
+// ⚠ RE-RECORDED 19.12.2026 (r54 close, architect): the shop record moved on the `pro*` and `parting*` arms ONLY, and the reason is the
+// careers under them, not the screens: N11 regenerated the e2e fixtures at schema v96 (`e2e-pro-49`, `e2e-parting-10` – other seeds, other
+// weeks, other letters and prices). Checked before recording: no arm that kept its career changed a leaf, and the rule under test –
+// the region renders identically off both sources – held on the new careers.
 // =================================================================================================
 // E-11 RENDER IDENTITY – the net that lets the Money shop leave MoneyScreen.vue (T6.3, W6)
 // =================================================================================================

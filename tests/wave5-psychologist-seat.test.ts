@@ -102,7 +102,6 @@ import {
   CAREER_ENDED_REFUSAL,
   COLLEGE_FREEZE_REFUSAL,
   PSYCHOLOGIST_CHANGE_KEY,
-  PSYCHOLOGIST_LOCKED_DETAIL,
   createWorld,
   hirePsychologist,
   masseurWorksInWeek,
@@ -144,19 +143,19 @@ function salaryRows(world: WorldState) {
 // A. THE GATE, THE GUARDS AND THE DIAL
 // =================================================================================================
 describe('wave 5 T2 A – the hire, the gate and the roster dial', () => {
-  it('⭐ the door is the MASSEUR`S DOOR – her first counting W-series result, and not a second gate', () => {
-    expect(psychologistUnlocked(junior('psy-gate-junior'))).toBe(false)
+  // ⚖ 19.12.2026 (r54 step 2) – THE TWO TESTS HERE CLAIMED «THE MASSEUR'S DOOR, LOCKED FOR A JUNIOR» and
+  // «a junior cannot hire, the refusal is the card sentence». The gate is gone (owner: «мы не запрещаем,
+  // а просто говорим честно, что есть»), so they are REPLACED by their positives.
+  it('⭐ the door is open for a junior and for a professional alike', () => {
+    expect(psychologistUnlocked(junior('psy-gate-junior'))).toBe(true)
     expect(psychologistUnlocked(pro('psy-gate-pro'))).toBe(true)
   })
 
-  it('⭐ a junior career cannot hire, and the refusal IS the sentence the card prints', () => {
-    const world = junior('psy-locked')
-    expect(() => hirePsychologist(world, true)).toThrow(PSYCHOLOGIST_LOCKED_DETAIL)
-    expect(world.psychologistHired, 'and the refusal left nothing behind').toBe(false)
-    // The R10-16 one-story doctrine, as an identity rather than as a prose assertion: whatever the
-    // вычитка makes of this draft, the thrown sentence and the exported constant are one string.
-    expect(PSYCHOLOGIST_LOCKED_DETAIL.length, 'the constant is real, so the throw above is not vacuous')
-      .toBeGreaterThan(0)
+  it('⭐ a fresh junior hires the psychologist and the weekly bill carries his salary', () => {
+    const world = junior('psy-open-junior')
+    hirePsychologist(world, true)
+    expect(world.psychologistHired).toBe(true)
+    expect(psychologistWeeklyCents(world), 'the bill carries his cost').toBeGreaterThan(0)
   })
 
   it('⭐ the hire writes ONE kept, tagged row – the coach`s COACH_CHANGE_KEY trick, week in the key', () => {
@@ -204,7 +203,6 @@ describe('wave 5 T2 A – the hire, the gate and the roster dial', () => {
     const world = pro('psy-fire-always')
     hirePsychologist(world, true)
     world.bestFinishByTier = { ...world.bestFinishByTier, w15: undefined } as WorldState['bestFinishByTier']
-    expect(psychologistUnlocked(world), 'the gate really is shut in this fixture').toBe(false)
     expect(() => hirePsychologist(world, false)).not.toThrow()
     expect(world.psychologistHired).toBe(false)
   })
@@ -608,7 +606,9 @@ describe('wave 5 T2 D – the household strip follows the payroll', () => {
     const world = pro('psy-snapshot-facts')
     const idle = toSnapshot(world)
     expect(idle.psychologistHired).toBe(false)
-    expect(idle.psychologistUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function.
+    expect('psychologistUnlocked' in idle, 'the gate key is off the wire').toBe(false)
+    expect(psychologistUnlocked(world)).toBe(true)
     expect(idle.psychologistRung).toBe(ECONOMY.psychologist.defaultRung)
     expect(idle.psychologistSalaryCents).toBe(
       ECONOMY.psychologist.rungs[ECONOMY.psychologist.defaultRung].salaryCents,
@@ -619,7 +619,8 @@ describe('wave 5 T2 D – the household strip follows the payroll', () => {
     expect(idle.psychologistFocus, 'nobody has been asked what the year is for').toBeNull()
     expect(idle.psychologistFocusOpen, 'and nothing is on offer without a hire').toEqual([])
     expect(idle.psychologistFocusDetail, '...so the row has nothing to explain').toBe('')
-    expect(toSnapshot(junior('psy-snapshot-junior')).psychologistUnlocked, 'and the gate reaches the wire').toBe(false)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function (the junior arm was step 2's «reaches the wire»; the open gate is the engine's claim).
+    expect(psychologistUnlocked(junior('psy-snapshot-junior')), 'and the gate is open for a junior (19.12)').toBe(true)
 
     hirePsychologist(world, true)
     setPsychologistRung(world, 2)

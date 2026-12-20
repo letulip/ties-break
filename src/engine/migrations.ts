@@ -3462,6 +3462,47 @@ export function migrateSave(raw: unknown): WorldState {
     v = 95
   }
 
+  // ⭐⭐ v95 -> v96 – THE MOTHER'S ECHOES, THEIR FACTS DECLARED IN ONE STEP (round 54, step 3, 19.12;
+  // docs/specs/mother-echoes-2026-12.md §9). Succession S1's precedent: ONE bump carrying every persisted fact the
+  // wave's later steps read, so no later step owes a second.
+  //   `careerTotals.longestLayoff` -> the longest row of WHAT SURVIVED in `injuryHistory` (pruned to twenty), the
+  //                                   earlier row on a tie, null when the list is empty. ⚠ HONEST, NOT EXACT: measured
+  //                                   18.12, the true longest layoff was already gone from the kept rows in 2 careers of
+  //                                   180 – wrong in about one career in a hundred, and then short, never long.
+  //   `careerTotals.everMasseur` / `everPsychologist` -> the live flags. A specialist hired and released before v96 is
+  //                                   not recoverable from anything persisted; the flag is what survived.
+  //   `dynasty.motherCareer` (a daughter's save) -> null / false / false / null / [] / null. The mother's save may be
+  //                                   gone, so unknown is unknown: the echoes simply do not fire for a dynasty begun
+  //                                   before v96.
+  // ⚠ LITERALS ONLY (the house rule – a shipped step never re-reads a constant), `??=` so it is idempotent, and ZERO
+  // DRAWS: MAIN cannot move (41550 / e6b0c709).
+  if (v === 95) {
+    const totals = save.careerTotals as Record<string, unknown> | undefined
+    if (totals && typeof totals === 'object') {
+      let longest: { weeks: number; kind: string; week: number } | null = null
+      for (const row of Array.isArray(save.injuryHistory) ? (save.injuryHistory as { kind?: unknown; week?: unknown; weeksOut?: unknown }[]) : []) {
+        if (!row || typeof row.weeksOut !== 'number' || typeof row.week !== 'number') continue
+        if (longest === null || row.weeksOut > longest.weeks) {
+          longest = { weeks: row.weeksOut, kind: typeof row.kind === 'string' ? row.kind : '', week: row.week }
+        }
+      }
+      totals.longestLayoff ??= longest
+      totals.everMasseur ??= save.masseurHired === true
+      totals.everPsychologist ??= save.psychologistHired === true
+    }
+    const dynasty = save.dynasty as { motherCareer?: Record<string, unknown> } | null | undefined
+    if (dynasty && typeof dynasty === 'object' && dynasty.motherCareer && typeof dynasty.motherCareer === 'object') {
+      const mc = dynasty.motherCareer
+      mc.longestLayoff ??= null
+      mc.hadMasseur ??= false
+      mc.hadPsychologist ??= false
+      mc.kitHouse ??= null
+      mc.adHouses ??= []
+      mc.academyStage ??= null
+    }
+    v = 96
+  }
+
   if (v !== SAVE_SCHEMA_VERSION) {
     throw new Error(`Save schema ${v} is newer than supported ${SAVE_SCHEMA_VERSION}`)
   }

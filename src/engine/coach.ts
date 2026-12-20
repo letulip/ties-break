@@ -453,6 +453,8 @@ export function weeklyBillSplit(input: {
   corridor?: number
   /** the week's own jitter as a multiplier; 1 = the quote */
   jitter?: number
+  /** ⭐ r54 step 8 – the share off the COURT half only (`herCourtsDiscount`, world/herCourts.ts); 0 or absent = the old bill to the cent */
+  courtShareOff?: number
 }): WeeklyBillSplit {
   // ⚠ THE SPLIT TAKES THE CORRIDOR ONCE AND BOTH LINES RIDE IT (round 41 P1 changes nothing here):
   // the rung decides whether there is a corridor at all, and `coach + facility === total` survives
@@ -464,7 +466,14 @@ export function weeklyBillSplit(input: {
     Math.round(coachWeeklyCents(rate, input.plan, input.background, input.tier, corridor) * jitter)
   const totalCents = at(input.rateCents)
   const facilityCents = Math.min(totalCents, at(facilityRateCents(input.ageYears, input.tier)))
-  return { totalCents, coachCents: totalCents - facilityCents, facilityCents }
+  const coachCents = totalCents - facilityCents
+  // ⭐ r54 step 8 – HER MOTHER'S COURTS. The share comes off the court and nothing else: his labour is
+  // the remainder of the UNDISCOUNTED bill, so it is byte-identical with and without, and the total is
+  // re-summed so `coach + facility === total` still holds. At 0 this is the line above to the cent.
+  const off = input.courtShareOff ?? 0
+  if (off <= 0) return { totalCents, coachCents, facilityCents }
+  const courtCents = Math.round(facilityCents * (1 - off))
+  return { totalCents: coachCents + courtCents, coachCents, facilityCents: courtCents }
 }
 
 /** The [lo, hi] weekly bill ONE rate can produce here - what the family's own coaching line will

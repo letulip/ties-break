@@ -236,7 +236,7 @@ describe('college scene T4 B2 – v89, the back-fill and the corpus that cannot 
       raisedOnTour: true,
       motherName: { first: 'Vera', last: 'Martin' },
       motherTemperament: 'quiet',
-      motherCareer: { titles: 4, proTitles: 2, bestRank: 11, slams: 0, endedWeek: 812, endingKind: 'family' },
+      motherCareer: { titles: 4, proTitles: 2, bestRank: 11, slams: 0, endedWeek: 812, endingKind: 'family', longestLayoff: null, hadMasseur: false, hadPsychologist: false, kitHouse: null, adHouses: [], academyStage: null },
     }
     const save = JSON.parse(readFileSync(`${SAVES}/v88.json`, 'utf8'))
     save.dynasty = JSON.parse(JSON.stringify(carried))
@@ -263,7 +263,7 @@ describe('college scene T4 B2 – v89, the back-fill and the corpus that cannot 
       raisedOnTour: false,
       motherName: { first: 'Vera', last: 'Martin' },
       motherTemperament: 'sunny',
-      motherCareer: { titles: 0, proTitles: 0, collegeTitles: 3, bestRank: 40, slams: 0, endedWeek: 700, endingKind: 'college' },
+      motherCareer: { titles: 0, proTitles: 0, collegeTitles: 3, bestRank: 40, slams: 0, endedWeek: 700, endingKind: 'college', longestLayoff: null, hadMasseur: false, hadPsychologist: false, kitHouse: null, adHouses: [], academyStage: null },
     }
     const migrated = rec(migrateSave(save))
     const career = (migrated.dynasty as { motherCareer: { collegeTitles: number } }).motherCareer
@@ -321,7 +321,7 @@ describe('college scene T4 B3 – the booth\'s third arm, INSIDE the shipped lic
       motherCountry: 'US',
       childBirthdays: [],
       motherTemperament: 'sunny',
-      motherCareer: { titles: 0, proTitles: 0, collegeTitles: 3, bestRank: null, slams: 0, endedWeek: 900, endingKind: 'college' },
+      motherCareer: { titles: 0, proTitles: 0, collegeTitles: 3, bestRank: null, slams: 0, endedWeek: 900, endingKind: 'college', longestLayoff: null, hadMasseur: false, hadPsychologist: false, kitHouse: null, adHouses: [], academyStage: null },
     })
     expect(lineageLicensed(world), 'three student titles and a career the press never saw').toBe(false)
     for (const tier of ['local', 'w15', 'wta1000', 'slam'] as const) {
@@ -342,7 +342,7 @@ describe('college scene T4 B3 – the booth\'s third arm, INSIDE the shipped lic
       motherCountry: 'US',
       childBirthdays: [],
       motherTemperament: 'sunny',
-      motherCareer: { titles: 0, proTitles: 0, collegeTitles: 1, bestRank: 12, slams: 0, endedWeek: 900, endingKind: 'natural' },
+      motherCareer: { titles: 0, proTitles: 0, collegeTitles: 1, bestRank: 12, slams: 0, endedWeek: 900, endingKind: 'natural', longestLayoff: null, hadMasseur: false, hadPsychologist: false, kitHouse: null, adHouses: [], academyStage: null },
     })
     expect(lineageLicensed(world), 'the ranking is the licence, unchanged').toBe(true)
     const packet = boothLineageAt(world, 'slam')

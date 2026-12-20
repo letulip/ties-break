@@ -61,7 +61,6 @@ import {
   sparringWeeklyCents,
   sparringWorksThisWeek,
   SPARRING_CHANGE_KEY,
-  SPARRING_LOCKED_DETAIL,
   SPARRING_RECEIPT,
   toSnapshot,
 } from '../src/engine/world'
@@ -290,10 +289,13 @@ describe('§4 the sparring partner – one channel, and the fence around it', ()
     }
   })
 
-  it('the gate, the refusal and the dial are all the engine`s (R10-16)', () => {
+  it('the gate (open from day one, 19.12), the dial and the price are all the engine`s (R10-16)', () => {
+    // ⚖ 19.12.2026 (r54 step 2): this line claimed «a junior is locked, and the refusal is the card sentence».
+    // The gate is gone; the claim is REPLACED by its positive – a fresh junior hires him.
     const junior = createWorld('sparring-gate', DEFAULT_PROFILE)
-    expect(sparringUnlocked(junior)).toBe(false)
-    expect(() => hireSparring(junior, true)).toThrow(SPARRING_LOCKED_DETAIL)
+    expect(sparringUnlocked(junior)).toBe(true)
+    hireSparring(junior, true)
+    expect(junior.sparringHired).toBe(true)
     const pro = besideEliteCoach('sparring-gate-2')
     expect(sparringUnlocked(pro)).toBe(true)
     hireSparring(pro, true)
@@ -315,7 +317,9 @@ describe('§4 the sparring partner – one channel, and the fence around it', ()
     setSparringRung(world, 0)
     const snap = toSnapshot(world)
     expect(snap.sparringHired).toBe(true)
-    expect(snap.sparringUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function.
+    expect('sparringUnlocked' in snap, 'the gate key is off the wire').toBe(false)
+    expect(sparringUnlocked(world)).toBe(true)
     expect(snap.sparringRung).toBe(0)
     expect(snap.sparringTravels).toBe(false)
     expect(snap.sparringSalaryCents).toBe(ECONOMY.sparring.rungs[0].weeklyCents)
@@ -386,7 +390,8 @@ describe('§6 the schema move – v80', () => {
     // ⚠ AND AGAIN AT v93 (09.10, the localization rig L3-0): the head moved, the form half below did not.
     // ⚠ AND AGAIN AT v94 (12.10, round 49 №8 – the wedding-milestone net): the head moved, the form half below did not.
     // ⚠ AND AGAIN AT v95 (22.10, r53 M9 – `nameKnownWeek` on the love-episode rows): the head moved, the form half below did not.
-    expect(SAVE_SCHEMA_VERSION).toBe(95)
+    // ⚠ AND AGAIN AT v96 (19.12, r54 step 3 – the mother's echoes' facts: three `careerTotals` keys, six `motherCareer` ones): the head moved; nothing this pin is about did.
+    expect(SAVE_SCHEMA_VERSION).toBe(96)
     expect(createWorld('form-schema', DEFAULT_PROFILE).form).toBe(0)
   })
 
@@ -461,8 +466,8 @@ describe('§7 his 17.09 copy review – one vocabulary for the seat, and it is t
     hireSparring(world, false)
     resolveSparring(world, false)
     const said = world.events.map((e) => e.text)
-    said.push(SPARRING_LOCKED_DETAIL, SPARRING_RECEIPT)
-    // Not vacuous: six writes above, and the two constants.
+    said.push(SPARRING_RECEIPT)
+    // Not vacuous: six writes above, and the constant.
     expect(said.length, 'the gather really gathered something').toBeGreaterThan(6)
     return said
   }
@@ -602,7 +607,8 @@ describe('§8 his 17.09 review – the seat stands down without leaving, and the
     // assertion about the sentence would still pass. `sparringUnlocked` reads the never-pruned W mark,
     // so the door cannot close behind her – asserted here rather than trusted to a docblock.
     expect(sparringUnlocked(world), 'the gate does not close behind a college career').toBe(true)
-    expect(toSnapshot(world).sparringUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function.
+    expect('sparringUnlocked' in toSnapshot(world), 'the gate key is off the wire').toBe(false)
   })
 
   it('⭐ a booked family week stands him down too (ruling J – pay nothing, receive nothing)', () => {

@@ -230,11 +230,27 @@ async function passLifeMoment(page: Page): Promise<void> {
   if (await go.isVisible().catch(() => false)) await go.click()
 }
 
+/** ⚠ 19.12 r54 N11 – THE FORK IS A SECOND CARD OF THE SAME BOUNDARY. The `engaged` fixture was regenerated
+ *  at v96 and now sits at twenty-nine, the age the retirement question is first asked
+ *  («Is there another year in this?»), so the first season boundary inside this eight-week walk raises
+ *  it behind the wrap-up and `Proceed to Home` sat under it. The fixture's age moved; the product did
+ *  not. «One more year» is the answer that keeps the walk going. Identity is in the locator (the dialog carries no accessible name of its own, so it is found by its heading's text). */
+async function passRetirementFork(page: Page): Promise<void> {
+  const fork = page.getByRole('dialog').filter({ hasText: 'Is there another year in this?' })
+  if (!(await fork.isVisible().catch(() => false))) return
+  await page.getByRole('button', { name: /^One more year/ }).click()
+  await expect(fork).toHaveCount(0)
+}
+
 async function advanceOneWeek(page: Page, to: number): Promise<void> {
   await expect(weekButton(page)).toBeEnabled()
   await weekButton(page).click()
   await expect(page.getByRole('region', { name: /^Week story/ })).toBeVisible()
-  await passSeasonWrapUp(page)
+  // ⚠ 19.12 r54 N11 – the two season-boundary cards come in either order, so each is offered twice.
+  for (let round = 0; round < 2; round++) {
+    await passSeasonWrapUp(page)
+    await passRetirementFork(page)
+  }
   await passLifeMoment(page)
   await page.getByRole('button', { name: 'Proceed to Home' }).click()
   await expect(page.getByText(onScreenWeek(to))).toBeVisible()

@@ -42,7 +42,6 @@ import { hiredCoachWeeklyCents, pedigreeTradeInChair } from './coachDeal'
 import { ECONOMY } from '../economy'
 import { addEvent } from './ledger'
 import { guardNotEnded } from './constants'
-import { activeLadderOf } from './ladder'
 import { inCollege } from './college'
 import { vacationForWeek } from './bookings'
 import type { WorldState } from '../world'
@@ -51,30 +50,19 @@ import { cp } from '../../shared/i18n'
 /** THE GATE: he joins a professional operation – the masseur's and the psychologist's own boundary,
  *  quoted rather than re-argued («эти специалисты могут открываться в про карьере»). Her first
  *  counting W-series result makes the professional table her table (`activeLadderOf` reads the
- *  never-pruned mark), so the gate can never close behind a layoff or a pruned window. */
-export function sparringUnlocked(world: WorldState): boolean {
-  return activeLadderOf(world) === 'wta'
+ *  never-pruned mark), so the gate can never close behind a layoff or a pruned window.
+ *
+ *  ⚖ 19.12.2026 – SUPERSEDED, THE GATE IS OPEN FROM DAY ONE (r54 step 2). His sentence: «Деньги-то у
+ *  человека есть, мы же не можем запретить их тратить… Доступ открыт, хочешь – нанимай»
+ *  (docs/specs/specialists-before-pro-2026-12.md §1, §7; measured in §5.1–5.2). The function and its
+ *  name STAY because the barrel surface (`principles-a03-barrel-surface`) and the snapshot's key set
+ *  (D-P8) are frozen – they now simply answer `true`. The history above is kept as the reasoning it
+ *  replaced: the door was «her first counting W-series result», read through `activeLadderOf`. */
+export function sparringUnlocked(_world: WorldState): boolean {
+  return true
 }
 
-/** The refusal, written once – the card prints it and `hireSparring` throws it, so the disabled
- *  state and the refused click can never tell two stories (the R10-16 doctrine).
- *
- *  ⭐⭐ HIS SENTENCE, FROM THE 17.09 COPY REVIEW, AND «COUNTING» SURVIVED A CHECK HE ASKED FOR. He
- *  offered a longer form for the case where «counting» is internal terminology the player has never
- *  been taught – and it is not: `CountingResultsTable` is a real table on the Stats screen and on the
- *  Kid screen, titled «… counting results» in the player's own vocabulary, and `world/mandatory.ts`
- *  uses the phrase in a sentence the player reads. So the SHORT form ships.
- *
- *  ⭐⭐ AND THE TWO SIBLINGS ARE THIS SHAPE NOW TOO – HE OPENED THE PASS THE SAME DAY. This block used
- *  to record the opposite and is kept as an amendment rather than deleted, because the sequence is
- *  the point: the line shipped DIFFERENT from `world/masseur.ts` and `world/psychologist.ts`, which
- *  both carried «joins a professional operation»; the difference was reported to him rather than
- *  evened out by an agent, since invariant 4 forbids touching shipped copy on a task that did not
- *  ask; and his own wider note («the review could be applied to our existing letters too») then
- *  arrived as the ask. The three seats now open with one sentence each in one shape, and this one
- *  was the pattern the other two were written to. */
-export const SPARRING_LOCKED_DETAIL =
-  'Her first counting W-series result opens a place for a hitting partner.'
+/* ⚖ 19.12.2026 (r54 step 2): `SPARRING_LOCKED_DETAIL` – «Her first counting W-series result opens a place for a hitting partner.» – is retired with its gate; nothing throws or prints it now. */
 
 /** The tag on a sparring-change event – `MASSEUR_CHANGE_KEY`'s pattern, week in the key so two
  *  changes can never collide. Kept and tagged, so «when did this arrangement start» stays a read
@@ -90,7 +78,6 @@ export function hireSparring(world: WorldState, hire: boolean): void {
   // ⚠ W2-ENDINGS: the engine re-validates every command, because the worker is not the gate.
   guardNotEnded(world)
   if ((world.sparringHired ?? false) === hire) return
-  if (hire && !sparringUnlocked(world)) throw new Error(SPARRING_LOCKED_DETAIL)
   world.sparringHired = hire
   addEvent(world, {
     week: world.week,

@@ -23,9 +23,7 @@ import { COLLEGE_LEAGUE, leagueExitLabel } from '../../src/engine/collegeLeague'
 import { COLLEGE_TIER_NAME } from '../../src/engine/collegeOffer'
 import { ECONOMY } from '../../src/engine/economy'
 import { NATIONAL_TEAM } from '../../src/engine/nationalTeam'
-import { MASSEUR_LOCKED_DETAIL } from '../../src/engine/world/masseur'
-import { PSYCHOLOGIST_LOCKED_DETAIL, PSY_FOCUS_LABEL, PSY_FOCUS_LINE } from '../../src/engine/world/psychologist'
-import { SPARRING_LOCKED_DETAIL } from '../../src/engine/world/sparring'
+import { PSY_FOCUS_LABEL, PSY_FOCUS_LINE } from '../../src/engine/world/psychologist'
 import { LADDER_LABEL } from '../../src/shared/protocol'
 import { DEFAULT_ALLOW } from './pseudoloc'
 
@@ -76,9 +74,7 @@ const TABLES: readonly unknown[] = [
   ECONOMY.masseur,
   ECONOMY.psychologist,
   ECONOMY.sparring,
-  MASSEUR_LOCKED_DETAIL,
-  PSYCHOLOGIST_LOCKED_DETAIL,
-  SPARRING_LOCKED_DETAIL,
+  // ⚖ 19.12 (r54 step 2): the three LOCKED_DETAIL sentences are retired with their gates.
   PSY_FOCUS_LABEL,
   PSY_FOCUS_LINE,
   // the college card and the fork name their places, the league's exit stage and the call-up's competition from the engine (L2-10)

@@ -138,3 +138,28 @@ The points are a plural over a number (`+22 очка`). **Seam that is code, not
 | id | English | Russian |
 | --- | --- | --- |
 | RU21-TRN-09 | `Masseur on tour – {0} {1} worked, billed per match` | `Массажист в поездке – {0, plural, one {{0} матч} few {{0} матча} many {{0} матчей} other {{0} матча}}{1, select, other {}}, оплата за каждый` – ⚙ the stored English `text`: `{1}` is the English word `match` / `matches`; the count is a number, so the noun is a Russian plural over it and the English word is read by an empty `select` – consumed, never printed |
+
+## ⚙ 19.12 agent-authored – r54 шаг 4: газеты сравнивают её с матерью (новости)
+
+⚙ 19.12 agent-authored, все строки DRAFT под его вычитку. 18 ключей `src/engine/world/motherEcho.ts`: шесть поводов по три варианта (она обошла лучший рейтинг матери; первый профессиональный титул; первый титул Большого шлема; долгий перерыв начался, а у матери такой был; она вернулась после долгого перерыва – без матери и с ней). Газеты говорят публике, поэтому здесь – и только здесь и в будке – мать «её мать» в третьем лице. Слова только о том, что было; «месяцы», никогда «год» (самый долгий перерыв в замерах – 22 недели); имя матери нигде не названо.
+
+| id | English | Russian |
+| --- | --- | --- |
+| R54-ECHO-01 | `Past her mother's best – the rankings now have her ahead of where her mother ever stood.` | `Выше лучшего результата матери – в рейтинге она теперь впереди того места, которое когда-либо занимала её мать.` |
+| R54-ECHO-02 | `She has gone past her mother's best ranking. The papers do the arithmetic and print it.` | `Она обошла лучшую позицию матери в рейтинге. Газеты сосчитали и напечатали.` |
+| R54-ECHO-03 | `Her mother's best ranking is behind her now. The family name has not stood this high before.` | `Лучшая позиция матери в рейтинге теперь позади. Так высоко эта фамилия ещё не стояла.` |
+| R54-ECHO-04 | `Her first professional title – her mother won some of those, and the papers remember it.` | `Её первый профессиональный титул – у матери такие были, и газеты об этом помнят.` |
+| R54-ECHO-05 | `A first professional trophy for her, and the papers go looking for her mother's in the archive.` | `Её первый профессиональный трофей, и газеты идут искать в архиве трофеи её матери.` |
+| R54-ECHO-06 | `First professional title: the family cabinet gets a second shelf.` | `Первый профессиональный титул: в семейном шкафу появилась вторая полка.` |
+| R54-ECHO-07 | `Her first Grand Slam title – her mother held some of those, and the papers put the two side by side.` | `Её первый титул Большого шлема – у матери такие тоже были, и газеты ставят их рядом.` |
+| R54-ECHO-08 | `A Slam trophy of her own now. Her mother has some in the cabinet, and the papers say so.` | `Теперь и у неё есть кубок Большого шлема. У матери такие тоже стоят в шкафу, и газеты об этом пишут.` |
+| R54-ECHO-09 | `A first Grand Slam title for her. Her mother knows the feeling, the papers note.` | `Первый титул Большого шлема у неё. Её мать знает это чувство, отмечают газеты.` |
+| R54-ECHO-10 | `A long layoff ahead – months, by the look of it. Her mother came back from one of those, too.` | `Впереди долгий перерыв – судя по всему, месяцы. Её мать тоже вернулась после такого.` |
+| R54-ECHO-11 | `The doctors talk of months. The papers recall that her mother went through a layoff like it, and came back.` | `Врачи говорят о месяцах. Газеты напоминают, что её мать прошла через такой же перерыв и вернулась.` |
+| R54-ECHO-12 | `Months out, then. Her mother had a long layoff of her own, and the papers say so.` | `Значит, месяцы вне игры. У её матери тоже был долгий перерыв, напоминают газеты.` |
+| R54-ECHO-13 | `Back after months out – the papers are glad to have her on court again.` | `Вернулась после месяцев вне игры – газеты рады видеть её на корте.` |
+| R54-ECHO-14 | `Her layoff is over. After months away she is back, and the draw sheets have her name again.` | `Перерыв позади. После нескольких месяцев она снова в игре, и её имя снова в сетках.` |
+| R54-ECHO-15 | `Months of rehab behind her, and she is back in the entry lists.` | `Месяцы восстановления позади, и она снова в заявочных листах.` |
+| R54-ECHO-16 | `Back after months out, as her mother once was. The papers say the family knows the way back.` | `Вернулась после месяцев вне игры – как когда-то её мать. Газеты пишут, что в этой семье знают дорогу обратно.` |
+| R54-ECHO-17 | `She is back from a long layoff. Her mother made the same trip once, and the papers say so.` | `Она вернулась после долгого перерыва. Её мать прошла тот же путь, и газеты об этом пишут.` |
+| R54-ECHO-18 | `Months out, and now back – her mother came back from one like it, the papers recall.` | `Месяцы вне игры, и вот она снова на корте – её мать вернулась после такого же, напоминают газеты.` |

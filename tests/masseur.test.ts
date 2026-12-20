@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { activeLadderOf } from '../src/engine/world/ladder'
 import {
   SAVE_SCHEMA_VERSION,
   createWorld,
@@ -24,7 +25,6 @@ import {
   toSnapshot,
   KID_ID,
   MASSEUR_CHANGE_KEY,
-  MASSEUR_LOCKED_DETAIL,
   MASSEUR_NOTE_WINDOW_WEEKS,
   COLLEGE_FREEZE_REFUSAL,
   type WorldState,
@@ -86,12 +86,19 @@ const collegeEnding: CareerEnding = {
   resumesWeek: 400,
 }
 
-describe('1. the gate – a professional operation only', () => {
-  it('a fresh junior career is locked, and the refusal is the card sentence', () => {
+describe('1. the gate – OPEN FROM DAY ONE (⚖ 19.12.2026, r54 step 2)', () => {
+  // ⚠ This block's claim was «a fresh junior is locked until her first counting W-series result».
+  // The owner ruled the opposite («Деньги-то у человека есть… Доступ открыт, хочешь – нанимай»,
+  // docs/specs/specialists-before-pro-2026-12.md §1, §7), so the claim is REPLACED by its positive.
+  it('a fresh 14-year-old junior (no W result, not on the professional table) hires the masseur and the bill carries his cost', () => {
     const world = createWorld('masseur-junior', DEFAULT_PROFILE)
-    expect(masseurUnlocked(world)).toBe(false)
-    expect(() => hireMasseur(world, true)).toThrow(MASSEUR_LOCKED_DETAIL)
-    expect(world.masseurHired).toBe(false)
+    expect(activeLadderOf(world), 'the fixture really is a junior').not.toBe('wta')
+    expect(masseurUnlocked(world)).toBe(true)
+    hireMasseur(world, true)
+    expect(world.masseurHired).toBe(true)
+    expect(masseurWeeklyCents(world), 'the weekly bill carries his cost').toBeGreaterThan(0)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function.
+    expect('masseurUnlocked' in toSnapshot(world), 'the gate key is off the wire').toBe(false)
   })
 
   it('her first counting W-series result opens the door for good', () => {
@@ -383,7 +390,6 @@ describe('5. ⭐ the sentence – the §4 room note, four states and no digits',
     setMasseurSessions(world, 7)
     const states = [
       masseurRoomNote(world),
-      MASSEUR_LOCKED_DETAIL,
       ...world.events.filter((e) => e.milestoneKey?.startsWith(MASSEUR_CHANGE_KEY)).map((e) => e.text),
       ...world.events.filter((e) => e.text.startsWith('The masseur')).map((e) => e.text),
     ]
@@ -405,7 +411,9 @@ describe('5. ⭐ the sentence – the §4 room note, four states and no digits',
     setMasseurSessions(world, 7)
     const snap = toSnapshot(world)
     expect(snap.masseurHired).toBe(true)
-    expect(snap.masseurUnlocked).toBe(true)
+    // ⚠ 19.12 r54 N10: the key left the wire (step 2 removed its only reader in SupportStaffTab.vue; E-07 refuses a member nobody reads) – the claim is now that it is GONE, and the gate itself is asserted on the engine function.
+    expect('masseurUnlocked' in snap, 'the gate key is off the wire').toBe(false)
+    expect(masseurUnlocked(world)).toBe(true)
     expect(snap.masseurSalaryCents, 'the RUNG`s price, not a constant').toBe(masseurWeeklyCents(world))
     expect(snap.masseurSalaryCents).toBe(7 * ECONOMY.masseur.perSessionCents)
     expect(snap.masseurSessionsPerWeek).toBe(7)

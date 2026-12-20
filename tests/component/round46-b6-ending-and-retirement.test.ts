@@ -35,7 +35,7 @@ vi.mock('../../src/worker/client', async (importOriginal) => {
   return { ...actual, request: vi.fn() }
 })
 
-const NO_MONEY = { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }
+const NO_MONEY = { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
 
 // =================================================================================================
 // FIXTURES
@@ -61,7 +61,7 @@ function endingView(over: Partial<EndingView> = {}): EndingView {
     closing: albumPage(7),
     scroll: [],
     handoff: { childBorn: false, freshCapitalFork: true, resumesWeek: null, resumesAgeYears: null },
-    totals: { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 },
+    totals: { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false },
     money: moneyOf(NO_MONEY),
     seasonsPlayed: 17,
     bestRank: 11,

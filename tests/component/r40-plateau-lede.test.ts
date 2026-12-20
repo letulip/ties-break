@@ -42,7 +42,7 @@ function showOffer(offer: RetirementOffer, over: Record<string, unknown> = {}): 
       fundsCents: 1234_00,
       oneMoreYearCount: 0,
       physicalShare: 1,
-      careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 }, careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }),
+      careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 }, careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
       retirementOffer: offer,
       ...ON_TOUR,
       ...over,

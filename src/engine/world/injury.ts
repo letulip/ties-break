@@ -25,6 +25,7 @@ import type { InjurySeverity } from '../../shared/protocol'
 import { addEvent } from './ledger'
 import { ageAtWeek, kidAgeYears } from './age'
 import { KID_ID } from './constants'
+import { markMotherEchoOnset, markMotherEchoReturn } from './motherEcho'
 import { captureMilestone } from './milestones'
 import { layoffCovering, layoffCoversWeek } from './medical'
 import { eventById, refundPractice, vacationForWeek } from './bookings'
@@ -523,9 +524,17 @@ export function rollInjury(world: WorldState): void {
       // light. Counted HERE, in the same branch that writes the history row, so the two can never
       // disagree about what "recovered" means. Pure state, zero draws.
       // `??=` for the hand-built probe worlds in tests that predate `careerTotals`.
-      world.careerTotals ??= { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }
+      world.careerTotals ??= { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
       world.careerTotals.weeksLostToInjury = (world.careerTotals.weeksLostToInjury ?? 0) + actualWeeks
+      // ⭐ v96 (round 54, step 3) – HER LONGEST LAYOFF, IN THE SAME BRANCH AND FOR THE SAME REASON: the
+      // history row above may be pruned away, the record may not (measured 18.12: the true longest was
+      // already gone from the kept twenty in 2 careers of 180). STRICTLY GREATER – a tie keeps the
+      // earlier layoff, which is the one she lived first. Pure state, zero draws.
+      const record = world.careerTotals.longestLayoff ?? null
+      if (record === null || actualWeeks > record.weeks) world.careerTotals.longestLayoff = { weeks: actualWeeks, kind, week: world.week }
       world.injury = null
+      // ⭐ r54 step 4: her return from a long layoff – one news row, words only (world/motherEcho.ts).
+      markMotherEchoReturn(world, actualWeeks)
       addEvent(world, {
         week: world.week,
         type: 'recovery',
@@ -646,6 +655,8 @@ export function onsetInjury(
   // D10: her first injury, captured at ONSET (injuryHistory only records at recovery). Pure
   // state, zero extra pulls from the injury generator – the draws above are untouched.
   captureMilestone(world, { type: 'injury', week: world.week, kind })
+  // ⭐ r54 step 4: a long layoff beginning, while her mother had one – one news row, words only (world/motherEcho.ts).
+  markMotherEchoOnset(world)
 
   // One-time scans/treatment at onset, corridor-scaled off the physio sub-stream. minor draws
   // a $0 bill (band [0,0]) and emits no event – she just rests it off.

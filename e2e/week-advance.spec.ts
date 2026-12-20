@@ -248,6 +248,16 @@ test.describe('advancing a week', () => {
       await expect(page.getByRole('dialog')).toHaveCount(0)
     }
 
+    // ⚠ 19.12 r54 N11 – AND THE WEEK MAY HAVE CLOSED A SEASON TOO. `sinking` was regenerated at v96 and
+    // its week 101 now falls on a season boundary, so the wrap-up card stands over the story exactly as
+    // in the season test above. Whether the fixture's tick crosses one is where the search stopped, so
+    // it is stepped through by identity, never asserted.
+    const wrapUp = page.getByRole('dialog', { name: /^Season \d{4} · wrap-up/ })
+    if (await wrapUp.isVisible().catch(() => false)) {
+      await page.getByRole('button', { name: 'Continue', exact: true }).click()
+      await expect(wrapUp).toHaveCount(0)
+    }
+
     // ...and the career is still hers to play. This is what `broke` could not give: the shell is
     // still here rather than replaced by an epilogue, so the stop is a WARNING and not an ending.
     // The bar is only an advance control once the week's story has been left, which is why this

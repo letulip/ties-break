@@ -210,7 +210,8 @@ describe('wave 12 T1 B – a marriage that ended BEFORE the wave keeps every wor
     // ⚠ RE-AIMED 22.10 BY v95 (r53 M9 – `nameKnownWeek` on every love-episode row): the head's step appends that one key to the crafted episode, so `loveEpisodes`
     // joins `moved` – and the claim «a marriage that ended before the wave keeps every word» is held by the second half: stripped of that key the rows are byte-identical,
     // and the key itself is the episode's `latchedWeek` (a latched, named episode – the step's first arm).
-    expect(moved).toEqual(['schemaVersion', 'loveEpisodes'])
+    // ⚠ RE-AIMED 19.12 BY v96 (r54 step 3 – the mother's echoes' facts): the v96 step adds three `careerTotals` keys on the way up, so the totals join `moved`; the claim about the rows is the second half's.
+    expect([...moved].sort()).toEqual(['careerTotals', 'loveEpisodes', 'schemaVersion'])
     const rowsBefore = before.loveEpisodes as Record<string, unknown>[]
     const rowsAfter = after.loveEpisodes as Record<string, unknown>[]
     expect(rowsAfter.map(({ nameKnownWeek: _n, ...row }) => row), 'every other byte of every episode row survives').toEqual(rowsBefore)

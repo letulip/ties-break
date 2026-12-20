@@ -284,7 +284,10 @@ describe('round 43 #2 – the support seats wear their portraits', () => {
     wrapper.unmount()
   })
 
-  it('a locked seat still shows its face – dimmed with the card, never hidden', async () => {
+  // ⚖ 19.12.2026 (r54 step 2): this test's claim was «a locked seat still shows its face, dimmed». The gate is
+  // gone and no seat is locked, so the claim is REPLACED by its positive: a junior's three open seats wear
+  // their faces and none carries the `locked` dimming.
+  it('a junior career\'s three seats are open and each wears its face', async () => {
     assertSheetPresent()
     const wrapper = await openStaff(lockedSnapshot())
 
@@ -292,12 +295,8 @@ describe('round 43 #2 – the support seats wear their portraits', () => {
     expect(blocks.length, 'three since v80').toBe(3)
     for (const block of blocks) {
       const seat = block.attributes('data-staff')!
-      expect(block.find('.staff-card').classes(), `${seat} is locked before the professional career`).toContain('locked')
-      // ⚠ WHICH SEATS EXIST IS A FACT ABOUT THE GAME, and the locked card already says so in words
-      // (the engine's own refusal sentence). Hiding the portrait until the seat opens would make the
-      // shelf look emptier than it is – the same argument `.staff-focus-option:disabled` makes for
-      // dimming a closed year rather than removing it.
-      expect(block.find('.staff-art img').exists(), `${seat} keeps its face while locked`).toBe(true)
+      expect(block.find('.staff-card').classes(), `${seat} is open from day one`).not.toContain('locked')
+      expect(block.find('.staff-art img').exists(), `${seat} has its face`).toBe(true)
     }
 
     wrapper.unmount()

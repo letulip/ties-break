@@ -1481,6 +1481,38 @@ export function dynastyBackgroundFloored(world: WorldState): FamilyBackground {
   return graduated ? 'middle' : band
 }
 
+/** ⭐ v96 (round 54, step 3) – THE HOUSES THAT DRESSED AND FILMED HER, off her signed letters. Kit and
+ *  advertising letters are never pruned (only entry and tour letters are), so `world.offers` holds the
+ *  whole career's. The kit house is the LAST one she signed – the latest `decidedWeek`, the later letter
+ *  in the inbox on a tie; the ad houses are the distinct brands, SORTED, so the order is one whatever
+ *  order the letters arrived in. A pure read. */
+function housesOf(world: WorldState): { kitHouse: string | null; adHouses: string[] } {
+  let kit: { brand: string; week: number } | null = null
+  const ads = new Set<string>()
+  for (const offer of world.offers ?? []) {
+    if (offer.state !== 'signed') continue
+    const brand = (offer.terms as { brand?: unknown }).brand
+    if (typeof brand !== 'string') continue
+    const week = offer.decidedWeek ?? offer.week
+    if (offer.kind === 'kit' && (kit === null || week >= kit.week)) kit = { brand, week }
+    else if (offer.kind === 'ad') ads.add(brand)
+  }
+  return { kitHouse: kit?.brand ?? null, adHouses: [...ads].sort() }
+}
+
+/** ⭐ v96 – the best academy rung the family OWNED at the end, read the way succession's `bestOwnedOf`
+ *  reads a house: DELIVERED only («a contract is not a house»), and the catalogue's rising `entryCents`
+ *  is the ladder. Kept here rather than imported, because succession.ts imports this file and the
+ *  reverse edge would be a cycle (`tests/import-cycles.test.ts`). */
+function bestAcademyRungOf(world: WorldState): string | null {
+  let best: { id: string; entryCents: number } | null = null
+  for (const { item } of deliveredAssets(world)) {
+    if (item.family !== 'academy') continue
+    if (best === null || item.entryCents > best.entryCents) best = { id: item.id, entryCents: item.entryCents }
+  }
+  return best === null ? null : best.id
+}
+
 /** ⭐⭐⭐ THE INHERITANCE BLOCK – THE ONLY THING THAT CROSSES FROM ONE CAREER TO THE NEXT (§3).
  *
  *  Built at the ENDING, carried on the ending view, and consumed by `createWorld` as its fifth
@@ -1576,6 +1608,16 @@ export function dynastyHandoverOf(world: WorldState): DynastyHandover {
       // is not the week he closed the app.
       endedWeek: world.ending?.week ?? world.week,
       endingKind: world.ending?.type ?? '',
+      // ⭐⭐ v96 (round 54, step 3 – docs/specs/mother-echoes-2026-12.md) – THE FACTS HER DAUGHTER'S
+      // ECHOES READ, all off persisted state, zero draws. The totals' `??` is for the hand-built
+      // probe worlds that predate v96; a save carries the fields from the migration on.
+      longestLayoff: world.careerTotals?.longestLayoff
+        ? { weeks: world.careerTotals.longestLayoff.weeks, kind: world.careerTotals.longestLayoff.kind }
+        : null,
+      hadMasseur: world.careerTotals?.everMasseur ?? false,
+      hadPsychologist: world.careerTotals?.everPsychologist ?? false,
+      ...housesOf(world),
+      academyStage: bestAcademyRungOf(world),
     },
   }
 }

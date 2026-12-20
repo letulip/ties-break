@@ -128,7 +128,8 @@ describe('S2b 0 – the walked mother and the constants are what this file says 
     // ⚠ RE-AIMED 09.10 BY v93 (the localization rig L3-0): S2b still moves no schema – the head moved under it, by another wave's step.
     // ⚠ AND AGAIN AT v94 (12.10, round 49 №8 – the wedding-milestone net): the head moved again, by another wave's step; S2b still moves nothing.
     // ⚠ AND AGAIN AT v95 (22.10, r53 M9 – `nameKnownWeek` on the love-episode rows): the head moved once more, by another wave's step; S2b still moves nothing.
-    expect(SAVE_SCHEMA_VERSION, 'S2b moves no schema (the head is v95: the name-known week, not S2b)').toBe(95)
+    // ⚠ AND AGAIN AT v96 (19.12, r54 step 3 – the mother's echoes' facts: three `careerTotals` keys, six `motherCareer` ones): the head moved; nothing this pin is about did.
+    expect(SAVE_SCHEMA_VERSION, 'S2b moves no schema (the head is v96: the mother echoes facts, not S2b)').toBe(96)
   })
 })
 
@@ -445,6 +446,11 @@ function v91Digest(world: unknown): string {
   // ⭐ v93 / L3-3 (10.10): the digests above predate `WorldEvent.c`. A created world's first kept row carries its sentence as a CopyRef beside the text since L3-3
   // (`world/create.ts`), so the plain world is the v91 world minus TWO keys – `startYear` and the ref on the row (the same normalisation as tests/succession-s1-start-year.test.ts).
   for (const e of (c.events ?? []) as Array<Record<string, unknown>>) delete e.c
+  // ⚠ 19.12 r54 N10 (v96, step 3 0f5ab87b): `careerTotals` gained `longestLayoff`, `everMasseur` and `everPsychologist` on every created
+  // world – peeled here exactly as tests/succession-s1-start-year.test.ts `digest()` peels them, so the claim stays «the v91 world minus the
+  // named keys» and the three PRISTINE values hold unchanged (measured: they reproduce character for character with the peel, no re-stamp).
+  const totals = c.careerTotals as Record<string, unknown> | undefined
+  if (totals) for (const k of ['longestLayoff', 'everMasseur', 'everPsychologist']) delete totals[k]
   return createHash('sha1').update(JSON.stringify(c)).digest('hex').slice(0, 16)
 }
 

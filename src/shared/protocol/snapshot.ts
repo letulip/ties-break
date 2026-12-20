@@ -232,11 +232,6 @@ export interface Snapshot {
   /** v59, the travelling team step 1: is the masseur on the payroll. Suspends (does not cancel) at
    *  college and on booked family weeks – the coach's own stand-down pair. */
   masseurHired: boolean
-  /** ...whether the hire is even on offer – her first counting W-series result opens the door
-   *  (`masseurUnlocked`, the professional table's own one-way latch). The card locks with
-   *  `MASSEUR_LOCKED_DETAIL` until this is true, so the disabled state and the refused click can
-   *  never tell two stories. */
-  masseurUnlocked: boolean
   /** ...the weekly bill at the family's chosen rung, in cents – a FLAT contract per rung (sessions
    *  × the professional session rate, no corridor, no jitter), so the card's quote IS the ledger's
    *  row. */
@@ -280,10 +275,6 @@ export interface Snapshot {
    *  who does not travel stands down on a week she is away at an event, which is the whole of what
    *  his travel switch buys. */
   sparringHired: boolean
-  /** ...whether the hire is even on offer – the SAME one-way door the other two seats use (her
-   *  first counting W-series result). The card locks with `SPARRING_LOCKED_DETAIL` until this is
-   *  true, so the disabled state and the refused click can never tell two stories (R10-16). */
-  sparringUnlocked: boolean
   /** ⭐⭐ ...AND WHETHER THE ARRANGEMENT IS STANDING DOWN THIS WEEK – hired, but the college freeze or
    *  a booked family week has suspended it, so no salary is charged and no rust is cut. The owner's
    *  17.09 copy review named this as a state the card was missing, and it was: the engine has had it
@@ -326,11 +317,6 @@ export interface Snapshot {
    *  masseur's flag one seat over, and the same stand-down pair behind it – suspends (does not
    *  cancel) at college and on booked family weeks. */
   psychologistHired: boolean
-  /** ...whether the hire is even on offer – the SAME one-way door as the masseur's (the
-   *  travelling-team §2 ruled table: both seats unlock with the professional career). The card locks
-   *  with `PSYCHOLOGIST_LOCKED_DETAIL` until this is true, so the disabled state and the refused
-   *  click can never tell two stories. */
-  psychologistUnlocked: boolean
   /** ...the weekly retainer at the family's chosen rung, in cents. FLAT, and with nothing to
    *  multiply it by: one session a week at every rung, so the person's retainer IS the week (the
    *  spec's «the rung buys WHO comes to the call»). The card's quote IS the ledger's row. */
@@ -439,6 +425,8 @@ export interface Snapshot {
    *  career in the corpus (a linux one that cannot be regenerated on a Mac included), and a key that is always present with no value breaks D-07's per-key size census
    *  (`JSON.stringify(undefined)` is `undefined`). So the wire carries the keys every career carries, and this one more on a dynasty career. */
   openingFundsCents?: number
+  /** ⭐ r54 STEP 5 (19.12) – WHICH SEATS HER MOTHER HAD (`dynasty.motherCareer.hadMasseur | hadPsychologist`): the masseur's and the psychologist's cards each carry one line addressed to the parent. ABSENT – the key – unless a dynasty career's mother had at least one (D-07's census, as `openingFundsCents`). Derived, no save key. */
+  motherSeats?: { masseur: boolean; psychologist: boolean }
   /** ⭐ ROUND 46 #22 – IS THE DEV LIFE-EVENT BOOST ON in the worker right now. Transient, never saved: the More
    *  screen's switch shows the worker's own state rather than a belief of its own. */
   devLifeBoost: boolean
@@ -599,6 +587,9 @@ export interface Snapshot {
      *  `split.totalCents === weeklyCents` by construction. */
     weekRangeCents: [number, number]
     split: { totalCents: number; coachCents: number; facilityCents: number }
+    /** ⭐ r54 step 8 – her mother's courts: the whole-percent share off the court half while she is a junior
+     *  (`herCourtsDiscount`). ABSENT when zero, so a career without it has a byte-identical wire. */
+    herCourtsPct?: number
     /** weeks of the season she is entered for – the season she is in, or the one just finished */
     eventWeeks: number
     /** weeks of the coming year the retainer is actually charged for */

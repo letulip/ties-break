@@ -75,7 +75,7 @@ function endedSnapshot(): Snapshot {
     careerId: 'career-1',
     profile: DEFAULT_PROFILE,
     careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 },
-    careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }),
+    careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
     ending: {
       ending: { type: 'stopped', week: 265, ageYears: 19, detail: 'she stopped', resumesWeek: null },
       closing: {
@@ -84,8 +84,8 @@ function endedSnapshot(): Snapshot {
       },
       scroll: [],
       handoff: { childBorn: false, freshCapitalFork: true, resumesWeek: null, resumesAgeYears: null },
-      totals: { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 },
-      money: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }),
+      totals: { earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false },
+      money: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
       seasonsPlayed: 5, bestRank: 88, bestRankTrack: 'wta', titles: 0, oneMoreYearCount: 0,
       academy: null, lifetimeDeal: null, college: null,
     },

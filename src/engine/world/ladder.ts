@@ -653,9 +653,12 @@ export function bestRankOn(world: WorldState, track: LadderTrack): number | null
 export function bestSeasonClose(
   world: WorldState,
   track: LadderTrack,
+  /** ⭐ ROUND 54 STEP 7 – only the seasons whose close came on or before this week (absent = all, the shipped reading). */
+  closedByWeek?: number,
 ): { rank: number; seasonIndex: number; week: number } | null {
   let best: { rank: number; seasonIndex: number; week: number } | null = null
   for (const s of world.seasonHistory) {
+    if (closedByWeek !== undefined && s.seasonIndex * WEEKS_PER_YEAR + (WEEKS_PER_YEAR - OFF_SEASON_WEEKS) > closedByWeek) continue
     // ⚠ `byTrack` IS v46 AND OPTIONAL, and the bare `endRank` is the ITF one – so a row banked
     // before v46 can answer for the junior table and for neither of the others. That is «not
     // recorded» rather than zero, the distinction `SeasonHistoryEntry.byTrack` was built around.

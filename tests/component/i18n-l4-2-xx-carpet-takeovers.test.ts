@@ -65,7 +65,7 @@ function takeover(id: string, kind: 'takeover' | 'blocking', swept: string, comp
 }
 
 // --- the last page (L2-10a's pose) -----------------------------------------------------------------------------------------------------------
-const TOTALS = { earnedCents: 4_000_000_00, spentCents: 3_000_000_00, prizeCents: 1_500_000_00, weeksLostToInjury: 0 }
+const TOTALS = { earnedCents: 4_000_000_00, spentCents: 3_000_000_00, prizeCents: 1_500_000_00, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }
 const MONEY = { prizeCents: 40_563_980_00, outlayCents: 254_383_557_00, herAccountCents: 321_120_108_00, portfolioCents: 269_490_541_00 }
 const PAGE: AlbumPage = { slot: 7, why: 'why seven', caption: 'caption seven', fact: 'fact seven', week: 364, seasonIndex: 7, stage: 'teen', emotion: 'norm', empty: false }
 function endingView(over: Partial<EndingView> = {}, money: Partial<CareerMoney> = MONEY): EndingView {

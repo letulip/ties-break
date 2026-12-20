@@ -1113,6 +1113,12 @@ export interface AdOfferTerms {
    *  constructible into a real company. It is on the terms, not derived, for the same reason
    *  `KitOfferTerms.brand` is: the letter is persisted and must keep naming its own author. */
   brand: string
+  /** ⭐ v96 (round 54, step 3 – declared now so step 7 needs no second schema bump; docs/specs/
+   *  mother-echoes-2026-12.md §6) – «this letter comes AFTER A REFUSAL of the same house and a new
+   *  result of hers»: the week she refused them and which result brought them back. Frozen at
+   *  arrival like every other term. ⚠ NOBODY WRITES IT YET – step 7 is its writer. Absent means an
+   *  ordinary letter, which is every letter written so far. */
+  returnAfter?: { refusedWeek: number; result: 'title' | 'rank' }
   /** WHAT THE HOUSE MAKES, in its own words and in the plural ("watches", "aircraft seats") – the
    *  letter's opening clause, which was a hard-coded «We make watches» while the catalogue had one
    *  house and could not survive a second.
@@ -1461,6 +1467,10 @@ export interface Offer {
    *
    *  Absent while the deal is still running – it is the review's verdict, not a live counter. */
   eventsPlayed?: number
+  /** ⚠ A VIEW-ONLY STAMP, NEVER PERSISTED (round 54 step 6, 19.12): the snapshot sets it on a kit or ad letter
+   *  from the house that worked with the player's own mother, so the sheet prints one sentence of recognition.
+   *  Absent otherwise; `world.offers` never holds it and the letter's terms are untouched. */
+  knowsHer?: true
 }
 
 /** A scheduled event surfaced to the UI, with the kid's entry state + tier lookups. */
@@ -1570,6 +1580,8 @@ export interface CoachMarketRow {
    *  gives back, both engine sentences read through `engineText`. ABSENT for every coach without a past – a plain card
    *  is the card that shipped. A fact of the seed, derived at snapshot time: no save key, no schema move. */
   pedigree?: { past: string; trade: string; labourPct: number }
+  /** ⭐ r54 STEP 5 (19.12) – THE ONE COACH WHO WORKED WITH HER MOTHER: one engine sentence addressed to the parent (`workedWithHer`). ABSENT on every other row and on every career without a professional mother – a fact of the seed, no save key. */
+  motherLine?: string
 }
 
 /** Her academy scholarship as the UI needs it (schema v21). The engine keeps the level; the screens

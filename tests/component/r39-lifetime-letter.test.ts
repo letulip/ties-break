@@ -125,8 +125,8 @@ function endingView(type: CareerEndingType = 'natural', over: Partial<EndingView
     closing: albumPage(7),
     scroll: [{ seasonIndex: 0, year: 2031, ageYears: 14, rows: [{ week: 12, label: 'Title', detail: 'Local Open' }] }],
     handoff: { childBorn: false, freshCapitalFork: true, resumesWeek: null, resumesAgeYears: null },
-    totals: { earnedCents: 100_00, spentCents: 50_000_00, prizeCents: 0, weeksLostToInjury: 0 },
-    money: moneyOf({ earnedCents: 100_00, spentCents: 50_000_00, prizeCents: 0, weeksLostToInjury: 0 }),
+    totals: { earnedCents: 100_00, spentCents: 50_000_00, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false },
+    money: moneyOf({ earnedCents: 100_00, spentCents: 50_000_00, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }),
     seasonsPlayed: 15,
     bestRank: 2,
     bestRankTrack: 'wta',
@@ -145,7 +145,7 @@ function endingView(type: CareerEndingType = 'natural', over: Partial<EndingView
 
 function patchSnapshot(fields: Record<string, unknown>): void {
   const game = useGameStore()
-  game.$patch({ snapshot: { ageYears: 31, week: 900, kidRank: 2, fundsCents: 1234_00, careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 }, careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0 }), ...fields } as unknown as Snapshot })
+  game.$patch({ snapshot: { ageYears: 31, week: 900, kidRank: 2, fundsCents: 1234_00, careerTotals: { earnedCents: 0, spentCents: 0, prizeCents: 0 }, careerMoney: moneyOf({ earnedCents: 0, spentCents: 0, prizeCents: 0, weeksLostToInjury: 0, longestLayoff: null, everMasseur: false, everPsychologist: false }), ...fields } as unknown as Snapshot })
 }
 
 describe('EndingScreen – the lifetime deal survives into the epilogue', () => {

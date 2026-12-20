@@ -356,7 +356,10 @@ import type { AcademySupport } from '../academy'
 // ⚠ v94: ZERO DRAWS – pure state; the frozen MAIN capture (41550 / e6b0c709) is untouched by construction. A played career gains no key, so the frozen careers re-stamp for the version number alone (the v88/v90/v91 shape).
 // v95 – HIS NAME, AND WHEN THE PARENT HEARD IT (R53 №2, 21.10, docs/specs/partner-name-disclosure-2026-10.md): `loveEpisodes[].nameKnownWeek: number | null`. The migration writes `latchedWeek` on a married row, the engagement's week on an engaged one (both were named at the engagement), null on every other; `partnerName` is untouched (an old dating row draws its name on the same v83 key the day a road reaches it).
 // ⚠ v95: ZERO MAIN DRAWS – the name keeps its v83 sub-stream (`seed:life:partner-name:<id>`), now drawn at the row's birth; road 3 has its own (`seed:partnername:<id>:<period>`). The frozen capture (41550 / e6b0c709) is untouched.
-export const SAVE_SCHEMA_VERSION = 95
+// v96 – THE MOTHER'S ECHOES' FACTS, ONE STEP (round 54, step 3, 19.12, docs/specs/mother-echoes-2026-12.md §9): `careerTotals.longestLayoff | everMasseur | everPsychologist`, `dynasty.motherCareer.longestLayoff | hadMasseur | hadPsychologist | kitHouse | adHouses | academyStage`, and an optional `AdOfferTerms.returnAfter` nobody writes yet (step 7 is its writer).
+// ⚠ v96: THE LONGEST-LAYOFF BACKFILL READS WHAT SURVIVED the twenty-row prune – wrong in about one career in a hundred; a pre-v96 daughter gets the empty answer, so her echoes do not fire.
+// ⚠ v96: ZERO DRAWS – facts written at their choke points (the recovery branch, the two hire functions); the frozen capture (41550 / e6b0c709) is untouched.
+export const SAVE_SCHEMA_VERSION = 96
 
 
 

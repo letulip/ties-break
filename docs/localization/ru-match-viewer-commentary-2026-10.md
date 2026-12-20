@@ -1054,3 +1054,13 @@ Round 53 step 6. Names stay in the nominative (generated names cannot be decline
 | RU21-MTV-04 | `She retired hurt at` | `Она снялась из-за травмы при счёте` |
 | RU21-MTV-05 | `S{0}` | `{0}-й` |
 | RU21-MTV-06 | `{0} points played` | `Сыграно {0, plural, one {{0} розыгрыш} few {{0} розыгрыша} many {{0} розыгрышей} other {{0} розыгрыша}}` |
+
+## ⚙ 19.12 agent-authored – r54 шаг 4: «она обошла мать» в будке
+
+⚙ 19.12 agent-authored, DRAFT под его вычитку. 3 ключа `BOOTH_LINEAGE_PASSED` в `src/viz/commentary.ts`. Строка ЗАМЕНЯЕТ обычную строку о родословной, когда её лучший рейтинг в таблице WTA строго выше лучшего рейтинга матери: та же большая сцена, тот же один заход за матч, второй реплики не прибавляется. Будка говорит публике – мать здесь «её мать». Имя матери не названо, титулов никто не называет, имя игрока стоит там, где русскому не нужен падеж (закон 3 §26).
+
+| English | Russian |
+| --- | --- |
+| `{0} has gone past her mother's best ranking now. The name on the board has not stood this high before.` | `{0} уже обошла лучшую позицию матери в рейтинге. Так высоко эта фамилия на табло ещё не стояла.` |
+| `Her mother's best ranking is behind {0} now. The family name keeps moving up.` | `Лучшая позиция матери осталась позади. {0} поднимает семейную фамилию ещё выше.` |
+| `{0} has been ranked higher than her mother ever was.` | `{0} в рейтинге выше, чем когда-либо была её мать.` |

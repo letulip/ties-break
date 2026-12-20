@@ -447,10 +447,11 @@ without a second wording. The three seats keep distinct jobs:
 | `Psychologist` | `Психолог` |
 | `Hitting partner` | `Спарринг-партнёр` |
 | `{money} /wk` | `{money} в неделю` |
-| `Locked` | `Закрыто` |
 | `Hire` | `Нанять` |
 | `Let go` | `Уволить` |
 | `Set it` – confirm | `Выбрать` |
+
+⚖ 19.12: ворота сняты, строка больше не печатается – ряд `Locked` → `Закрыто` вынесен из таблицы (значок «Закрыто» на карточках специалистов ушёл вместе с воротами, r54 шаг 2); русская строка в `ru.json` снята импортом.
 
 `Массажист` follows the established product term even though the work described includes broader
 recovery. Do not alternate it with `массажистка` based on portrait art: the engine stores a seat,
@@ -2021,6 +2022,35 @@ Vocabulary is the tab's own: `серия W`, `массажист`, `психол
 
 | id | English | Russian | Status |
 | --- | --- | --- | --- |
-| RU21-STF-01 | `Her first counting W-series result opens a place for a masseur.` | `Её первый зачётный результат на турнире серии W откроет место для массажиста.` | `APPROVED` |
-| RU21-STF-02 | `Her first counting W-series result opens a place for a psychologist.` | `Её первый зачётный результат на турнире серии W откроет место для психолога.` | `APPROVED` |
-| RU21-STF-03 | `Her first counting W-series result opens a place for a hitting partner.` | `Её первый зачётный результат на турнире серии W откроет место для спарринг-партнёра.` | `APPROVED` |
+- RU21-STF-01 (снят 19.12): `Her first counting W-series result opens a place for a masseur.` → `Её первый зачётный результат на турнире серии W откроет место для массажиста.`
+- RU21-STF-02 (снят 19.12): `Her first counting W-series result opens a place for a psychologist.` → `Её первый зачётный результат на турнире серии W откроет место для психолога.`
+- RU21-STF-03 (снят 19.12): `Her first counting W-series result opens a place for a hitting partner.` → `Её первый зачётный результат на турнире серии W откроет место для спарринг-партнёра.`
+
+⚖ 19.12: ворота сняты, строка больше не печатается – ряды `RU21-STF-01`–`RU21-STF-03` не удалены: они стоят списком выше (вне таблицы, чтобы импорт не искал в коде строку, которой больше нет), экран их не показывает (r54 шаг 2: массажист, психолог и спарринг-партнёр открыты с первого дня).
+
+## ⚙ 19.12 agent-authored, r54 шаг 2 – the psychologist's quiet note before the professional table
+
+⚙ 19.12 agent-authored; the owner approved the Russian wording in chat the same day. One note under the psychologist's description while she is not yet on the professional table; honest by measurement (docs/specs/specialists-before-pro-2026-12.md §5.2: about +7 composure by 18, about one point of wins, no promise about tight matches).
+
+| id | English | Russian |
+| --- | --- | --- |
+| RU21-MON-126 | `Raises her composure` | `Поднимает самообладание` |
+
+⚖ 19.12 владелец: «Поднимает самообладание – да, хорошая строка» – `RU21-MON-126` `APPROVED`
+
+## ⚙ 19.12 agent-authored, r54 шаг 5 – DRAFT: the seats whose person worked with her mother
+
+⚙ 19.12 agent-authored, every row `DRAFT`. One line under the masseur's or the psychologist's description when `dynasty.motherCareer.hadMasseur` / `hadPsychologist` – addressed to the parent (the mother herself, «вы»), the daughter in the third person (spec `mother-echoes-2026-12.md` §1). The psychologist's line sits ABOVE `RU21-MON-126`. The masseur is «he» in the game, so the masseur's verb is masculine; the psychologist's line has no gendered form.
+
+| id | English | Russian |
+| --- | --- | --- |
+| RU21-MON-127 | `I kept you on your feet through your seasons – your daughter will be in the same hands.` | `Все ваши сезоны вы были на ногах в этих руках – ваша дочь будет в тех же.` |
+| RU21-MON-128 | `We talked through your hardest matches – I would be glad to do the same for your daughter.` | `Мы вместе разбирали ваши самые трудные матчи – с радостью сделаю то же для вашей дочери.` |
+
+## ⚙ 19.12 agent-authored DRAFT, r54 шаг 8 – her mother's courts, the note under the training bill
+
+⚙ 19.12 agent-authored, DRAFT – the owner has not read it yet. One ledger note on the Money screen, under the training-bill note, shown only while the daughter of a mother who owned academy courts is still a junior (docs/specs/mother-echoes-2026-12.md §4.5, §14). Addressed to nobody in particular: it is a ledger note, not a letter. `{0}` is the engine's whole-percent share.
+
+| id | English | Russian |
+| --- | --- | --- |
+| RU21-MON-129 | `Her mother's courts – {0}% off the court bill` | `Корты её матери – счёт за корты на {0} % меньше` |
