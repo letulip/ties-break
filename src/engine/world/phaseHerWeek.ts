@@ -32,6 +32,7 @@ import { mergedWtaRanking, universeForTier } from '../season/fieldPros'
 import { kidSeedIndexIn, runTournament, selectEntrants, weekFieldExclusion } from '../season/tournament'
 import { KID_ID } from './constants'
 import { addEvent } from './ledger'
+import { forgetSpentEntries } from './protectedEntry'
 import { cp } from '../../shared/i18n'
 // ⚠ ONE-WAY ARROW. `world/lifeBeat.ts` imports `./ledger`, `./constants`, `./age`, `../spirit`,
 // `../economy` and `../rng` – never a phase – so this import closes no runtime loop, the same shape
@@ -973,6 +974,7 @@ export function playHerWeek(world: WorldState, field: WeekField, playedThisWeek:
     // FREE, i.e. a cheap late exit from any entry she regrets – the fee has to bite or "enter it and
     // see" becomes the dominant strategy.
     world.entries = world.entries.filter((id) => id !== enteredThisWeek.id)
+    forgetSpentEntries(world) // v97 – the entry stays spent, the record of it goes
     // Mark the week so advanceWeeks halts ONCE on it (see the stop below). The owner hit exactly this
     // trap with injuries – he skipped weeks, an entry was silently withdrawn, and he only found out
     // in the news three weeks later – so a forfeited entry must never pass by unseen either. The

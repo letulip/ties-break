@@ -22,6 +22,7 @@ import { buildSeason } from '../season/calendar'
 import { pruneEntryLetters } from '../offers'
 import { EVENTS_CAP, EVENTS_ORDINARY_FLOOR, FINANCE_WEEKS, KID_ID, RESULTS_WINDOW, SEASON_CHUNK, SEASON_MIN_FUTURE } from './constants'
 import { addEvent } from './ledger'
+import { forgetSpentEntries } from './protectedEntry'
 import { captureBreakEven } from './milestones'
 import { recordGearRestWeek } from './kit'
 import { recomputeKidRank } from './ladder'
@@ -52,6 +53,7 @@ export function ensureSeason(world: WorldState): void {
   world.season = world.season.filter((e) => e.week >= world.week).sort((a, b) => a.week - b.week)
   const future = new Set(world.season.filter((e) => e.week > world.week).map((e) => e.id))
   world.entries = world.entries.filter((id) => future.has(id))
+  forgetSpentEntries(world) // v97 – an id whose event has gone is not a booking any more
 }
 
 // Step 5 of a resolved week: recompute the kid's rank vs the whole field and fire rank milestones.

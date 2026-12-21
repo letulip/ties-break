@@ -39,6 +39,7 @@ import { clamp } from '../condition'
 import { ECONOMY } from '../economy'
 import { ENDINGS } from '../ending'
 import { addEvent } from './ledger'
+import { forgetSpentEntries } from './protectedEntry'
 import { eventById } from './bookings'
 import { kidAgeYears } from './age'
 import { entryStatus, withheldFreeWeekRecovery } from './medical'
@@ -314,6 +315,7 @@ export function skipEvent(world: WorldState, eventId: string): void {
     amountCents: paid,
   })
   world.entries = world.entries.filter((id) => id !== eventId)
+  forgetSpentEntries(world) // v97 – the entry stays spent, the record of it goes
   world.pendingTournament = null
   addEvent(world, {
     week: world.week,

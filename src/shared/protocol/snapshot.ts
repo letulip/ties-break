@@ -487,6 +487,10 @@ export interface Snapshot {
   financialEvents: WorldEvent[]
   /** scheduled events over the next 8 weeks, with entry state */
   upcoming: UpcomingEvent[]
+  /** ⭐ v97 – the protected-entry counter: how many of her twelve are left and the week the freeze runs to. `null` for a
+   *  career with no freeze record (never paused, or paused with no ranking worth protecting). The per-card label is
+   *  `UpcomingEvent.protectedEntry`. */
+  protectedEntries: { left: number; validUntilWeek: number } | null
   /** ...and how much tennis is left in the WHOLE season, by rung - the planning counter. See
    *  `seasonSupply` in world.ts for what "available" means and why this is not a longer `upcoming`. */
   seasonSupply: SeasonSupply
