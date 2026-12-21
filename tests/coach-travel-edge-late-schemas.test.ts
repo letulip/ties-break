@@ -1,4 +1,4 @@
-// THE FROZEN CAREERS, THE MIDDLE RUNGS – v85, v84 and v83 (each moved here from -recent-schemas by the standing cut: v85 on 19.12 when r54 step 3's v96 landed – ⚠ 19.12 r54 N10 –, v84 on 12.10 when v94 landed, v83 on 09.10) down to v77.
+// THE FROZEN CAREERS, THE MIDDLE RUNGS – v86 (⚠ 21.12 protected entries step C), v85, v84 and v83 (each moved here from -recent-schemas by the standing cut: v85 on 19.12 when r54 step 3's v96 landed – ⚠ 19.12 r54 N10 –, v84 on 12.10 when v94 landed, v83 on 09.10) down to v77.
 //
 // ⚠⚠ WHY THIS FILE EXISTS – THE FIFTH CUT OF THE SAME FAMILY FOR THE SAME REASON. birpc's RPC
 // window is a hard 60 s and it is not raisable; a file whose tests cross it fails the job with
@@ -37,10 +37,32 @@ import {
   PRE_V82,
   PRE_V83,
   PRE_V84, // 12.10 – the v84 rung rotated in from -recent-schemas (the standing cut)
+  PRE_V86, // ⚠ 21.12 protected entries step C – the v86 rung rotated in from -recent-schemas (the standing cut, when v97 made it the eleventh)
   PRE_V85, // ⚠ 19.12 r54 N10 – the v85 rung rotated in from -recent-schemas (the standing cut, when v96 made it the eleventh)
 } from './coachTravelEdgeFixtures'
 
 describe('the byte-identity of a career that does not travel', () => {
+  it('⭐⭐⭐ v86: rolling the schema back to 85 – dropping `dynasty` – returns the v85 CAREER on all three', () => {
+    // ⭐⭐ AN IDENTITY, v84's AND v85's OWN KIND, AND THE CASE NAME SAYS SO because the measurement was
+    // taken before a constant was touched. v86 appends ONE world key – `dynasty`, whose daughter she
+    // is (the dynasty spec §3, his go of 22.09) – written ONCE at `createWorld` FROM THE HANDOVER's
+    // optional fifth argument, and `openCareer` hands over no dynasty, so every career in this file
+    // carries the literal `null` for the whole of its life.
+    //
+    // ⚠⚠ THE WRITER'S OWN SIGNATURE IS THE WHOLE ARGUMENT – v84's `prologueTrace` rung, verbatim,
+    // and for once the parallel is exact rather than approximate: no tick, however long, writes this
+    // key, because its ONE writer takes its value from an argument no career in this file is given.
+    // A red HERE beside a green freeze means something started writing `world.dynasty` inside the
+    // tick, which `createWorld`'s own note forbids in as many words.
+    //
+    // ⚠ THE MEASUREMENT is in the block over `PRE_V86` in tests/coachTravelEdgeFixtures.ts: the three
+    // values below are the three `FROZEN` constants this repo shipped on `main`, reproduced character
+    // for character by the peel. Eleven live cells moved and every rollback rung held.
+    expect(careerHashAtSchema(5, 0, 85), '25k · middle coach · grinder – the verbatim v85 value').toBe(PRE_V86.middleGrinder)
+    expect(careerHashAtSchema(8, 0, 85), '120k · elite coach · grinder – the verbatim v85 value').toBe(PRE_V86.eliteGrinder)
+    expect(careerHashAtSchema(0, 1, 85), '8k · self-coached · player – the verbatim v85 value').toBe(PRE_V86.selfTravelling)
+  })
+
   it('⭐⭐⭐ v85: rolling the schema back to 84 – dropping `pregnancy`, `children` and `comeback` – returns the v84 CAREER on all three', () => {
     // ⭐⭐ AN IDENTITY, v84's OWN KIND, AND THE CASE NAME SAYS SO because the per-key diff proved it
     // before a constant was touched. v85 appends THREE world keys – `pregnancy` and `children`, the
