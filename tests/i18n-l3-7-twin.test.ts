@@ -80,6 +80,11 @@
 //   next-draw digests moved. ⭐ THE PLATFORM GAP HOLDS AT 17 LEAVES (darwin vs linux, at main and at this tree alike – the coach-price
 //   quotes, snapshot-side only). Captures: L37_CAPTURE on this Mac; podman --platform linux/amd64 node:22, the tree copied in by tar
 //   without node_modules/dist, npm ci inside, --testTimeout=900000.
+// ⚠ REFRESHED 21.12 (protected entries, step C, schema v97, both platforms): 28 changed leaves, 7 new, 0 gone – IDENTICAL sets on darwin and on linux.
+//   The changed: `world`, `snapshot` and the two `schemaVersion` leaves (`worldFields`, `snapshotFields`) of all 7 careers; the new: `snapshotFields.protectedEntries`
+//   (`null`) on all 7 – the wire key the step adds, null for a career that never paused for motherhood. Zero row, text or next-draw digests moved: this twin saying the
+//   wave changed no English and no draws for these careers. NO control capture was taken (the leaf set is exactly the version stamp plus the one new null wire key, which the step's own diff predicts); captures: darwin `L37_CAPTURE` here, linux podman --platform linux/amd64 node:22, npm ci inside.
+//   ⭐ THE PLATFORM GAP HOLDS AT 17 LEAVES (darwin vs linux on the new tree).
 //
 // ⚠⚠ TWO PLATFORM FAMILIES, BOTH TRUE (10.10, the day-long hunt). The PR runner (ubuntu/x64,
 // node 22) produces snapshot digests no darwin/arm64 machine can – measured to the last cell: a
