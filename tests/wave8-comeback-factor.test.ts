@@ -379,7 +379,12 @@ describe('wave 8 T6 D – the factor is a function of time and of nothing else',
     // `comeback?: { returnedWeek: number } | null`, so the freeze, the world and every ledger on it
     // are out of scope at the call site rather than merely unread.
     const decl = scriptCodeOf(
-      region(engineModuleSource('world'), 'comeback?: {', 'kidMatchPlayerFor'),
+      // ⚠ RE-AIMED 21.12, protected entries step C – THE FENCE IS UNMOVED, THE REGION WAS WIDENING. The end marker was `kidMatchPlayerFor`, which
+      // after the declaration in `player.ts` is next found in `snapshot.ts` – and the new module `protectedEntry.ts` sorts BETWEEN them in the
+      // concatenation, so the «declaration» read through a whole file that names `protectedRank` and the pin went red for a reason that was not
+      // the factor's type (step A did not touch `player.ts`: the arg type still reads `comeback?: { returnedWeek: number } | null`).
+      // The end is now the next parameter of the same signature, which is a region of the declaration alone and cannot widen by a file arriving.
+      region(engineModuleSource('world'), 'comeback?: {', '  surface: Surface,'),
     )
     expect(decl.includes('returnedWeek'), 'the one field it is given').toBe(true)
     expect(decl.includes('protectedRank'), '⚠ and not the freeze, which would have carried a ledger in').toBe(false)

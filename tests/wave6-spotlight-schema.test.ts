@@ -321,7 +321,8 @@ describe('wave 6 T1 B – the walk over `loveEpisodes`, on a payload built for i
     // ⚠ RE-AIMED 12.10 BY v94 (round 49 №8 – the wedding-milestone net): one more migrated head of the same v83 probe – its episode row rides into v94.json exactly as it rode into v84–v93.
     // ⚠ RE-AIMED 21.10 BY v95 (r53 M9 – the partner's name; re-aim by M9b): one more migrated head of the same v83 probe – its two episode rows ride into v95.json exactly as they rode into v84–v94.
     // ⚠ RE-AIMED 19.12, r54 step 3 – the mother's echoes' facts: one more migrated head of the same v83 probe – v96.json is v95.json through a step that writes three totals keys.
-    expect(carrying, 'exactly the wave-7 probe and its migrated heads hold an attachment, and no older golden ever has').toEqual(['v83.json', 'v84.json', 'v85.json', 'v86.json', 'v87.json', 'v88.json', 'v89.json', 'v90.json', 'v91.json', 'v92.json', 'v93.json', 'v94.json', 'v95.json', 'v96.json'])
+    // ⚠ RE-AIMED 21.12, protected entries step C: one more migrated head of the same v83 probe – v97.json is v96.json through a step that touches only a live comeback's ledger.
+    expect(carrying, 'exactly the wave-7 probe and its migrated heads hold an attachment, and no older golden ever has').toEqual(['v83.json', 'v84.json', 'v85.json', 'v86.json', 'v87.json', 'v88.json', 'v89.json', 'v90.json', 'v91.json', 'v92.json', 'v93.json', 'v94.json', 'v95.json', 'v96.json', 'v97.json'])
   })
 
   it('⭐⭐⭐ back-fills all four fields on EVERY row – a live one and an ended one, in one payload', () => {
