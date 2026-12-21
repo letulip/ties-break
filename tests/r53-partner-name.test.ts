@@ -259,8 +259,9 @@ describe('v95 – the migration', () => {
   })
 
   // ⚠ RE-AIMED 19.12, r54 step 3 – the mother's echoes' facts: the head golden is v96.json now, and the claim is the head's – a head save migrates to itself.
-  it('the golden head (v96) round-trips through the migration unchanged', () => {
-    const raw = JSON.parse(readFileSync('tests/fixtures/saves/v96.json', 'utf8'))
+  // ⚠ RE-AIMED 21.12, protected entries: the head is v97 now – the same round-trip claim, one rung up.
+  it('the golden head (v97) round-trips through the migration unchanged', () => {
+    const raw = JSON.parse(readFileSync('tests/fixtures/saves/v97.json', 'utf8'))
     const again = migrateSave(JSON.parse(JSON.stringify(raw)))
     expect(JSON.parse(JSON.stringify(again))).toEqual(raw)
   })
