@@ -21,7 +21,7 @@ Owner decisions, newest last. Working agreements – revisit explicitly, don't s
 
 ## Where the current answer lives
 
-**Generated** by `npm run decisions` from the headings below – 183 dated entries, newest 2026-12-19. Do not hand-edit this block; `npm run decisions:check` fails when it is stale.
+**Generated** by `npm run decisions` from the headings below – 184 dated entries, newest 2026-12-21. Do not hand-edit this block; `npm run decisions:check` fails when it is stale.
 
 This is a ROUTE, not a ruling. "Current" means the newest entry in that area – open it and read the
 entry itself, which is the record. An entry can revise part of an earlier one without replacing it,
@@ -43,7 +43,7 @@ the owner made. Nothing below the block has been edited: the archive is append-o
 | process-and-git | 37 | [ROUND 54: «СТРОИМ» ON STEPS 2–8](#19122026--round-54-строим-on-steps-28) | 2026-12-19 |
 | product-and-scope | 8 | [LOCALIZATION: THE NINE QUESTIONS RULED, PLUS THREE ORDERS – THE STACK LANDS WITH THE INTAKE](#07102026--localization-the-nine-questions-ruled-plus-three-orders--the-stack-lands-with-the-intake) | 2026-10-07 |
 | ranking-and-ladder | 10 | [ROUND 46 OPENS: THE LADDER TARGETS, HOUSE INFLATION, NO IN-BROWSER LLM, THE EVENT PICTURES, AND THE SUCCESSION SEED](#05102026--round-46-opens-the-ladder-targets-house-inflation-no-in-browser-llm-the-event-pictures-and-the-succession-seed) | 2026-10-05 |
-| saves-and-schema | 4 | [NO PLAYERS, SO THE SAVE DOORS ANSWER TO ONE RULE: THE PLAYER NEVER GETS STUCK](#26092026--no-players-so-the-save-doors-answer-to-one-rule-the-player-never-gets-stuck) | 2026-09-26 |
+| saves-and-schema | 5 | [PROTECTED ENTRIES: THE COUNTER BEFORE BOOKING, THE EXACT REFUND, NO WAITING FOR A SCHEMA MOVE](#21122026--protected-entries-the-counter-before-booking-the-exact-refund-no-waiting-for-a-schema-move) | 2026-12-21 |
 | simulation-and-balance | 8 | [THE FEEDBACK CHANNEL BUILT, AND THE SHARE TYPE MEASURED RATHER THAN GUESSED](#30092026--the-feedback-channel-built-and-the-share-type-measured-rather-than-guessed) | 2026-09-30 |
 | ui-and-copy | 6 | [THE SECOND MORNING BATCH: FONTS GO, COPY RULINGS, TWO EMBEDS](#10102026--the-second-morning-batch-fonts-go-copy-rulings-two-embeds) | 2026-10-10 |
 | world-and-field | 2 | [⚠⚠ THE LIVE PROFESSIONAL TABLE, CORRECTED: WINNINGS REPLACE A SHARE OF THE BOOK](#19082026---the-live-professional-table-corrected-winnings-replace-a-share-of-the-book-waveround22) | 2026-08-19 |
@@ -6357,3 +6357,15 @@ ledger): the specialists' gates go, the psychologist's card says what the measur
 he raises her composure, about one point of wins, no promise about tight matches – and her word on
 advertising with the house's disposition waits for a second wave, so the family academy ships
 without the daughter's refusal for now.
+
+## 21.12.2026 – PROTECTED ENTRIES: THE COUNTER BEFORE BOOKING, THE EXACT REFUND, NO WAITING FOR A SCHEMA MOVE
+
+- A Game Jolt player's ask (to see how many protected entries stay for later before he books)
+  came to the architect as a research task. The research found the refund on withdrawal wrong in
+  three reproduced cases (the last entry is never handed back; one gifted; one lost).
+- His word the same day: «Давай по своей рекомендации и фразы… сделай что-то, я скажу да, нет,
+  или поправлю. Непонятно, чего нам ждать возврата схемы. Мы ни к чему не привязаны, как обычно,
+  игроков нет, так что можно делать все что угодно.»
+- So: the counter on both booking paths, a per-booking record of how she was admitted (schema
+  v96 → v97) and the exact refund are built in one wave; the five lines are the architect's drafts
+  for his yes, no or edit. Spec: [protected-entries](specs/protected-entries-2026-12.md).
