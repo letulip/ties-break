@@ -252,7 +252,8 @@ describe('v95 – the migration', () => {
     save.lifeLog = [...(save.lifeLog ?? []), { week: 350, kind: 'engaged', detail: 'p:300', answer: 'bless' }]
     const world = migrateSave(save)
     // ⚠ RE-AIMED 19.12, r54 step 3 – the mother's echoes' facts: the migration now runs on to the v96 head; the v95 claims below are unchanged.
-    expect(world.schemaVersion).toBe(96)
+    // ⚠ AND AGAIN AT v97 (21.12, protected entries – `comeback.protectedRank` `+spentOn`): the head moved; nothing this pin is about did.
+    expect(world.schemaVersion).toBe(97)
     expect(world.loveEpisodes!.map((e) => e.nameKnownWeek)).toEqual([200, 350, null])
     expect(world.loveEpisodes!.map((e) => e.partnerName)).toEqual(['Ivo', 'Zeno', null])
   })

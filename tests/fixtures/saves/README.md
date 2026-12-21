@@ -139,3 +139,4 @@ regenerates a v6+ world, so their contents are exercised as *shape*, not size) t
 readable.
 
 When you add a new fixture, keep it small but structurally faithful to that exact schema version.
+| v97 | `comeback.protectedRank` `+spentOn: string[]` – **THE PROTECTED ENTRY RECORDED PER BOOKING** (21.12; `docs/specs/protected-entries-2026-12.md` §3.1): the ids of the events whose entry spent one of the twelve, so a withdrawal gives back exactly that entry. A non-null record gets `[]`; a pre-v97 booking is not refunded protection on withdrawal. The fixture is v96.json through the migration: `comeback` is null there, so the only change is the version stamp – the live-freeze arm is covered by `tests/protected-entries-record.test.ts`. |

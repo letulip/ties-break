@@ -485,7 +485,8 @@ describe('C · the migration – a latch only where the cached rank is 1 as the 
     // ⚠ AND AGAIN AT v94 (12.10, round 49 №8 – the wedding-milestone net): the head moved, the v91 recipe below did not.
     // ⚠ AND AGAIN AT v95 (22.10, r53 M9 – `nameKnownWeek` on the love-episode rows): the head moved, the v91 recipe below did not.
     // ⚠ AND AGAIN AT v96 (19.12, r54 step 3 – the mother's echoes' facts: three `careerTotals` keys, six `motherCareer` ones): the head moved; nothing this pin is about did.
-    expect(SAVE_SCHEMA_VERSION).toBe(96)
+    // ⚠ AND AGAIN AT v97 (21.12, protected entries – `comeback.protectedRank` `+spentOn`): the head moved; nothing this pin is about did.
+    expect(SAVE_SCHEMA_VERSION).toBe(97)
     expect((read(91) as { schemaVersion: number }).schemaVersion).toBe(91)
     // ⚠ RE-AIMED 06.10 BY v92 (SUCCESSION S1, the calendar's start year): the head moved, so migrating v90.json now arrives at v92 – the recipe is unchanged.
     // v91.json is its output MINUS the two things the later step adds (`startYear` and the version number), and v92.json is the whole of it.

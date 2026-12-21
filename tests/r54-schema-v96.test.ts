@@ -83,7 +83,8 @@ describe('r54 step 3 – schema v96', () => {
     raw.masseurHired = true
     raw.psychologistHired = false
     const world = migrateSave(raw)
-    expect(world.schemaVersion).toBe(96)
+    // ⚠ AND AGAIN AT v97 (21.12, protected entries – `comeback.protectedRank` `+spentOn`): the head moved; nothing this pin is about did.
+    expect(world.schemaVersion).toBe(97)
     expect(world.careerTotals.longestLayoff).toEqual({ weeks: 11, kind: 'stress fracture', week: 90 })
     expect(world.careerTotals.everMasseur).toBe(true)
     expect(world.careerTotals.everPsychologist).toBe(false)

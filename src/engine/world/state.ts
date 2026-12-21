@@ -359,7 +359,7 @@ import type { AcademySupport } from '../academy'
 // v96 – THE MOTHER'S ECHOES' FACTS, ONE STEP (round 54, step 3, 19.12, docs/specs/mother-echoes-2026-12.md §9): `careerTotals.longestLayoff | everMasseur | everPsychologist`, `dynasty.motherCareer.longestLayoff | hadMasseur | hadPsychologist | kitHouse | adHouses | academyStage`, and an optional `AdOfferTerms.returnAfter` nobody writes yet (step 7 is its writer).
 // ⚠ v96: THE LONGEST-LAYOFF BACKFILL READS WHAT SURVIVED the twenty-row prune – wrong in about one career in a hundred; a pre-v96 daughter gets the empty answer, so her echoes do not fire.
 // ⚠ v96: ZERO DRAWS – facts written at their choke points (the recovery branch, the two hire functions); the frozen capture (41550 / e6b0c709) is untouched.
-export const SAVE_SCHEMA_VERSION = 96
+export const SAVE_SCHEMA_VERSION = 97
 
 
 
@@ -1856,7 +1856,17 @@ export interface ComebackState {
    *  at `pausesWeek`, `entriesLeft` the twelve it buys counting down per entry, `validUntilWeek` the
    *  156-week horizon (RULED 20.09 – the real rule's own shape: since 2019, frozen entry standing,
    *  3 years). */
-  protectedRank: { rank: number; entriesLeft: number; validUntilWeek: number } | null
+  protectedRank: {
+    rank: number
+    entriesLeft: number
+    validUntilWeek: number
+    /** ⭐ v97 (21.12) – **THE IDS OF THE EVENTS WHOSE ENTRY SPENT ONE OF THE TWELVE.** `enterEvent` pushes the id
+     *  in the statement group that counts one off; `releaseEntry` – the one exit that hands the fee back – returns
+     *  the entry iff the id is here, and removes it. Before v97 the refund RE-ASKED the gate and could disagree with
+     *  the answer given at entry (docs/specs/protected-entries-2026-12.md §2). ⚠ Never holds an id that is not in
+     *  `world.entries`: every exit that keeps the entry spent drops the id too (`forgetSpentEntries`). */
+    spentOn: string[]
+  } | null
   /** ⭐⭐⭐ v85 T6 – **HOW SHE MEANS TO COME BACK**, `null` until the blocking `'return-plan'` beat is
    *  answered. **MOVED HERE FROM `PregnancyState` BY THE ARCHITECT'S RULING A (20.09)** – T1 shipped
    *  it there, T5 proved it unreachable (the record is cleared on both arms of the decision, so by the
