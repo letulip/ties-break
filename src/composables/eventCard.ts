@@ -25,6 +25,7 @@ import { useGameStore } from '../stores/game'
 import { venueArtUrl } from '../art/venues'
 import { surfaceStyleAffinity } from '../engine/match/style'
 import { eventText, t } from '../i18n'
+import { weekLabel } from '../i18n/dates'
 import type { CopyRef } from '../shared/i18n'
 import type { Surface } from '../engine/match/types'
 import type { TierId } from '../engine/season/types'
@@ -223,6 +224,30 @@ export function rankText(rank: number | null): string {
  *  else in the app; only the sentence around it is translated. */
 export function coachCautionText(e: { coachCaution?: string; coachCautionC?: CopyRef }): string {
   return e.coachCaution ? eventText({ text: e.coachCaution, c: e.coachCautionC }) : ''
+}
+
+/** ⭐ PROTECTED ENTRIES (docs/specs/protected-entries-2026-12.md §3.3) – THE ONE SENTENCE BOTH SCREENS PRINT ABOUT THE FREEZE. The label is the ENGINE's (`UpcomingEvent.protectedEntry`, decided in
+ *  `engine/world/protectedEntry.ts`) and this only turns it into words: no track, count or week is compared here, which is what keeps a card from disagreeing with the turnstile (the parity class).
+ *  `null` where the engine put no label, or the career has no freeze record. The number in lines 1–2 is the snapshot's own `left`; the date in line 5 goes through `weekLabel`, like every date on these cards. */
+export function protectedEntryLine(
+  event: { protectedEntry?: 'uses' | 'spare' | 'used' | 'spent' | 'expired' },
+  protectedEntries: { left: number; validUntilWeek: number } | null | undefined,
+  startYear: number,
+): string | null {
+  if (!event.protectedEntry || !protectedEntries) return null
+  const left = protectedEntries.left
+  switch (event.protectedEntry) {
+    case 'uses':
+      return t('Protected entries left: {0}. This tournament uses one.', [left])
+    case 'spare':
+      return t('Protected entries left: {0}. This tournament uses none.', [left])
+    case 'used':
+      return t('Entered on her protected ranking.')
+    case 'spent':
+      return t('Her protected entries are used up.')
+    case 'expired':
+      return t('Her protected ranking ran until {0}.', [weekLabel(protectedEntries.validUntilWeek, startYear)])
+  }
 }
 
 export function useEventCard(): {
