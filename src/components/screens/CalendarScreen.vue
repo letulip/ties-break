@@ -1427,6 +1427,17 @@ const showGo = computed(() => !game.snapshot?.pending)
   position: relative;
 }
 
+/* ⚠ THE CARD'S SENTENCES STAND ABOVE THE PHOTOGRAPH TOO (21.12, seen on the real screen at 576 – no mounted snapshot had
+   shown it). The art is `position: absolute` and so paints over every STATIC sibling: a sentence longer than the dark
+   third of the card lost its second half under the court. The freeze's line is the one that made it visible, because
+   its point is its last two words («uses one» / «uses none»); the coach's line and the fatigue line had the same
+   seat and the same loss. Lifted the way the chips, the odds and the controls already are – no size, colour or word. */
+.cal-card .caution-note,
+.cal-card .coach-note,
+.cal-card [data-protected-entry] {
+  position: relative;
+}
+
 .cal-card-odds {
   display: flex;
   align-items: center;

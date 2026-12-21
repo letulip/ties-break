@@ -13,6 +13,7 @@
 //   · `marker` put back to a `ref` holding the copy it was opened with         → «the OPEN card shows the new sentence» (both replacements) and «the card closes when the event is gone»
 //   · `protectedEntryLine` mapping `uses` to the `spare` sentence               → «the open card prints the uses sentence»
 //   · the null guard dropped from the line                                       → «with protectedEntries null the card prints nothing»
+//   · the sentence dropped from the «lifted above the photograph» rule (21.12)   → «the sentence stands above the photograph»
 import { describe, expect, it } from 'vitest'
 import { mount, type VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
@@ -54,6 +55,18 @@ describe('Calendar – the marker card prints the engine\'s label', () => {
   it('the open card prints the uses sentence, with the snapshot\'s own count', async () => {
     const w = await openFirstCard(snapWith(base, 'uses', 4))
     expect(line(w)).toBe('Protected entries left: 4. This tournament uses one.')
+    w.unmount()
+  })
+
+  // ⭐ ADDED 21.12 AFTER THE REAL SCREEN SHOWED IT (576 wide, a real build): the card's photograph is `position: absolute` and paints over every STATIC
+  // sibling, so the sentence lost its second half – «uses one» – under the court. happy-dom has no paint, so this asks the one fact that decides the
+  // paint order: the photograph is out of flow and the sentence is positioned, like the chips and the controls beside it.
+  // MUTATION: the `.cal-card [data-protected-entry]` selector removed from the scoped rule → this case reads `static` and goes red.
+  it('the sentence stands above the photograph (positioned, as the chips and the controls are)', async () => {
+    const w = await openFirstCard(snapWith(base, 'uses', 4))
+    expect(getComputedStyle(w.find('.cal-card-art').element).position, 'control: the art is out of flow').toBe('absolute')
+    expect(getComputedStyle(w.find('.cal-card-chips').element).position, 'control: the chips are lifted').toBe('relative')
+    expect(getComputedStyle(w.find('[data-protected-entry]').element).position).toBe('relative')
     w.unmount()
   })
 
