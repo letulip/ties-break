@@ -15,16 +15,23 @@ export type ProtectedEntriesView = NonNullable<Snapshot['protectedEntries']>
 /** The ONE label a card may print about the freeze, decided here and only here – a screen translates it, never
  *  re-derives it (the parity class, `docs/specs/engine-ui-parity-2026-09.md`). It NEVER changes `level`: a label, not a
  *  refusal. `undefined` for every career with no freeze record, for rungs off the W ladder, for an entry made on her
- *  live rank and for every refusal that is not the acceptance cut's. */
+ *  live rank, for every refusal that is not the acceptance cut's, and for a card that cannot be booked at all – the
+ *  list has closed, or the week already holds an entry. */
 export function protectedEntryNote(
   world: WorldState,
-  event: { id: string; tier: keyof typeof TIERS; week: number },
+  event: { id: string; tier: keyof typeof TIERS; week: number; deadlineWeek: number },
   gate: EntryStatus,
   isEntered: boolean,
 ): ProtectedEntryNote | undefined {
   const freeze = world.comeback?.protectedRank ?? null
   if (freeze === null) return undefined
   if (isEntered) return freeze.spentOn.includes(event.id) ? 'used' : undefined
+  // ⚠ SILENT WHERE NO BOOKING CAN BE MADE (21.12 – found on the real Season screen, which no hand-built snapshot had shown:
+  // a card reading «Entries closed» still said «This tournament uses one»). `enterEvent` refuses past the deadline and on a
+  // week that already holds an entry BEFORE it ever asks the gate, so the gate's verdict alone is not «she can book this».
+  // Both reads are `enterEvent`'s own two lines, in its order; every label below is about a booking and says nothing here.
+  if (world.week > event.deadlineWeek) return undefined
+  if (world.season.some((e) => e.week === event.week && world.entries.includes(e.id))) return undefined
   if (gate.level !== 'blocked') {
     if (gate.onProtectedRank) return 'uses'
     if (TIERS[event.tier].track === 'wta' && freeze.entriesLeft > 0 && event.week < freeze.validUntilWeek) return 'spare'

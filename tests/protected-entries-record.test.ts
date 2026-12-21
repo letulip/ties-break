@@ -324,6 +324,35 @@ describe('protected entries B – `protectedEntryNote`', () => {
     expect(noteOf(world, events[0])).toBeUndefined()
   })
 
+  // ⭐ ADDED 21.12 AFTER THE REAL SCREEN SHOWED IT: a Season card reading «Entries closed» carried «This tournament uses one». The label is about a
+  // booking, and `enterEvent` refuses these two cards before it asks the gate – so the gate's open verdict is not the whole answer.
+  it('absent – the entry list has CLOSED (`enterEvent` refuses it; an entered one keeps `used`)', () => {
+    for (const arm of ['uses', 'spare', 'spent'] as const) {
+      const { world, events } = posed(`pe-b-closed-${arm}`, 1, arm === 'spent' ? 0 : TWELVE)
+      if (arm === 'spare') liveStanding(world, 'in')
+      expect(noteOf(world, events[0]), `control: ${arm} while the list is open`).toBe(arm)
+      events[0].deadlineWeek = world.week - 1
+      expect(() => enterEvent(world, events[0].id), 'control: the engine refuses the booking').toThrow()
+      expect(noteOf(world, events[0]), `${arm}: no booking, no label`).toBeUndefined()
+    }
+    const { world, events } = posed('pe-b-closed-used', 1)
+    enterEvent(world, events[0].id)
+    events[0].deadlineWeek = world.week - 1
+    expect(noteOf(world, events[0]), 'she is IN it – the entered card still says what it cost').toBe('used')
+  })
+
+  it('absent – the week already holds an entry (the sibling card cannot be booked; the entered one keeps `used`)', () => {
+    const { world, events } = posed('pe-b-taken', 1)
+    const sibling = injectEvent(world, { week: events[0].week, id: 'pe-sibling', deadlineWeek: events[0].deadlineWeek })
+    expect(noteOf(world, sibling), 'control: open, and the freeze is the door').toBe('uses')
+    enterEvent(world, events[0].id)
+    expect(() => enterEvent(world, sibling.id), 'control: one event a week').toThrow()
+    expect(noteOf(world, sibling)).toBeUndefined()
+    expect(noteOf(world, events[0])).toBe('used')
+    withdrawEvent(world, events[0].id)
+    expect(noteOf(world, sibling), 'and the week is free again').toBe('uses')
+  })
+
   it('the wire – `UpcomingEvent.protectedEntry` is present when the engine decides it and ABSENT otherwise; the counter rides the snapshot', () => {
     const { world, events } = posed('pe-b-wire', 2, 9)
     const rows = upcomingEvents(world)
