@@ -41,11 +41,19 @@ a box it has not proven with a command in this session.
    ⭐ Check the mtime, or use a prefix unique to the run. A stale green is worse than a red: red stops
    you, stale ships.
 
-2a-bis. **⚠ `npm run test:component`, ALWAYS** (29.09, learned from a red PR: CLAUDE.md calls it
-   «the only real UI regression gate», and it was in nobody's gate list – ten CI failures shipped
-   past a green `check`, which does not run it). ~45s locally.
+2a-bis. **⚠ THE COMPONENT SUITE IS INSIDE `check`** – `npm run test:component` is one of its steps
+   and has been since 05.08 (`eea12102`), so step 2's `CHECK_EXIT=0` covers it and no second run is
+   owed. Quote its «Test Files … passed» line from the check log beside the box.
 
-       npm run test:component > /tmp/pr-component.log 2>&1; echo "COMPONENT_EXIT=$?" >> /tmp/pr-component.log
+   ⚠⚠ **THIS STEP USED TO GIVE A WRONG REASON, CORRECTED 22.12** (the owner's review). It said the
+   29.09 red PR happened because the suite «was in nobody's gate list» and `check` «does not run
+   it». `check` ran it that day. The real cause is in the fix's own commit (`0b71df42`): **the Mac
+   ran Node 26 and CI runs Node 22.** Node 26's experimental global `localStorage` shadowed
+   happy-dom's, ten tests reasoned from its absence and went red on the runner; seven more were a
+   wall-time race – 500 counted flushes ran out on a 2-core runner about twenty times slower.
+   What that teaches is the container arm's lesson (step 2c), not a missing gate: **a suite green
+   on this machine is green for this machine's Node and this machine's speed.** `tests/component/
+   setup.ts` makes the storage absence deliberate now, and the waits are time-bound.
 
 2b. **⚠ `npm run test:e2e`, ALWAYS, the same way** (owner, 29.08: «добавить в skill pull-request и
    гонять на локале как условие отправки кода на сервер»). Measured that day: **30 tests, 22 seconds,
