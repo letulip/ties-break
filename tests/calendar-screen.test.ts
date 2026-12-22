@@ -786,7 +786,11 @@ describe('the marker opens ONE event, with enter-or-close', () => {
     // next statement after `enterMarker` and the first one that is not part of it.
     const enter = region(screen, 'function enterMarker', 'useEventCard()')
     expect(enter).toContain('game.enterEvent(e.id)')
-    expect(enter).toContain('marker.value = null')
+    // ⚠ RE-AIMED BY PROTECTED ENTRIES STEP C (21.12): the card no longer holds the event itself –
+    // it holds `markerId` and reads the event from the live snapshot (so the freeze's sentence stays
+    // current after a booking). The claim is UNCHANGED: Enter books, and then the card goes away –
+    // the clearing statement is now `markerId.value = null`, and the pin asserts that one.
+    expect(enter).toContain('markerId.value = null')
     // withdrawing and cancelling stay where the whole horizon is in view
     expect(screen).not.toContain('withdrawEvent')
     expect(screen).not.toContain('cancelEntry')

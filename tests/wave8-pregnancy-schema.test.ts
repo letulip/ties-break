@@ -180,6 +180,13 @@ function craftedPregnancy(): Record<string, unknown> {
  *  numbers, which is half of why this key exists), and `entriesLeft` is PARTLY SPENT, because the
  *  whole reason the freeze is state rather than a derivation is that it counts down. A step that
  *  clobbered this would silently hand a career back its twelve entries. */
+// ⚠ RE-AIMED 21.12, protected entries step C: a migrated comeback is the crafted one PLUS the v97 ledger `spentOn: []` on its live freeze (the head
+// step is `??=`, so it adds the key and touches nothing else). `craftedComeback()` stays the shape a v84-era payload holds; this is what the head reads back.
+function craftedComebackMigrated(): Record<string, unknown> {
+  const c = craftedComeback() as { protectedRank: Record<string, unknown> }
+  return { ...c, protectedRank: { ...c.protectedRank, spentOn: [] } }
+}
+
 function craftedComeback(): Record<string, unknown> {
   return {
     returnedWeek: 886,
@@ -363,7 +370,8 @@ describe('wave 8 T1 B – the keep-branch, on a payload built for it', () => {
     const kept = craftedComeback()
     const lived = { ...v84(), schemaVersion: 84, comeback: JSON.parse(JSON.stringify(kept)) }
     const out = rec(migrateSave(lived))
-    expect(out.comeback, 'a comeback already on the record is kept whole, freeze and all').toEqual(kept)
+    // ⚠ RE-AIMED 21.12 (protected entries step C): `kept` plus the ledger the v97 step adds to a live freeze – nothing of hers is lost or reset.
+    expect(out.comeback, 'a comeback already on the record is kept whole, freeze and all').toEqual(craftedComebackMigrated())
     // ⚠ AND THE OTHER TWO STILL BACK-FILL on the same payload, which is what makes the three `??=`
     // lines independent rather than one gate. This particular combination is also the REAL shape of a
     // returned career one wave on: the pregnancy CLEARED at the return (which is what makes W5's
@@ -410,7 +418,7 @@ describe('wave 8 T1 B – the keep-branch, on a payload built for it', () => {
     // serialisation of two walks, so a v87 step that wrote `conceivedWeek` differently on the second
     // pass would redden there whatever this line said.
     expect(rec(once).pregnancy, 'and it is still hers').toMatchObject(craftedPregnancy())
-    expect(rec(once).comeback, 'and so is the comeback, entries and all').toEqual(craftedComeback())
+    expect(rec(once).comeback, 'and so is the comeback, entries and all').toEqual(craftedComebackMigrated())
   })
 })
 

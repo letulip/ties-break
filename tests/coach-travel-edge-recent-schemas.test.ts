@@ -1,4 +1,4 @@
-// THE FROZEN CAREERS, THE RUNGS AT THE TOP – v96 down to v86 (⚠ 19.12 r54 N10: v85's rung moved to -late-schemas when step 3's v96 made this the eleventh – the ratchet's standing cut, bar unmoved; v84's went the same way on 12.10, when r49 №8's v94 did, and v83's on 09.10).
+// THE FROZEN CAREERS, THE RUNGS AT THE TOP – v97 down to v87 (⚠ 21.12 protected entries step C: v86's rung moved to -late-schemas when v97 made this the eleventh – the ratchet's standing cut, bar unmoved; ⚠ 19.12 r54 N10: v85's rung moved to -late-schemas when step 3's v96 made this the eleventh – the ratchet's standing cut, bar unmoved; v84's went the same way on 12.10, when r49 №8's v94 did, and v83's on 09.10).
 //
 // ⚠⚠ WHY THIS FILE EXISTS, AND IT IS THE THIRD TIME THIS FAMILY HAS BEEN CUT FOR THE SAME REASON.
 // birpc's RPC window is a hard 60 s and it is not raisable; a file whose tests cross it fails the job
@@ -49,7 +49,6 @@
 import { describe, it, expect } from 'vitest'
 import {
   careerHashAtSchema,
-  PRE_V86,
   PRE_V87,
   PRE_V88,
   PRE_V89,
@@ -59,9 +58,21 @@ import {
   PRE_V93,
   PRE_V94,
   PRE_V96,
+  PRE_V97,
 } from './coachTravelEdgeFixtures'
 
 describe('the byte-identity of a career that does not travel', () => {
+  it('⭐⭐⭐ v97: rolling the schema back to 96 – dropping `spentOn` from a live comeback freeze, of which no frozen career holds one – returns the v96 CAREER on all three', () => {
+    // ⭐⭐ v97 (protected entries, step C, 21.12) adds `spentOn: string[]` to `comeback.protectedRank` – and a frozen career is 156 weeks old and sixteen: no
+    // motherhood, so `comeback` is `null` for the whole walk and the peel in `careerHashAtSchema` removes nothing (the v88/v90/v91 shape). The claim is the
+    // identity all the same: the wave moved these careers through NOTHING but what the peel removes – the version number inside the hash. ⚠ THE THREE
+    // LITERALS ARE `FROZEN`'s cells as they stood at v96 (fbc08920's parent tree, green in coach-travel-edge.test.ts), and the live eleven cells were re-stamped
+    // beside them; `careerHashAtSchema(·, ·, 96)` returns these character for character.
+    expect(careerHashAtSchema(5, 0, 96), '25k · middle coach · grinder – the verbatim v96 value').toBe(PRE_V97.middleGrinder)
+    expect(careerHashAtSchema(8, 0, 96), '120k · elite coach · grinder – the verbatim v96 value').toBe(PRE_V97.eliteGrinder)
+    expect(careerHashAtSchema(0, 1, 96), '8k · self-coached · player – the verbatim v96 value').toBe(PRE_V97.selfTravelling)
+  })
+
   it('⭐⭐⭐ v96: rolling the schema back to 95 – dropping the three new `careerTotals` keys – returns the v95 CAREER on all three', () => {
     // ⭐⭐ v96 (round 54, step 3, 19.12) writes `longestLayoff`, `everMasseur` and `everPsychologist` on EVERY world, so the peel really drops
     // something. ⚠ 19.12 r54 N10: HARVESTED – `PRE_V96`'s three literals were placeholders until the round's close; they are `main`'s v95
@@ -214,26 +225,5 @@ describe('the byte-identity of a career that does not travel', () => {
     expect(careerHashAtSchema(5, 0, 86), '25k · middle coach · grinder – the verbatim v86 value').toBe(PRE_V87.middleGrinder)
     expect(careerHashAtSchema(8, 0, 86), '120k · elite coach · grinder – the verbatim v86 value').toBe(PRE_V87.eliteGrinder)
     expect(careerHashAtSchema(0, 1, 86), '8k · self-coached · player – the verbatim v86 value').toBe(PRE_V87.selfTravelling)
-  })
-
-  it('⭐⭐⭐ v86: rolling the schema back to 85 – dropping `dynasty` – returns the v85 CAREER on all three', () => {
-    // ⭐⭐ AN IDENTITY, v84's AND v85's OWN KIND, AND THE CASE NAME SAYS SO because the measurement was
-    // taken before a constant was touched. v86 appends ONE world key – `dynasty`, whose daughter she
-    // is (the dynasty spec §3, his go of 22.09) – written ONCE at `createWorld` FROM THE HANDOVER's
-    // optional fifth argument, and `openCareer` hands over no dynasty, so every career in this file
-    // carries the literal `null` for the whole of its life.
-    //
-    // ⚠⚠ THE WRITER'S OWN SIGNATURE IS THE WHOLE ARGUMENT – v84's `prologueTrace` rung, verbatim,
-    // and for once the parallel is exact rather than approximate: no tick, however long, writes this
-    // key, because its ONE writer takes its value from an argument no career in this file is given.
-    // A red HERE beside a green freeze means something started writing `world.dynasty` inside the
-    // tick, which `createWorld`'s own note forbids in as many words.
-    //
-    // ⚠ THE MEASUREMENT is in the block over `PRE_V86` in tests/coachTravelEdgeFixtures.ts: the three
-    // values below are the three `FROZEN` constants this repo shipped on `main`, reproduced character
-    // for character by the peel. Eleven live cells moved and every rollback rung held.
-    expect(careerHashAtSchema(5, 0, 85), '25k · middle coach · grinder – the verbatim v85 value').toBe(PRE_V86.middleGrinder)
-    expect(careerHashAtSchema(8, 0, 85), '120k · elite coach · grinder – the verbatim v85 value').toBe(PRE_V86.eliteGrinder)
-    expect(careerHashAtSchema(0, 1, 85), '8k · self-coached · player – the verbatim v85 value').toBe(PRE_V86.selfTravelling)
   })
 })

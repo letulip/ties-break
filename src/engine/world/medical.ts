@@ -1141,6 +1141,11 @@ export interface EntryStatus {
    *  convention in this same interface: a field present only where it means something cannot be read
    *  as a claim about a rung that has no freeze in front of it at all. */
   onProtectedRank?: boolean
+  /** ⭐ v97 – **THIS REFUSAL IS THE W LADDER'S ACCEPTANCE CUT, AND NOTHING ELSE.** Present (and `true`) on that ONE
+   *  return of `entryVerdict` and nowhere else, so `protectedEntryNote` can tell «the cut» from an availability block or
+   *  a junior door without parsing `detail`. A label: it changes no `level`. ⚠ ABSENT RATHER THAN `false` – the
+   *  `rankToEnter` convention in this interface. */
+  missedCut?: true
   /** ⭐⭐⭐ v85 T6 – **THIS ENTRY PARTS FROM THE RAMP SHE SAID SHE WOULD TAKE.** Present (and `true`)
    *  exactly when her `'return-plan'` answer was **small events first** and this entry would ride the
    *  freeze instead – which is the same reading `onProtectedRank` one field up already computes, asked
@@ -1430,6 +1435,7 @@ function entryVerdict(
           ? `${cut}. ${acceleratorRefusalDetail(event.tier, yearEnd, acceleratorUsage(world, event.week, event.tier, yearEnd))}`
           : cut,
         rankToEnter: accepts,
+        missedCut: true,
       }
     }
     // ⚠⚠ AND THE JUNIOR ACCELERATOR, ASKED OF THE EVENT'S WEEK (P1). It sits BELOW the acceptance cut

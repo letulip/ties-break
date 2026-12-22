@@ -19,6 +19,7 @@ import { eventById, refundPractice, practiceForWeek } from './bookings'
 import { captureEntryRow } from './ladder'
 import { captureMilestone, emptySeasonEntries } from './milestones'
 import { entryStatus } from './medical'
+import { forgetSpentEntries } from './protectedEntry'
 import { isCappedTier, isCappedProTier } from './entryCaps'
 import { chargeMandatoryPenalty, mandatoryBinds } from './mandatory'
 import { ECONOMY } from '../economy'
@@ -77,7 +78,12 @@ export function enterEvent(world: WorldState, eventId: string): void {
   // ⚠ `?.` ON BOTH RECORDS AND NOT A GUARD CLAUSE: `onProtectedRank` can only be true when both are
   // non-null (the gate reads them to set it), so the optional chain is the defensive read this repo
   // gives every hand-built probe world, not a second copy of the rule.
-  if (gate.onProtectedRank && world.comeback?.protectedRank) world.comeback.protectedRank.entriesLeft -= 1
+  // ⭐ v97 – AND THE ENTRY IS RECORDED IN THE SAME STATEMENT GROUP: `spentOn` is what `releaseEntry` reads to give exactly
+  // THIS entry back (docs/specs/protected-entries-2026-12.md §3.1), so the count and the record cannot part.
+  if (gate.onProtectedRank && world.comeback?.protectedRank) {
+    world.comeback.protectedRank.entriesLeft -= 1
+    world.comeback.protectedRank.spentOn.push(eventId)
+  }
   // v45 – THE SEASON MIRROR, CAPTURED HERE BECAUSE HERE IS THE ONLY PLACE IT IS TRUE.
   //
   // `captureEntryRow` reads her live best-N book – twice, in that rung's own currency – and her book is
@@ -250,17 +256,20 @@ export function releaseEntry(
   // chose. Every FORFEITING exit (a late cancel, a skip on the week, the medical forfeit) keeps it,
   // exactly as it keeps the fee and the slot: the list closed with her on it, so she used the place.
   //
-  // ⚠⚠ THE GATE IS RE-ASKED RATHER THAN RECORDED, AND THE BOUND IS NAMED RATHER THAN HIDDEN.
-  // `world.entries` is a `string[]` – there is nowhere to write «this one rode the freeze» without a
-  // schema move this task is not – so the question is put to the ONE gate again. It can disagree with
-  // the answer given at entry only if her standing MOVED in between, and both directions are bounded:
-  // if it improved, she keeps having spent one (rare, and only ever on a career that is climbing); if
-  // it got worse, the refund is capped at the ruled twelve one line below and so can never inflate the
-  // entitlement. Recorded per entry it would be exact; the cap is what makes the approximation safe.
-  // ⚠ THE CHEAP CLAUSE IS FIRST so every career without a live freeze pays nothing for this line.
-  if (world.comeback?.protectedRank && entryStatus(world, event).onProtectedRank) {
-    const freeze = world.comeback.protectedRank
-    freeze.entriesLeft = Math.min(ECONOMY.motherhood.protectedRankEntries, freeze.entriesLeft + 1)
+  // ⭐ v97 (21.12) – IT IS RECORDED, NOT RE-ASKED. `world.comeback.protectedRank.spentOn` holds the id of every event whose
+  // entry spent one of the twelve (`enterEvent` writes it where it counts one off), so the refund is EXACT: this entry
+  // goes back iff this entry was the one that spent it, and its id leaves the list. Before v97 the gate was asked again
+  // and could disagree with the answer given at entry; the probe of 21.12 found three cases it got wrong
+  // (docs/specs/protected-entries-2026-12.md §2) – (1) the last entry (1 → 0) was never given back, because at zero the
+  // gate calls the freeze dead and `onProtectedRank` is absent, so two entries taken to zero and both withdrawn came
+  // back as none; (2) an entry made on her LIVE rank whose standing then fell was refunded one she never spent
+  // (4 → 5); (3) an entry made on the freeze whose standing then rose was not refunded one she did (3 → 3).
+  // ⚠ A BOOKING FROM BEFORE v97 HAS NO ID IN THE LIST, so its withdrawal gives nothing back – the migration says why.
+  // ⚠ `Math.min` STAYS AS A DEFENSIVE BOUND at the ruled twelve; with an exact record it can no longer be reached.
+  const freezeRecord = world.comeback?.protectedRank
+  if (freezeRecord && freezeRecord.spentOn.includes(eventId)) {
+    freezeRecord.spentOn = freezeRecord.spentOn.filter((id) => id !== eventId)
+    freezeRecord.entriesLeft = Math.min(ECONOMY.motherhood.protectedRankEntries, freezeRecord.entriesLeft + 1)
   }
   // v45: AND THE SEASON MIRROR FOLLOWS THE FEE BY THE SAME RULE, which is why it is written here rather
   // than beside the other two exits. A withdrawal inside the deadline is money back and a week back, so
@@ -377,6 +386,7 @@ export function cancelEntry(world: WorldState, eventId: string): void {
     return
   }
   world.entries = world.entries.filter((id) => id !== eventId)
+  forgetSpentEntries(world) // v97 – the entry stays spent, the record of it goes
   addEvent(world, {
     week: world.week,
     type: 'info',

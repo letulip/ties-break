@@ -1,3 +1,4 @@
+// ⭐⭐⭐ RE-STAMPED 21.12.2026 – PROTECTED ENTRIES STEP C (schema v96 -> v97): THE ELEVEN LIVE CELLS, as at every bump – `FROZEN`'s three, `PRE_R28B`'s five and `PRE_NAME_VERA`'s three; 8 distinct values over 11 literal sites moved, for the VERSION NUMBER ALONE. `comeback.protectedRank.spentOn` exists only on a live freeze and a frozen career (16.6 years, 156 weeks) never pauses for motherhood, so `comeback` is `null` in all of them. PROOF IN THE ONE MEASURED PLACE: `careerHashAtSchema(·, ·, 96)` on this tree returns the three cells `FROZEN` held before the re-stamp, character for character – they are `PRE_V97`. Re-stamped by one run that printed the eleven walks; every `PRE_V*` rung held. The frozen MAIN capture is unmoved.
 // ⭐⭐⭐ RE-STAMPED 19.12.2026 – r54 N10, THE ROUND'S HARVEST (schema v95 -> v96, step 3 0f5ab87b): THE ELEVEN LIVE CELLS, as at every bump –
 // `FROZEN`'s three, `PRE_R28B`'s five and `PRE_NAME_VERA`'s three; 8 distinct values over 11 literal sites moved, 0 conflicts. ONE collector
 // run over the ten files (a temporary `toBe` through `expect.extend` appended to this module, `this.isNot` left alone, pairs to JSONL),
@@ -3529,7 +3530,7 @@ export const FROZEN = {
    *  unreadable by the other. The renumber moved all three parts together: the constant, the
    *  migration's PLACE in the append-only chain (it runs at `v === 64`, after the reveal), and the
    *  golden fixture – `v65.json`, with college's `v64.json` untouched beside it. */
-  middleGrinder: '1b468346960ccd2c0d6d25ea8d434db30f1327e87d863d4aaf22838c4798ac13',  /** PRESETS[8] · 120k wealthy family, elite coach · grinder policy (never travels)
+  middleGrinder: 'b92d08779a98d99e794c3afe00588865ae4f9b31ef890ce91cc7a9b7f34790d2',  /** PRESETS[8] · 120k wealthy family, elite coach · grinder policy (never travels)
    *
    *  ⭐⭐ RE-FROZEN FOR ROUND 28 #17-b (28.08) – AND ALONE, WHICH IS THE FINDING, exactly as the
    *  16.08 re-freeze below was alone for its own reason. The owner's ruling put a kit letter's
@@ -3658,7 +3659,7 @@ export const FROZEN = {
    *  NOT A CAREER MOVING TWICE: 8/0's inbox is character for character what it was
    *  (`kit-47`/`kit-99`/`kit-151`, all on slot 0), and the mover is round 41's own economy, already
    *  recorded in the three re-stamp blocks at the head of this file. */
-  eliteGrinder: '5e08dd9afc301a67f0e7ae6bc4df7d9b97590ffed479719e5d8deff938915474',  /** PRESETS[0] · 8k working family, SELF-COACHED · player policy (switch on, nobody to send)
+  eliteGrinder: 'f25b49ad240a91e7c6e6cedeb3da94046de2914ae9a0f34863c8c2ea7ffb5b96',  /** PRESETS[0] · 8k working family, SELF-COACHED · player policy (switch on, nobody to send)
    *
    *  ⭐⭐ RE-FROZEN A FIFTH TIME (16.08) – AND ALONE, WHICH IS THE FINDING. The owner's correction of
    *  that afternoon made the Junior Accelerator a reserved place instead of a ceiling, so a junior
@@ -3898,7 +3899,7 @@ export const FROZEN = {
    *  fork at nineteen is answered and gives the cohort a derived (never stored) decline spread, and a
    *  frozen career is 156 weeks old: she is 16.6 and no rival is over 22, so neither reader is
    *  reachable. That is the claim, and this is its measurement rather than its assertion. */
-  selfTravelling: '14f2a3c9e4891779ec4a5a45492529ad4cb4cb5ffea67247edf02c29d9a3b58b',}
+  selfTravelling: 'eb77eefd7358d01593cf7e176db197e427ed7b6eec3b6747bce87a031f6bbe43',}
 
 /** ⭐⭐ THE SAME THREE CAREERS AS THEY HASHED UNDER v66 – the identity that proves the v67 re-freeze
  *  moved the VERSION NUMBER and nothing else, in the exact sense v49 set and v66 repeated: the
@@ -4564,6 +4565,16 @@ export const PRE_V93 = {
  *  re-stamp probe before these constants moved.
  *  ⚠ AND THE ELEVEN LIVE CELLS RE-STAMP ANYWAY, as at every bump: the version number is inside the hash – `FROZEN`'s three, `PRE_R28B`'s five
  *  (its trio shares these cells) and `PRE_NAME_VERA`'s three all moved while the career under them did not. */
+/** ⭐⭐ THE v97 RUNG (protected entries, step C, 21.12) – THE SAME THREE CAREERS AS THEY HASHED UNDER v96. v97 adds `spentOn` to a live `comeback.protectedRank`,
+ *  and a frozen career never pauses for motherhood (`comeback` is `null` throughout), so the peel in `careerHashAtSchema` removes nothing and the rollback to 96 is
+ *  the live career with the version number alone changed – the v88/v90/v91 shape. The three are `FROZEN`'s cells as stored before this harvest (v96, green on
+ *  the tree one commit before the wave's engine step); the eleven live cells were re-stamped from them by one collector run. */
+export const PRE_V97 = {
+  middleGrinder: '1b468346960ccd2c0d6d25ea8d434db30f1327e87d863d4aaf22838c4798ac13',
+  eliteGrinder: '5e08dd9afc301a67f0e7ae6bc4df7d9b97590ffed479719e5d8deff938915474',
+  selfTravelling: '14f2a3c9e4891779ec4a5a45492529ad4cb4cb5ffea67247edf02c29d9a3b58b',
+}
+
 /** ⭐⭐ THE v96 RUNG (round 54, step 3, 19.12) – THE SAME THREE CAREERS AS THEY HASHED UNDER v95. `careerHashAtSchema` peels the
  *  three new `careerTotals` keys below 96 (the note at its head), so a rollback to 95 is the live career minus them.
  *  ⚠⚠ THE THREE LITERALS ARE LEFT FOR THE ARCHITECT'S HARVEST AT THE CLOSE OF ROUND 54, deliberately: steps 5 and 8 move the frozen
@@ -5028,9 +5039,9 @@ export const PRE_V69 = {
  *  birth and the old-name career still comes back exactly, on the new world as on the old. The
  *  02.09 identity is about a name, and no part of v79 touches one. */
 export const PRE_NAME_VERA = {
-  middleGrinder: '94f74e41780bad1723ff4582b38341d748ff70abccb2e5d0e16b026724e31cd6',
-  eliteGrinder: '5dbb5cc0c4fe664959a9225a3dbdbd20141173676cdc4011f801cdd0ab3de794',
-  selfTravelling: '26ab860bf2ecc5bdf21645c424e93a4cd4f7659f6b7fc01e72f9abe7172c5b7d',}
+  middleGrinder: '59ed74ecdca8eec6c10eef130f4c5236c7a0ba66f235894a66e00e19f1a6e8ea',
+  eliteGrinder: '9d4a669cb80b960284d675baba24f42814428d9904cdba90c427651209b7e75a',
+  selfTravelling: '9bda11f31c6a5da81b8b83ea293aad6c61b0a1794cc6eb05fc333d11a954cf39',}
 
 /** ⭐⭐ THE SAME THREE CAREERS AS THEY HASHED UNDER v67 – the identity that proves the v68 re-freeze
  *  moved the VERSION NUMBER and nothing else, in the exact sense v49 set and v66 / v67 repeated: the
@@ -5373,9 +5384,9 @@ export const PRE_V66 = {
  *  differs from `live` on 6/1. The rule this constant exists for is untouched by the wave; only the
  *  careers under it moved. */
 export const PRE_R28B = {
-  middleGrinder: '1b468346960ccd2c0d6d25ea8d434db30f1327e87d863d4aaf22838c4798ac13',
-  eliteGrinder: '5e08dd9afc301a67f0e7ae6bc4df7d9b97590ffed479719e5d8deff938915474',
-  selfTravelling: '14f2a3c9e4891779ec4a5a45492529ad4cb4cb5ffea67247edf02c29d9a3b58b',
+  middleGrinder: 'b92d08779a98d99e794c3afe00588865ae4f9b31ef890ce91cc7a9b7f34790d2',
+  eliteGrinder: 'f25b49ad240a91e7c6e6cedeb3da94046de2914ae9a0f34863c8c2ea7ffb5b96',
+  selfTravelling: 'eb77eefd7358d01593cf7e176db197e427ed7b6eec3b6747bce87a031f6bbe43',
   /** ⭐⭐ PRESETS[6] · 25k middle · HIGH coach · PLAYER policy – THE WITNESS, restored 12.09.2026 by
    *  the union merge after preset 8 / policy 1 stopped discriminating (the block above dates it to
    *  `bea3d58e` and bisects it). The one career in this file whose inbox the window rule actually
@@ -5383,7 +5394,7 @@ export const PRE_R28B = {
    *  155 by the window, and it is still `open` at the 156-week horizon instead of expired. MEASURED on
    *  a tree that ran the old rule (offers.ts:965 and :1059 reverted in a copy of this mid-merge tree),
    *  not produced by the helper it is asserted against. */
-  highPlayer: 'aacd2a02fc23bfae3ce4bc59df2b476ae63a255c460a2594ce41f5e140e2b180',
+  highPlayer: '3d228ba71bd86fb3a1c3bbf67677f892164ac059a80565193095713654e31655',
   /** ⭐ PRESETS[5] · 25k middle · middle coach · PLAYER policy – THE EXPIRED-LETTER WITNESS, and the
    *  only career here that exercises the `decidedWeek` rewind. `kit-100` lands on window week 49 and
    *  has ALREADY lapsed by the horizon, on 105 under the letter rule and on 104 under the window rule;
@@ -5391,7 +5402,7 @@ export const PRE_R28B = {
    *  code. ⚠ ITS LETTER DID NOT MOVE IN THE UNION MERGE – week, slot and both deadlines are character
    *  for character what T1b measured; only the hash moved, with the rest of the tree. Same provenance:
    *  the engine-toggled copy, not the helper. */
-  middlePlayer: 'ad2c827d66d3f9b17937eb455d0c625270b85568e8e628964da5a33d4ffe41cc',}
+  middlePlayer: 'f0774ed0908a7f10d4a842618b0cb477c390ea72f4131bae12726c81ce9e2ee5',}
 
 /** ⭐ THE SAME THREE CAREERS AS THEY HASHED UNDER v56 – the identity that proves the v57 re-freeze
  *  moved ONE key and nothing else.
@@ -5961,7 +5972,16 @@ export function careerHashAtSchema(presetIndex: number, policyIndex: number, sch
   // `careerTotals` keys are the newest. `createWorld` writes `longestLayoff`, `everMasseur` and `everPsychologist` on EVERY world, at
   // the end of the totals' literal, so every rollback below 96 drops them – object rest keeps the relative order of the rest, and the
   // rollback to 95 is «the live career minus the three keys». The rung's constants (`PRE_V96`) are left for the architect's harvest.
-  const walked96 = walkFrozenCareer(presetIndex, policyIndex)
+  // ⭐⭐ RE-AIMED FOR v97 (protected entries, step C, 21.12), NOT WEAKENED, AND IT PEELS AHEAD OF EVERYTHING BELOW because `spentOn` is the newest key. It lives inside
+  // `comeback.protectedRank`, and a frozen career never pauses for motherhood, so `comeback` is `null` and the peel removes NOTHING from these cells – the rung
+  // (`PRE_V97`) is an identity whose only difference is the version number, and the peel is here so that a career that DID hold a freeze would roll back honestly.
+  const walked97 = walkFrozenCareer(presetIndex, policyIndex)
+  const walked96 = schemaVersion < 97 && walked97.comeback?.protectedRank
+    ? (() => {
+        const { spentOn: _s, ...rank } = walked97.comeback.protectedRank
+        return { ...walked97, comeback: { ...walked97.comeback, protectedRank: rank } } as typeof walked97
+      })()
+    : walked97
   const live = schemaVersion < 96 && walked96.careerTotals
     ? (() => {
         const { longestLayoff: _l, everMasseur: _m, everPsychologist: _p, ...totals } = walked96.careerTotals

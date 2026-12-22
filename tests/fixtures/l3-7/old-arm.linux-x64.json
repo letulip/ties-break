@@ -204,10 +204,10 @@
     0.10872006509453058,
     0.37577401218004525
    ],
-   "world": "2afc41299694",
-   "snapshot": "11e452474da4",
+   "world": "84c27fcd06ab",
+   "snapshot": "8602089f1bb9",
    "worldFields": {
-    "schemaVersion": "6fb84aed32fa",
+    "schemaVersion": "812ed4562d32",
     "careerId": "dd8f797b8a8c",
     "seed": "9b68e6cd6e13",
     "week": "e26973e6ee8a",
@@ -312,7 +312,7 @@
     "walkoverWeek": "065f8e41a20c"
    },
    "snapshotFields": {
-    "schemaVersion": "6fb84aed32fa",
+    "schemaVersion": "812ed4562d32",
     "careerId": "dd8f797b8a8c",
     "seed": "9b68e6cd6e13",
     "week": "e26973e6ee8a",
@@ -373,6 +373,7 @@
     "finance": "6260d1dcdb9a",
     "financialEvents": "94809f892078",
     "upcoming": "5e6506e90f60",
+    "protectedEntries": "2be88ca4242c",
     "seasonSupply": "a092e0a8d7bb",
     "arrival": "2be88ca4242c",
     "vacations": "97d170e1550e",
@@ -446,10 +447,10 @@
     0.30679384991526604,
     0.533905585296452
    ],
-   "world": "dd6dc73b53c1",
-   "snapshot": "5c11116e98b1",
+   "world": "4210d3b7a358",
+   "snapshot": "d6940bcbe3b7",
    "worldFields": {
-    "schemaVersion": "6fb84aed32fa",
+    "schemaVersion": "812ed4562d32",
     "careerId": "ee58d00eaa2f",
     "seed": "48ea91fa1ba6",
     "week": "e26973e6ee8a",
@@ -552,7 +553,7 @@
     "fieldSeasonTitles": "ae9ac88b07a3"
    },
    "snapshotFields": {
-    "schemaVersion": "6fb84aed32fa",
+    "schemaVersion": "812ed4562d32",
     "careerId": "ee58d00eaa2f",
     "seed": "48ea91fa1ba6",
     "week": "e26973e6ee8a",
@@ -613,6 +614,7 @@
     "finance": "9d2a8fc33c2f",
     "financialEvents": "28bca8d0db9f",
     "upcoming": "472d1452d40c",
+    "protectedEntries": "2be88ca4242c",
     "seasonSupply": "b48bc174c87a",
     "arrival": "2be88ca4242c",
     "vacations": "97d170e1550e",
@@ -686,10 +688,10 @@
     0.42566752806305885,
     0.06560832215473056
    ],
-   "world": "df8344eaf3d8",
-   "snapshot": "f3e247cf61f6",
+   "world": "c2076e5ce608",
+   "snapshot": "b1e8c1510e46",
    "worldFields": {
-    "schemaVersion": "6fb84aed32fa",
+    "schemaVersion": "812ed4562d32",
     "careerId": "889bef910f8d",
     "seed": "ecdb77036b6c",
     "week": "e26973e6ee8a",
@@ -795,7 +797,7 @@
     "spotlightKeepSeason": "ac3478d69a3c"
    },
    "snapshotFields": {
-    "schemaVersion": "6fb84aed32fa",
+    "schemaVersion": "812ed4562d32",
     "careerId": "889bef910f8d",
     "seed": "ecdb77036b6c",
     "week": "e26973e6ee8a",
@@ -856,6 +858,7 @@
     "finance": "84b8e8213ed5",
     "financialEvents": "4b95b41787a6",
     "upcoming": "2d78b8c462c6",
+    "protectedEntries": "2be88ca4242c",
     "seasonSupply": "c735d5a1c3fc",
     "arrival": "2be88ca4242c",
     "vacations": "97d170e1550e",
@@ -928,10 +931,10 @@
     0.10872006509453058,
     0.37577401218004525
    ],
-   "world": "a93bdca4bedb",
-   "snapshot": "45e916fc5c6e",
+   "world": "ea71e05047f9",
+   "snapshot": "eac0146e9976",
    "worldFields": {
-    "schemaVersion": "6fb84aed32fa",
+    "schemaVersion": "812ed4562d32",
     "careerId": "dd8f797b8a8c",
     "seed": "9b68e6cd6e13",
     "week": "e26973e6ee8a",
@@ -1037,7 +1040,7 @@
     "spotlightKeepSeason": "ac3478d69a3c"
    },
    "snapshotFields": {
-    "schemaVersion": "6fb84aed32fa",
+    "schemaVersion": "812ed4562d32",
     "careerId": "dd8f797b8a8c",
     "seed": "9b68e6cd6e13",
     "week": "e26973e6ee8a",
@@ -1098,6 +1101,7 @@
     "finance": "ccb96a04ca55",
     "financialEvents": "22c174c258e2",
     "upcoming": "230d7bc5b191",
+    "protectedEntries": "2be88ca4242c",
     "seasonSupply": "d48d58fd1a6c",
     "arrival": "d652d3ba214f",
     "vacations": "efe655440481",
@@ -1171,10 +1175,10 @@
     0.10872006509453058,
     0.37577401218004525
    ],
-   "world": "0e427fbe2b6e",
-   "snapshot": "ca6b18fd896e",
+   "world": "3aad28ddf36e",
+   "snapshot": "88d98c75fda5",
    "worldFields": {
-    "schemaVersion": "6fb84aed32fa",
+    "schemaVersion": "812ed4562d32",
     "careerId": "dd8f797b8a8c",
     "seed": "9b68e6cd6e13",
     "week": "e26973e6ee8a",
@@ -1280,7 +1284,7 @@
     "walkoverWeek": "42d2a6ad49f9"
    },
    "snapshotFields": {
-    "schemaVersion": "6fb84aed32fa",
+    "schemaVersion": "812ed4562d32",
     "careerId": "dd8f797b8a8c",
     "seed": "9b68e6cd6e13",
     "week": "e26973e6ee8a",
@@ -1341,6 +1345,7 @@
     "finance": "14a48b8c84e2",
     "financialEvents": "cff026ce2c89",
     "upcoming": "0f6b61476b16",
+    "protectedEntries": "2be88ca4242c",
     "seasonSupply": "d48d58fd1a6c",
     "arrival": "d652d3ba214f",
     "vacations": "97d170e1550e",
@@ -1415,10 +1420,10 @@
     0.6604983219876885
    ],
    "weeks": 364,
-   "world": "3122ff488980",
-   "snapshot": "4dcd1f7555d2",
+   "world": "522930333389",
+   "snapshot": "3bdcf98dda42",
    "worldFields": {
-    "schemaVersion": "6fb84aed32fa",
+    "schemaVersion": "812ed4562d32",
     "careerId": "1fde16c8132c",
     "seed": "b48967110b4e",
     "week": "56e43ae4ca93",
@@ -1521,7 +1526,7 @@
     "ageCurve": "706ff1317ac8"
    },
    "snapshotFields": {
-    "schemaVersion": "6fb84aed32fa",
+    "schemaVersion": "812ed4562d32",
     "careerId": "1fde16c8132c",
     "seed": "b48967110b4e",
     "week": "56e43ae4ca93",
@@ -1582,6 +1587,7 @@
     "finance": "aec5e72caaa1",
     "financialEvents": "376a54eec790",
     "upcoming": "8fcd87af6629",
+    "protectedEntries": "2be88ca4242c",
     "seasonSupply": "a0f1f407035c",
     "arrival": "2be88ca4242c",
     "vacations": "97d170e1550e",
@@ -1654,10 +1660,10 @@
     0.3359662333969027
    ],
    "weeks": 260,
-   "world": "993d330ea9dd",
-   "snapshot": "42d2c3aa79ff",
+   "world": "478e64762a9d",
+   "snapshot": "e1f8588d8eda",
    "worldFields": {
-    "schemaVersion": "6fb84aed32fa",
+    "schemaVersion": "812ed4562d32",
     "careerId": "b7c113c71c39",
     "seed": "31e3c9466084",
     "week": "09d66f6e5482",
@@ -1760,7 +1766,7 @@
     "ageCurve": "5b562a631b06"
    },
    "snapshotFields": {
-    "schemaVersion": "6fb84aed32fa",
+    "schemaVersion": "812ed4562d32",
     "careerId": "b7c113c71c39",
     "seed": "31e3c9466084",
     "week": "09d66f6e5482",
@@ -1821,6 +1827,7 @@
     "finance": "f655e3b241d4",
     "financialEvents": "188f991f759c",
     "upcoming": "1ebe2cdeab1a",
+    "protectedEntries": "2be88ca4242c",
     "seasonSupply": "a0f1f407035c",
     "arrival": "2be88ca4242c",
     "vacations": "97d170e1550e",

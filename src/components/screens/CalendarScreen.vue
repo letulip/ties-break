@@ -94,7 +94,7 @@ import { entryFeeText } from '../../composables/entryFee'
 // D4 (docs/specs/e2e-coverage.md §12): the ONE accessible name for an Enter, shared with Season.
 import { enterActionName } from '../../composables/eventName'
 // The upcoming-event card's shared parts, owned once and drawn by the Season feed too.
-import { coachCautionText, fieldChanceLabel, fieldChanceTitle, firstMatchLabel, firstMatchTitle, useEventCard } from '../../composables/eventCard'
+import { coachCautionText, protectedEntryLine, fieldChanceLabel, fieldChanceTitle, firstMatchLabel, firstMatchTitle, useEventCard } from '../../composables/eventCard'
 // The app's one red-to-green ramp, shared with the three condition rings. `{ fraction }` names the
 // scale IN the call: this number is a 0..1 chance, not a 0..100 percentage, and the signature will
 // not let the two be confused.
@@ -275,19 +275,22 @@ const fridgeNote = computed(() => {
 // event: the entry fee, the travel bill, the engine's fatigue caution and the coach's own sentence
 // are all on it, above two controls that mean enter and close. A modal over a modal to re-read what
 // is already on screen would be the tap this flow exists to remove.
-const marker = ref<UpcomingEvent | null>(null)
+// ⭐ PROTECTED ENTRIES (spec §3.3) – THE OPEN CARD HOLDS AN ID, NOT A COPY. It used to hold the `UpcomingEvent` it was opened with, so a line about the freeze (a count that moves with every entry) would have read the
+// snapshot of the moment the card opened. `marker` below is that same event read by id from the LIVE snapshot, and it is `null` – the card closes – the moment the event is no longer there.
+const markerId = ref<string | null>(null)
+const marker = computed<UpcomingEvent | null>(() => (markerId.value === null ? null : (game.snapshot?.upcoming.find((e) => e.id === markerId.value) ?? null)))
 function openMarker(e: UpcomingEvent): void {
-  marker.value = e
+  markerId.value = e.id
 }
 function closeMarker(): void {
-  marker.value = null
+  markerId.value = null
 }
 /** Enter, then leave: the entry is made, the calendar behind now shows the trip on that week, and
  *  there is nothing further to decide on this card. Withdrawing and cancelling stay on the Season
  *  screen, where the whole horizon is in view - this card is a door in, not an entry manager. */
 function enterMarker(e: UpcomingEvent): void {
   game.enterEvent(e.id)
-  marker.value = null
+  markerId.value = null
 }
 
 // ⚠ THE MARKER CARD'S SHARED FACTS ARE `composables/eventCard.ts` NOW – the scholarship's
@@ -692,6 +695,8 @@ const showGo = computed(() => !game.snapshot?.pending)
           {{ marker.cautionDetail ? engineText(marker.cautionDetail) : t('Exhausted – racing risks injury.') }}
         </p>
         <p v-if="marker.coachCaution" class="coach-note">{{ coachCautionText(marker) }}</p>
+        <!-- ⭐ PROTECTED ENTRIES – the engine's label in words, read off the LIVE event (see `marker`). -->
+        <p v-if="protectedEntryLine(marker, game.snapshot?.protectedEntries, startYear)" class="hint" data-protected-entry>{{ protectedEntryLine(marker, game.snapshot?.protectedEntries, startYear) }}</p>
 
         <!-- ⚠ P4's COLLEGE NOTE WAS HERE AND IS REMOVED (owner, 16.08). This card is its own
              confirmation, so it carried the same sentence the Season confirm did - a result here can
@@ -1419,6 +1424,17 @@ const showGo = computed(() => !game.snapshot?.pending)
 .cal-card-chips,
 .cal-card-actions,
 .cal-card-odds {
+  position: relative;
+}
+
+/* ⚠ THE CARD'S SENTENCES STAND ABOVE THE PHOTOGRAPH TOO (21.12, seen on the real screen at 576 – no mounted snapshot had
+   shown it). The art is `position: absolute` and so paints over every STATIC sibling: a sentence longer than the dark
+   third of the card lost its second half under the court. The freeze's line is the one that made it visible, because
+   its point is its last two words («uses one» / «uses none»); the coach's line and the fatigue line had the same
+   seat and the same loss. Lifted the way the chips, the odds and the controls already are – no size, colour or word. */
+.cal-card .caution-note,
+.cal-card .coach-note,
+.cal-card [data-protected-entry] {
   position: relative;
 }
 

@@ -168,9 +168,10 @@ describe('E · the v92 -> v93 golden', () => {
     // output is v93.json plus the version number plus that one key per episode. The v93 claim is unchanged.
     // ⚠ AND AGAIN AT v96 (19.12, r54 step 3 – the mother's echoes' facts): three keys join `careerTotals` (the longest of the kept layoffs, the two «ever» flags); `objectContaining` keeps
     // every old totals key compared exactly and leaves the three new ones to tests/r54-schema-v96.test.ts. The v93 claim is unchanged.
-    expect(SAVE_SCHEMA_VERSION).toBe(96)
+    // ⚠ AND AGAIN AT v97 (21.12, protected entries – `comeback.protectedRank` `+spentOn`): the head moved; nothing this pin is about did.
+    expect(SAVE_SCHEMA_VERSION).toBe(97)
     expect(v93.schemaVersion).toBe(93)
-    expect(migrateSave(structuredClone(v92))).toEqual({ ...v93, schemaVersion: 96, careerTotals: expect.objectContaining(v93.careerTotals), loveEpisodes: v93.loveEpisodes.map((e) => ({ ...e, nameKnownWeek: null })) })
+    expect(migrateSave(structuredClone(v92))).toEqual({ ...v93, schemaVersion: 97, careerTotals: expect.objectContaining(v93.careerTotals), loveEpisodes: v93.loveEpisodes.map((e) => ({ ...e, nameKnownWeek: null })) })
   })
   it('converts EVERY row of the 403-row v92 corpus, and each converted row renders back to its stored text in English', () => {
     const migrated = migrateSave(structuredClone(v92)) as WorldState
@@ -202,7 +203,7 @@ describe('E · the v92 -> v93 golden', () => {
     expect(migrateSave(structuredClone(once))).toEqual(once)
     // ⚠ RE-AIMED 12.10 BY v94 (round 49 №8): migrating the v93 fixture now takes the version-only v94 step (its one episode was never latched), so «once» lands one number higher and nothing else moves.
     // ⚠ RE-AIMED 22.10 BY v95 (r53 M9): and now the v95 step, which adds `nameKnownWeek: null` to the fixture's two never-named episodes – one key per episode, nothing else moves.
-    expect(migrateSave(structuredClone(v93))).toEqual({ ...v93, schemaVersion: 96, careerTotals: expect.objectContaining(v93.careerTotals), loveEpisodes: v93.loveEpisodes.map((e) => ({ ...e, nameKnownWeek: null })) })
+    expect(migrateSave(structuredClone(v93))).toEqual({ ...v93, schemaVersion: 97, careerTotals: expect.objectContaining(v93.careerTotals), loveEpisodes: v93.loveEpisodes.map((e) => ({ ...e, nameKnownWeek: null })) })
   })
   it('draws nothing: rngMain is the input\'s, and neither the matcher nor the step imports a dice or a clock', () => {
     const migrated = migrateSave(structuredClone(v92))

@@ -634,6 +634,12 @@ export interface UpcomingEvent {
   week: number
   tier: TierId
   surface: Surface
+  /** ⭐ v97 – the freeze's label for this card, DECIDED BY THE ENGINE (`protectedEntryNote`): `uses` – this entry would
+   *  spend one protected entry; `spare` – the protection applies here but is not needed; `used` – entered, and it spent
+   *  one; `spent` / `expired` – the acceptance cut refuses her and the freeze would have opened it, were it not for the
+   *  count / the date. ABSENT (never `undefined`-valued) for a career with no freeze and in every other case. A label,
+   *  never a refusal. */
+  protectedEntry?: 'uses' | 'spare' | 'used' | 'spent' | 'expired'
   /** ⭐⭐ THE ALTERNATES LIST, 18.08 – her place in the queue below this rung's cut (1 = first in
    *  line, 0 = not on the list at all) and how many chairs the field's withdrawals have opened.
    *

@@ -424,6 +424,7 @@ export function comebackAtReturn(pregnancy: PregnancyState, week: number): Comeb
             rank: pregnancy.rankAtPause,
             entriesLeft: m.protectedRankEntries,
             validUntilWeek: week + m.protectedRankWeeks,
+            spentOn: [],
           },
     // ⚠ NULL, AND THE BEAT RAISED ON THIS SAME WEEK IS WHAT FILLS IT (ruling A, 20.09 – the field
     // moved here off `PregnancyState`, which the clear one line below destroys). `support`'s own

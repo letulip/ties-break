@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "count": 6750,
+  "count": 6755,
   "keys": {
     " (+{0} banked – a ranking needs {1} events with points, or {2})": {"home":["src/engine/world/tournamentClose.ts"],"area":["engine"],"ph":[["points"],["RANKABLE_MIN.tournaments"],["RANKABLE_MIN.points"]],"wrapped":true},
     " (does not improve best {0})": {"home":["src/engine/world/tournamentClose.ts"],"area":["engine"],"ph":[["bestN"]],"wrapped":true},
@@ -2069,6 +2069,7 @@
     "Enter your first!": {"home":["src/components/screens/HomeScreen.vue"],"area":["scripts"],"wrapped":true},
     "Enter {event} ({week}, {surface})? {fee}": {"home":["src/components/screens/SeasonScreen.vue"],"area":["scripts"],"wrapped":true},
     "Entered": {"home":["src/components/screens/CalendarScreen.vue","src/components/screens/SeasonScreen.vue"],"area":["screens"],"wrapped":true},
+    "Entered on her protected ranking.": {"home":["src/composables/eventCard.ts"],"area":["scripts"],"wrapped":true},
     "Entered {0} – {1} ({2})": {"home":["src/engine/world/entries.ts"],"area":["engine","ledger"],"ph":[["TIERS[event.tier].label"],["weekLabel(event.week, world.startYear)"],["event.surface"]],"wrapped":true},
     "Entering and then withdrawing after the list closes costs more; not appearing costs most.": {"home":["src/components/OfferLetter.vue"],"area":["letters"],"wrapped":true},
     "Entries are suspended through {0} – {1} penalty points inside 52 weeks.": {"home":["src/components/OfferLetter.vue"],"area":["letters"],"wrapped":true},
@@ -2431,6 +2432,8 @@
     "Her professional ranking – W15 and up, the paid tour. Junior points never cross over. Tap to see how it adds up.": {"home":["src/composables/kidIdentity.ts"],"area":["scripts"],"wrapped":true},
     "Her progress – I will know in the off-season.": {"home":["src/engine/world/coachMarket.ts"],"area":["engine"],"wrapped":true,"seat":["engine.text"]},
     "Her progress – too soon, ask next off-season.": {"home":["src/engine/world/coachMarket.ts"],"area":["engine"],"wrapped":true,"seat":["engine.text"]},
+    "Her protected entries are used up.": {"home":["src/composables/eventCard.ts"],"area":["scripts"],"wrapped":true},
+    "Her protected ranking ran until {0}.": {"home":["src/composables/eventCard.ts"],"area":["scripts"],"wrapped":true},
     "Her psychologist": {"home":["src/components/InboxSheet.vue"],"area":["letters"],"wrapped":true},
     "Her psychologist called about her wanting to stop. We said thank you for the straight read.": {"home":["src/engine/world/lifeBeat.ts"],"area":["lifebeat"]},
     "Her psychologist called about her wanting to stop. We said we would keep it in mind.": {"home":["src/engine/world/lifeBeat.ts"],"area":["lifebeat"]},
@@ -3262,6 +3265,8 @@
     "Proper paints, she said. And a pad big enough to make a mess on.": {"home":["src/engine/world/birthday.ts"],"area":["engine"],"wrapped":true,"seat":["birthday.gifts"]},
     "Proper physio – most weeks are decided without you.": {"home":["src/engine/world/coachMarket.ts"],"area":["engine"],"wrapped":true,"seat":["engine.text"]},
     "Property": {"home":["src/composables/shop.ts"],"area":["scripts"],"wrapped":true},
+    "Protected entries left: {0}. This tournament uses none.": {"home":["src/composables/eventCard.ts"],"area":["scripts"],"wrapped":true},
+    "Protected entries left: {0}. This tournament uses one.": {"home":["src/composables/eventCard.ts"],"area":["scripts"],"wrapped":true},
     "Proud of her": {"home":["src/engine/kidLife.ts"],"area":["ledger"],"wrapped":true,"seat":["engine.text"]},
     "Proud of you. Just so you know.": {"home":["src/composables/fridgeNote.ts"],"area":["scripts"],"wrapped":true,"seat":["fridge.note"]},
     "Proud of you. Not because of anything in particular.": {"home":["src/composables/fridgeNote.ts"],"area":["scripts"],"wrapped":true,"seat":["fridge.note"]},

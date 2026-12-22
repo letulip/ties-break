@@ -125,6 +125,7 @@ import { alternatePlacesOpen } from '../season/tournament'
 import { acceptanceRank, activeLadderOf, fieldProsOf, hasOutgrown, homeWildCardPlace, inTrack, kidLadderRank, kidLadderRankFolded, kidPoints, prevRankIn, rankIn, rankingFor, tierOpenFor, wtaEverCounted } from './ladder'
 import { aiSelectionRanking } from './weekField'
 export { activeLadderOf, wtaEverCounted }
+import { protectedEntryNote, protectedEntriesView } from './protectedEntry'
 import { arrivalStatus, entryStatus, layoffCoveringAsPlayed, projectedConditionAt, tierVerdict, type EntryStatus } from './medical'
 import { eventById, vacationForWeek } from './bookings'
 import { kidMatchPlayerFor } from './player'
@@ -671,12 +672,15 @@ export function upcomingEvents(world: WorldState): UpcomingEvent[] {
       const say = bodySay ?? ladderSay
       // ⭐ r51 №7 (13.10) – ONE REF, TWO WIRES: `say` is the CopyRef the coach's builders return, `coachCaution` is that ref's English (the string every test and every "did he speak" predicate has always read) and
       // `coachCautionC` is the ref itself, which the four screens that print the sentence render under the player's locale. Present together or not at all; class (b) – derived here, persisted nowhere.
+      // ⭐ v97 – THE FREEZE'S LABEL, decided by the engine from the SAME `gate` this card already holds (one verdict, one world).
+      const protectedNote = protectedEntryNote(world, e, gate, isEntered)
       const coachSay = say !== null ? { coachCaution: coachNoteText(say), coachCautionC: say } : {}
       return {
         id: e.id,
         week: e.week,
         tier: e.tier,
         surface: e.surface,
+        ...(protectedNote !== undefined ? { protectedEntry: protectedNote } : {}),
         // What the Season card can honestly say before she plays: her odds in round one against
         // the field as it stands TODAY, how strong that field is, and the (decorative) weather.
         // See season/preview.ts for what this estimate does and does not claim.
@@ -2232,6 +2236,7 @@ export function toSnapshot(world: WorldState, stopReasons?: StopReason[]): Snaps
     // this is the one money surface the prune order genuinely governs (see EVENTS_ORDINARY_FLOOR).
     financialEvents: world.events.filter((e) => e.amountCents !== undefined).slice(-SNAPSHOT_FINANCIAL_EVENTS),
     upcoming: upcomingEvents(world),
+    protectedEntries: protectedEntriesView(world),
     seasonSupply: seasonSupply(world),
     // R12-15/R12-3: what next week's entered event will actually DO, so the one button that plays
     // that week stops promising a tournament the engine has already decided against.

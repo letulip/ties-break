@@ -129,7 +129,8 @@ describe('S2b 0 – the walked mother and the constants are what this file says 
     // ⚠ AND AGAIN AT v94 (12.10, round 49 №8 – the wedding-milestone net): the head moved again, by another wave's step; S2b still moves nothing.
     // ⚠ AND AGAIN AT v95 (22.10, r53 M9 – `nameKnownWeek` on the love-episode rows): the head moved once more, by another wave's step; S2b still moves nothing.
     // ⚠ AND AGAIN AT v96 (19.12, r54 step 3 – the mother's echoes' facts: three `careerTotals` keys, six `motherCareer` ones): the head moved; nothing this pin is about did.
-    expect(SAVE_SCHEMA_VERSION, 'S2b moves no schema (the head is v96: the mother echoes facts, not S2b)').toBe(96)
+    // ⚠ AND AGAIN AT v97 (21.12, protected entries – `comeback.protectedRank` `+spentOn`): the head moved; nothing this pin is about did.
+    expect(SAVE_SCHEMA_VERSION, 'S2b moves no schema (the head is v97: protected entries, not S2b)').toBe(97)
   })
 })
 

@@ -82,7 +82,7 @@ import { practiceTired } from '../../engine/world/planner'
 // THE UPCOMING-EVENT CARD'S OWN PARTS, shared with the Calendar's marker card: the photograph, the
 // court's verdict for her build, the scholarship's share, and how an odds ring is NAMED. Its colour
 // is no longer one of them – that ramp is drawn on five surfaces, not two, so it lives a line below.
-import { coachCautionText, fieldChanceLabel, fieldChanceTitle, firstMatchLabel, firstMatchTitle, surfaceName, surfaceWord, useEventCard } from '../../composables/eventCard'
+import { coachCautionText, protectedEntryLine, fieldChanceLabel, fieldChanceTitle, firstMatchLabel, firstMatchTitle, surfaceName, surfaceWord, useEventCard } from '../../composables/eventCard'
 import { useWeekPager } from '../../composables/weekPager'
 // ⭐ ROUND 36 PHASE 6 – the «she is entered» predicate, shared with the rail dashboard's card. See
 // the note at `myEntries` below.
@@ -1126,16 +1126,21 @@ function askEnter(e: UpcomingEvent): void {
   // stays the PREDICATE (did he speak at all – the button's verb below asks it); what is printed is `spoken`. The tournament's name inside it is raw like every name here.
   const spoken = coachCautionText(e)
   const said = spoken ? `${spoken} ` : ''
+  // ⭐ PROTECTED ENTRIES – the engine's label, in words, on the confirm of BOTH shapes below, and only for the two labels that are about THIS booking (`uses` / `spare`).
+  const protectedLine = e.protectedEntry === 'uses' || e.protectedEntry === 'spare' ? protectedEntryLine(e, game.snapshot?.protectedEntries, startYear.value) : null
+  const withProtected = (m: string): string => (protectedLine ? `${m} ${protectedLine}` : m)
   const where = { event: e.label, week: weekLabel(e.week, startYear.value), surface: surfaceName(e.surface), fee: feeSentence(e.entryFeeCents) }
   pendingConfirm.value = {
-    message: fatigued
-      ? t('{caution} Enter {event} ({week}, {surface}) anyway? {fee}', {
-          ...where,
-          caution: `${said}${e.cautionDetail ? engineText(e.cautionDetail) : t('Exhausted – racing risks injury.')}`,
-        })
-      : e.coachCaution
-        ? t('{caution} Enter {event} ({week}, {surface})? {fee}', { ...where, caution: spoken })
-        : t('Enter {event} ({week}, {surface})? {fee}', where),
+    message: withProtected(
+      fatigued
+        ? t('{caution} Enter {event} ({week}, {surface}) anyway? {fee}', {
+            ...where,
+            caution: `${said}${e.cautionDetail ? engineText(e.cautionDetail) : t('Exhausted – racing risks injury.')}`,
+          })
+        : e.coachCaution
+          ? t('{caution} Enter {event} ({week}, {surface})? {fee}', { ...where, caution: spoken })
+          : t('Enter {event} ({week}, {surface})? {fee}', where),
+    ),
     // ⚠ TWO VERBS FOR TWO KINDS OF ADVICE (08.08). "Push through" is a BODY word – it is what you do
     // to tiredness – and since the coach also has an opinion about the SCHEDULE now, it would have
     // been the wrong verb on half the cautions he raises: there is nothing to push through about a
@@ -1887,6 +1892,8 @@ function closeExhibition(): void {
                  same place in CalendarScreen.vue. `src/engine/match/rating.ts` stays exported and
                  tested; it has no surface, and giving it one again is his decision. -->
 
+            <!-- ⭐ PROTECTED ENTRIES – the engine's label in words; `spent` / `expired` sit under the refusal below instead. -->
+            <p v-if="ev.protectedEntry && ev.protectedEntry !== 'spent' && ev.protectedEntry !== 'expired' && protectedEntryLine(ev, game.snapshot?.protectedEntries, startYear)" class="hint" data-protected-entry>{{ protectedEntryLine(ev, game.snapshot?.protectedEntries, startYear) }}</p>
             <div class="controls" style="margin-top: 12px">
               <!-- Entered, list still OPEN: an ordinary withdrawal, fee refunded.
                    ⭐ ROUND 27 #5: `withdrawEvent` takes `guardNotEnded`, so it is refused for the
@@ -1915,9 +1922,12 @@ function closeExhibition(): void {
               <!-- HARD locks: ranking gate ('locked') OR a hard availability block (injured /
                    school exams / a booked family vacation / the doctor's veto under the medical
                    floor). ORDINARY fatigue is NOT here – it stays enterable (see below). -->
-              <span v-else-if="!ev.eligible" class="pill muted lock">
-                🔒 {{ lockLabel(ev) }}
-              </span>
+              <template v-else-if="!ev.eligible">
+                <span class="pill muted lock">
+                  🔒 {{ lockLabel(ev) }}
+                </span>
+                <p v-if="(ev.protectedEntry === 'spent' || ev.protectedEntry === 'expired') && protectedEntryLine(ev, game.snapshot?.protectedEntries, startYear)" class="hint" data-protected-entry style="margin: 0">{{ protectedEntryLine(ev, game.snapshot?.protectedEntries, startYear) }}</p>
+              </template>
               <template v-else>
                 <!-- Fatigued is a soft, warned CHOICE: the Enter stays ACTIVE and amber, with a
                      "race anyway?" warning – never greyed out. -->

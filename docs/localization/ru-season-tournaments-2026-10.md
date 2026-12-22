@@ -812,3 +812,16 @@ records RU-07 and worker-event history RU-11.
 | --- | --- | --- |
 | R53-INJ-02 | `With the masseur she is expected back by {back}, in time for this event. Entries close at the end of {deadline}.` | `С массажистом её ждут на корте к {back} – вовремя для этого турнира. Заявки закрываются в конце {deadline}.` |
 | R53-INJ-03 | `She is expected back by {back}, in time for this event. Entries close at the end of {deadline}.` | `Её ждут на корте к {back} – вовремя для этого турнира. Заявки закрываются в конце {deadline}.` |
+
+## ⚙ 21.12 agent-authored (protected entries, шаг B) – the sentence about the freeze on the Season card, the Season confirm and the Calendar card – ⚠ ⚠ DRAFT под правку владельца
+
+Спека: `docs/specs/protected-entries-2026-12.md` §3.3–3.4. Метку решает движок, экран только переводит её в строку.
+`{0}` в первых двух – остаток заявок из снимка, в пятой – неделя окончания защиты через `weekLabel`.
+
+| id | English | Russian |
+| --- | --- | --- |
+| PRT-ENT-01 | `Protected entries left: {0}. This tournament uses one.` | `Защищённых заявок осталось: {0}. Этот турнир потратит одну.` |
+| PRT-ENT-02 | `Protected entries left: {0}. This tournament uses none.` | `Защищённых заявок осталось: {0}. Этот турнир не потратит ни одной.` |
+| PRT-ENT-03 | `Entered on her protected ranking.` | `Заявка подана по защищённому рейтингу.` |
+| PRT-ENT-04 | `Her protected entries are used up.` | `Защищённые заявки закончились.` |
+| PRT-ENT-05 | `Her protected ranking ran until {0}.` | `Защищённый рейтинг действовал до {0}.` |

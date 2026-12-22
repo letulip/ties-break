@@ -1242,3 +1242,14 @@ The version-by-version chronicle that stood above `SAVE_SCHEMA_VERSION` in `src/
 // tests/fixtures/saves/README.md, docs/context/saves-and-worker.md's schema sentence, the e2e fixtures (regenerated) and the coach-travel rung
 // `PRE_V96` (the peel in `careerHashAtSchema` is in; its three literals and the live `FROZEN` re-stamp are the architect's harvest at the close).
 ```
+
+## v97 – the protected entry, recorded per booking
+
+```ts
+// ⭐ v97 – THE PROTECTED ENTRY IS RECORDED PER BOOKING (21.12; docs/specs/protected-entries-2026-12.md §3.1).
+//   `comeback.protectedRank` +spentOn: string[] – the ids of the events whose entry spent one of the twelve; `enterEvent` pushes the id where it counts one
+//                  off, `releaseEntry` (the one exit that hands the fee back) returns the entry iff the id is there and removes it. The gate is no longer re-asked.
+//                  Every exit that keeps the entry spent drops the id too (`forgetSpentEntries`), so the list never holds an id that is not in `world.entries`.
+// The migration: a non-null record gets `[]`, nothing else moves. A booking made before v97 is NOT refunded protection on withdrawal – how it was admitted was
+// never written down. Zero draws.
+```

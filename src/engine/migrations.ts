@@ -3503,6 +3503,19 @@ export function migrateSave(raw: unknown): WorldState {
     v = 96
   }
 
+  // ⭐ v96 -> v97 – THE PROTECTED ENTRY IS RECORDED PER BOOKING (21.12; docs/specs/protected-entries-2026-12.md §3.1).
+  //   `comeback.protectedRank` (when not null) `+spentOn: string[]` – ids of the events whose entry spent one of the
+  //   twelve. A non-null record gets `[]` and NOTHING ELSE moves: `entriesLeft` stays exactly as it was.
+  //   ⚠ A BOOKING MADE BEFORE v97 IS NOT REFUNDED PROTECTION ON WITHDRAWAL. How it was admitted (her live standing
+  //   or the freeze) was never written down and cannot be reconstructed – the gate would have to be asked of a
+  //   world that no longer exists – so the honest answer is the empty list: the entry stays spent, as every
+  //   forfeiting exit has always kept it. (No player holds such a save; the spec says so.)
+  if (v === 96) {
+    const comeback = save.comeback as { protectedRank?: { spentOn?: string[] } | null } | null | undefined
+    if (comeback?.protectedRank) comeback.protectedRank.spentOn ??= []
+    v = 97
+  }
+
   if (v !== SAVE_SCHEMA_VERSION) {
     throw new Error(`Save schema ${v} is newer than supported ${SAVE_SCHEMA_VERSION}`)
   }

@@ -301,7 +301,9 @@ describe('D-07 – the snapshot carries this week, and the world keeps the histo
   // ⚠ 19.12 r54 N10: 120 -> 117 – `masseurUnlocked`, `sparringUnlocked`, `psychologistUnlocked` left the wire (step 2
   // adece116 opened the three seats from day one and removed their only reader in SupportStaffTab.vue; E-07 then
   // refused three members nobody reads). Three removed, nothing added or reordered.
-  it('⭐ D-P8 – 117 top-level keys, the same set in the same order on every committed career', async () => {
+  // ⚠ 21.12 protected entries, step A: 117 -> 118 – the one new always-present key `protectedEntries` (`{ left, validUntilWeek } | null`, derived per snapshot off
+  // `world.comeback.protectedRank`, persisted on the wire nowhere). Nothing removed or reordered. ⚠ IT HAS NO UI READER UNTIL STEP B – E-07 may object until then.
+  it('⭐ D-P8 – 118 top-level keys, the same set in the same order on every committed career', async () => {
     const manifest = JSON.parse(readFileSync(resolve(CAREERS, 'manifest.json'), 'utf8')) as {
       fixtures: { name: string }[]
     }
@@ -337,7 +339,7 @@ describe('D-07 – the snapshot carries this week, and the world keeps the histo
     // thing still asked of an optional key is below the sameness loop: where a career carries it, it sits in the SAME place of the wire – order is what every hash of a snapshot sees. 119 stays the count of
     // the keys EVERY career carries. The next optional view key joins that list WITH a dated line here, so the list cannot grow unread.
     // r53 step 2 (21.10): `masseurRelease` IS NOT COUNTED EITHER – the confirm's consequences, present only while a hired masseur is shortening a running layoff and ABSENT otherwise (`InjuryView.expectedWeeks`'s rule); it joins `OPTIONAL_VIEW_KEYS` with this dated line. 119 stays the count of the keys EVERY career carries.
-    expect(reference.length, 'D-P8: the wire`s top-level key count').toBe(117)
+    expect(reference.length, 'D-P8: the wire`s top-level key count').toBe(118)
     for (const key of ['offers', 'offerOpen', 'newestLetterId'] as const) {
       expect(reference, `the wire must carry \`${key}\` – the count is about these three`).toContain(key)
     }

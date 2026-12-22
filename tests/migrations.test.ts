@@ -675,7 +675,8 @@ describe('save migrations', () => {
     // ⚠ AND AGAIN AT v94 (12.10, round 49 №8 – the wedding-milestone net): one more bump; its step only backfills a wedding milestone beside a latched episode and cannot touch the v63 -> v65 walk this case is about.
     // ⚠ AND AGAIN AT v95 (21.10, r53 M9 – the partner's name: `nameKnownWeek`), re-aimed by M9b: one more bump; its step only writes one key per love row (`??=`, draws nothing) and cannot touch the v63 -> v65 walk this case is about.
     // ⚠ AND AGAIN AT v96 (19.12, r54 step 3 – the mother's echoes' facts: three `careerTotals` keys, six `motherCareer` ones): the head moved; nothing this pin is about did.
-    expect(SAVE_SCHEMA_VERSION, 'and the current schema is 96 – past the colliding 64, through 65').toBe(96)
+    // ⚠ AND AGAIN AT v97 (21.12, protected entries – `comeback.protectedRank` `+spentOn`): the head moved; nothing this pin is about did.
+    expect(SAVE_SCHEMA_VERSION, 'and the current schema is 97 – past the colliding 64, through 65').toBe(97)
 
     // v64's step ran: the reveal back-fills NULL, which is the TRUE value and not a placeholder – no
     // save written before it can be holding a question in front of the player.

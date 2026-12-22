@@ -252,14 +252,16 @@ describe('v95 – the migration', () => {
     save.lifeLog = [...(save.lifeLog ?? []), { week: 350, kind: 'engaged', detail: 'p:300', answer: 'bless' }]
     const world = migrateSave(save)
     // ⚠ RE-AIMED 19.12, r54 step 3 – the mother's echoes' facts: the migration now runs on to the v96 head; the v95 claims below are unchanged.
-    expect(world.schemaVersion).toBe(96)
+    // ⚠ AND AGAIN AT v97 (21.12, protected entries – `comeback.protectedRank` `+spentOn`): the head moved; nothing this pin is about did.
+    expect(world.schemaVersion).toBe(97)
     expect(world.loveEpisodes!.map((e) => e.nameKnownWeek)).toEqual([200, 350, null])
     expect(world.loveEpisodes!.map((e) => e.partnerName)).toEqual(['Ivo', 'Zeno', null])
   })
 
   // ⚠ RE-AIMED 19.12, r54 step 3 – the mother's echoes' facts: the head golden is v96.json now, and the claim is the head's – a head save migrates to itself.
-  it('the golden head (v96) round-trips through the migration unchanged', () => {
-    const raw = JSON.parse(readFileSync('tests/fixtures/saves/v96.json', 'utf8'))
+  // ⚠ RE-AIMED 21.12, protected entries: the head is v97 now – the same round-trip claim, one rung up.
+  it('the golden head (v97) round-trips through the migration unchanged', () => {
+    const raw = JSON.parse(readFileSync('tests/fixtures/saves/v97.json', 'utf8'))
     const again = migrateSave(JSON.parse(JSON.stringify(raw)))
     expect(JSON.parse(JSON.stringify(again))).toEqual(raw)
   })

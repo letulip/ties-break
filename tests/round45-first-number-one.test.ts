@@ -485,7 +485,8 @@ describe('C · the migration – a latch only where the cached rank is 1 as the 
     // ⚠ AND AGAIN AT v94 (12.10, round 49 №8 – the wedding-milestone net): the head moved, the v91 recipe below did not.
     // ⚠ AND AGAIN AT v95 (22.10, r53 M9 – `nameKnownWeek` on the love-episode rows): the head moved, the v91 recipe below did not.
     // ⚠ AND AGAIN AT v96 (19.12, r54 step 3 – the mother's echoes' facts: three `careerTotals` keys, six `motherCareer` ones): the head moved; nothing this pin is about did.
-    expect(SAVE_SCHEMA_VERSION).toBe(96)
+    // ⚠ AND AGAIN AT v97 (21.12, protected entries – `comeback.protectedRank` `+spentOn`): the head moved; nothing this pin is about did.
+    expect(SAVE_SCHEMA_VERSION).toBe(97)
     expect((read(91) as { schemaVersion: number }).schemaVersion).toBe(91)
     // ⚠ RE-AIMED 06.10 BY v92 (SUCCESSION S1, the calendar's start year): the head moved, so migrating v90.json now arrives at v92 – the recipe is unchanged.
     // v91.json is its output MINUS the two things the later step adds (`startYear` and the version number), and v92.json is the whole of it.
@@ -508,7 +509,8 @@ describe('C · the migration – a latch only where the cached rank is 1 as the 
     // ⚠ RE-AIMED 12.10 BY v94 (round 49 №8 – the wedding-milestone net): the head moved one more rung; v94's step writes nothing on this fixture (no latched episode), so the head fixture is still the same recipe, now three rungs up.
     // ⚠ RE-AIMED 22.10 BY v95 (r53 M9): the head moved one more rung; v95's step writes `nameKnownWeek` on the episodes and v95.json (the real output) carries it, so the head fixture is still the same recipe, now four rungs up.
     // ⚠ RE-AIMED 19.12, r54 step 3 – the mother's echoes' facts: the head moved one more rung; v96's step adds three `careerTotals` keys and v96.json (the real output) carries them, so the head fixture is still the same recipe, now six rungs up.
-    expect(migrateSave(read(90)), 'and the head fixture is the same recipe six rungs up').toEqual(read(96))
+    // ⚠ RE-AIMED 21.12, protected entries: the head moved one more rung; v97's step writes nothing on this fixture (`comeback` is null), so v97.json is the same recipe, seven rungs up.
+    expect(migrateSave(read(90)), 'and the head fixture is the same recipe seven rungs up').toEqual(read(97))
     expect('firstNo1' in migrateSave(read(90)), 'a save whose cached ranks are not 1 gains no key').toBe(false)
   })
 
