@@ -145,6 +145,18 @@ a box it has not proven with a command in this session.
    half-sentence reason. `[?]` items are listed as questions HE still owes an answer to, and `[ ]`
    items say what blocks them.
 
+   ⚠⚠ **AND NO LINE OF THE BODY MAY BE WRITTEN AS `- [ ]`** (owner, 22.12, on the protected-entries
+   PR: «все пустые квадратики в описании будут считаться ошибкой. Если знак вопроса внутрь поставить,
+   то ещё ок. Не делай так больше»). The `checklist` job in `.github/workflows/ci.yml` counts ANY
+   `- [ ]` line in the body as an unticked box, so a ledger's open item copied with its mark turns
+   the PR red on a block that was only reporting. A ledger `[ ]` goes in as a PLAIN bullet that
+   starts with its status in words (`- Not done – …`, `- Not measured – …`); `[?]` stays as it is.
+   Before the hand-off, ask the body the job's own question – it must print 0:
+
+   ```bash
+   grep -cE '^\s*[-*] \[ \] .+$' <body-file>
+   ```
+
    ⚠ **This block is never omitted for being long, and never softened.** A wave that closed 8 of 20
    says so in the PR; the owner decides whether that is enough, and he cannot decide it from a body
    that only lists wins. ⭐ **If the ledger and the PR disagree, the PR is wrong** – the ledger was
