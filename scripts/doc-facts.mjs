@@ -61,9 +61,34 @@ const newest = rounds[rounds.length - 1]
   }
 }
 
+// 4. The career endings, counted off the type that owns them (22.12 – the README said «six» while
+// `CareerEndingType` held nine, and two context packs said the same; the count was prose and nothing
+// read it). The README spells the number as a word, the packs as a digit – both are read here.
+const ENDINGS_HOME = 'src/shared/protocol/career.ts'
+const endingsBlock = /export type CareerEndingType =\n((?:  \| '[a-z]+'\n)+)/.exec(read(ENDINGS_HOME))?.[1]
+const endings = endingsBlock ? endingsBlock.trim().split('\n').length : 0
+if (!endings) fail.push(`doc-facts: CareerEndingType's members not found in ${ENDINGS_HOME}`)
+else {
+  const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve']
+  const claims = [
+    ['README.md', /(\w+) career endings all ship/, (m) => WORDS.indexOf(m[1])],
+    ['docs/context/product-and-narrative.md', /`CareerEndingType` has (\d+) members/, (m) => Number(m[1])],
+    ['docs/context/economy-and-progression.md', /`CareerEndingType`, which has (\d+) members/, (m) => Number(m[1])],
+  ]
+  for (const [p, re, numberOf] of claims) {
+    const lines = read(p).split('\n')
+    const i = lines.findIndex((l) => re.test(l))
+    if (i < 0) fail.push(`doc-facts: ${p} no longer states the number of career endings – restore the sentence or retire this check`)
+    else {
+      const said = numberOf(re.exec(lines[i]))
+      if (said !== endings) fail.push(`${p}:${i + 1} says ${said < 0 ? 'an unreadable number of' : said} career endings; ${ENDINGS_HOME} holds ${endings}`)
+    }
+  }
+}
+
 if (fail.length) {
   console.error('doc facts: STALE – a fact a machine can source must be sourced')
   for (const f of fail) console.error('  ' + f)
   process.exit(1)
 }
-console.log(`doc facts: ok – schema v${schema}, live wave round ${newest}`)
+console.log(`doc facts: ok – schema v${schema}, live wave round ${newest}, ${endings} career endings`)

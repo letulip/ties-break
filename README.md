@@ -25,7 +25,7 @@ The intersection nobody occupies:
 
 ## Status
 
-Live and playable – [play here](https://letulip.github.io/ties-break/). Matches, rankings, the calendar, money, training and condition, injuries, coaches, sponsors, the college second act and six career endings all ship, on a save schema with migrations and a golden fixture for every version. Morale/psyche – pillar 3's inner life – is the main mechanic still unbuilt.
+Live and playable – [play here](https://letulip.github.io/ties-break/). Matches, rankings, the calendar, money, training and condition, injuries, coaches, sponsors, the college second act and nine career endings all ship, on a save schema with migrations and a golden fixture for every version. Pillar 3's inner life ships too, since September 2026: her mood and the bond a parent's decisions build (neither is ever shown as a number), a temperament she is born with, and a private life of her own. Burnout is not a mechanic yet.
 
 See [docs/decisions.md](docs/decisions.md) for owner rulings, [docs/context-index.md](docs/context-index.md) to navigate the docs, and [docs/research/](docs/research/) for the calibration inputs.
 
