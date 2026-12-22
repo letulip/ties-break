@@ -14,14 +14,20 @@ last-reviewed: 2026-09-09
   economics, observable matches, the cost of the dream.
 - Shipped mechanics cover matches, rankings, calendar choices, money, training/condition, injuries,
   coaches, sponsors, diary texture and tournaments.
-- Endings SHIP: six terminal states, the epilogue view in `world/endings.ts` and `EndingScreen.vue`,
-  and college as a live second act. Never describe any of this as planned.
-- Morale, the parent-child bond, burnout and quitting are NOT in the runtime. The once-reserved
-  `conduct` penalty member was REMOVED until a producer exists (`src/shared/protocol/offers.ts`,
-  YAGNI-2 – it returns in the commit that first charges it). Documents describing psyche are
-  product intent, not shipped behavior; the current design authority for that layer is
+- Endings SHIP: `CareerEndingType` has 9 members (machine-checked by `scripts/doc-facts.mjs`) –
+  eight are final and `college` resumes as a live second act; the epilogue view is in
+  `world/endings.ts` and `EndingScreen.vue`. Never describe any of this as planned.
+- Her inner life IS in the runtime since v72 (09.09.2026, `engine/spirit.ts`): `spirit` is how she
+  is this week and is read at the match seam, `bond` moves only on the parent's decisions, and her
+  temperament is drawn once at birth. None of the three is ever a number or a label on a screen
+  (the fog rule, on the fields in `world/state.ts`). The private life – love, a wedding, a
+  pregnancy and the return, a bereavement – ships as life beats under `world/lifeBeat/`.
+  Burnout is NOT a mechanic. The once-reserved `conduct` penalty member was REMOVED until a
+  producer exists (`src/shared/protocol/offers.ts`, YAGNI-2 – it returns in the commit that first
+  charges it). The design authority for the layer is
   [who-she-is-2026-09](../specs/who-she-is-2026-09.md) plus
-  [the-private-life-build](../plans/the-private-life-build.md).
+  [the-private-life-build](../plans/the-private-life-build.md); check a document about psyche
+  against the code before asserting what ships.
 - The Russian concept doc is the original pitch; the lore bible is a dated art/tone reference –
   check both against code before asserting implementation.
 - Delivery ordering is [now / next / later](../now-next-later.md) and nothing else. The August

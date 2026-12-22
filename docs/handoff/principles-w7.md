@@ -66,3 +66,6 @@ resumes from THIS file, not from any prior session's history.
 - component: COMP_EXIT=0 – 245 files after the CI-red fix (storage contract enforced; time-bound
   door waits). ⚠ The PR's first CI run caught what no local gate list held: test:component was in
   neither check nor the pull-request skill – the skill carries it now (step 2a-bis).
+  ⚠ CORRECTED 22.12.2026: that sentence is wrong. `check` has run `test:component` since 05.08
+  (`eea12102`). The red was Node 26 here against Node 22 on the runner, plus a wall-time race on a
+  slow runner – the fix's own message, `0b71df42`, says so. The skill's step now gives that reason.

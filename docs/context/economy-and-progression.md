@@ -17,10 +17,12 @@ last-reviewed: 2026-08-03
 - Financial events feed a persisted category ledger used by Money surfaces and season summaries.
 - Development, condition, coaching load, injuries, recovery, equipment and calendar commitments
   interact; one isolated knob can move several career distributions.
-- Bankruptcy is one of six shipped terminal states (`CareerEndingType`), not the only stop, and a
+- Bankruptcy is one member of `CareerEndingType`, which has 9 members (machine-checked by
+  `scripts/doc-facts.mjs`), not the only stop, and a
   spell rather than a floor: `ENDINGS.bankruptcyGraceWeeks` is 12 and one solvent week clears it,
   so a single medical bill cannot end a career. Endings landed at v39 – v37/v38 went to the kit
-  ladder and the penalty ledger, so no version is "reserved". Psyche/morale is still unshipped.
+  ladder and the penalty ledger, so no version is "reserved". Spirit and bond shipped at v72
+  (09.09.2026) – [product-and-narrative](product-and-narrative.md) has what the layer holds.
 
 ## Read order
 
